@@ -1,0 +1,196 @@
+S4SYSV FEATURE-HEALTH — Nightly Report · window 2026-11-25 08:00 → 2026-11-26 08:00 PT
+(critical-vs-noise lens · read-only · Maldini / teamcity-monitor · written 2026-11-26 08:20 PST)
+
+────────────────────────────────────────────────────────────────────
+DATA-SOURCE NOTE (read first)
+ · nightly-report.json labs[] is FRESH (generated 08:00 PST, window 11/25→11/26).
+ · s4sysv-rollup.json / s4sysv-tests.json are ONE WINDOW BEHIND (built 11-25 15:00;
+   last_night = 11/24→11/25: 30 tests, 22 critical-tests-clean = 73%). The dashboard's
+   structured "Fleet last night" summary line is that PRIOR window; THIS narrative
+   supersedes it. Same ordering bug as every night (report fires 08:05, rollup refresh
+   runs 15:00 — CI-CONFIG).
+ · Method (live, read-only GETs): 44 builds; scenario id from env.FLIGHT_SCRIPT_FILE
+   (SaaS) or the build name (SCITL2); each build's testOccurrences (status:FAILURE) split
+   by class against tests.json; tests missing from tests.json default to review class.
+   Unit = lab x scenario (23 lab-scenarios = 22 distinct features; 8677 ran on both
+   labs). Per scenario the LATEST conclusive result decides Ready; Failing = a
+   critical/review break (or a truncated run) with no clean rerun; Never ran = only
+   setup-aborts, no test executed.
+ · LABELS: critical-tests-clean (critical/review tests ran + passed) · scenario-clean
+   (every test passed) · Ready / Failing / Never ran.
+
+════════════════════════════════════════════════════════════════════
+FLEET HEADLINE — LAST NIGHT (11/25 08:00 → 11/26 08:00)
+
+★ 15 of 23 scenarios critical-tests-clean (65%) = 15 Ready / 7 Failing / 1 Never ran.
+  Of the 22 that reached a verdict: 15 clean = 68%.  Scenario-clean (every test passed): 11.
+
+  BIG CHANGE vs yesterday: COVERAGE IS BACK. Yesterday SCITL2 produced 19 Never-ran
+  (HVDC 0 V); last night SCITL2 drained 14 S4SYSV builds (~45 min each) and 12 of 14 are
+  Ready. Only CRITL carries real feature breaks (6 of 9), and only 2 are CRITICAL-class
+  (3012, 7747) — the rest are review-only.
+  Still dark: SCITL1 (agent down, day 3), ITL1, MCL.
+
+════════════════════════════════════════════════════════════════════
+PER LAB
+
+CRITL (critl-sim01) — RAN · 33% critical-tests-clean (3 of 9) = 3 Ready / 6 Failing / 0 Never ran
+  29 continuous SaaS builds (7 clean / 22 red) + nightly FSCI-BDD (00:00 PST) PASSED 100/100 —
+  lab and nightly smoke are healthy. 0 setup-aborts; every scenario got a verdict.
+  Failing: 2 CRITICAL (3012, 7747) · 4 review-only (10670, 12744, 2684, 10623).
+  Ready: 8677, 6269 (all 3 iterations), 6934 (after a 5-build flake).
+
+SCITL2 (itl-sim03) — RAN (recovered) · 86% critical-tests-clean (12 of 14) = 12 Ready / 1 Failing / 1 Never ran
+  14 S4SYSV builds, 22:00 PST 11/25 → 07:42 PST 11/26. Lab power ON, 648.9 V stable.
+  The 22:00 build (8677) setup-aborted at lab_configuration on HVDC pack 2 = 0 V
+  ({1:25,2:0,3:25,4:25}) after 5 min, then every following build LAUNCHED.
+  Ready: 8 scenario-clean (8671, 8670, 8669, 8667, 6455, 6453, 6452, 6451) + 4 critical-
+  tests-clean with a scaffolding test_setup failure in one run (8675, 8668, 6456, 6443;
+  tuning-param / ESC-5 telemetry, 39-78 tests ignored in that run — partial coverage).
+  Failing: 6454 (harness truncation, no critical test failed). Never ran: 8677 (rerun it).
+  FSCI-BDD nightly (38154979) has not run yet: queued behind the batch (expected).
+
+SCITL1 (itl-sim05) — DARK coverage gap (infra): 0 builds. Agent connected=false (day 3);
+  the 22:00 PST chain (38154336–43) + scitl_1_nightly (38148356, 38155374) sit queued.
+ITL1 — DARK (0 builds).   MCL — DARK (0 builds).   Not feature results.
+
+════════════════════════════════════════════════════════════════════
+REAL BREAKS — Failing scenarios, critical-first, most-broken first
+
+  1. s4sysv_3012  Loss of all inceptor inputs to a VSC (Pilot Inceptors) — CRITL
+     CRITICAL BREAK · 3 builds (0kt vsc1 / 60kt vsc2 / 120kt vsc3), all red · never critical-
+     clean (0 of 18 historic critical builds). REPEAT of 11/24 — same signature, 2 nights.
+     Lead critical test: test_check_health_statuses_after_clearing_the_fault__switches[2-5]
+     (60kt vsc2, 38142688) → VehicleMonitorException "AngularVelocityBodyY -5.76 outside of
+     bounds ±0.698".
+     + review: test_post_flight_verification_sim_quality (11 violations);
+       test_transition_to_eload / test_decrease_speed_and_transition_to_eload →
+       AircraftModeFailedToSet eLoad (FCs stay eFly) on 0kt and 120kt.
+     NOISE alongside (de-emphasized): fcs_button_continued_functionality
+     CannotVerifyCondition x4 / x4 / x8 per build — excluded harness family, ignore.
+
+  2. s4sysv_7747  Network switching: reset powered network (ESC blue 1) — CRITL
+     CRITICAL BREAK · 2 builds (11:49, 13:06 PST), both red · 1 of 5 historic builds clean.
+     Lead critical test: test_verify_esc_blue_1_keeps_receiving_no_data_from_fcc_1_after_the_
+     esc_blue_1_reset → VerifyMultipleCmessageException (both builds). 2nd build also breaks
+     critical phy_link_of_esc_blue_1_port_j6pair4_after_reset (CopperPhyHasLink == False) and
+     transmits_no_data_after_reset; review: diagnostic port power OutputVoltage > 0.
+     FM-037 power/data-per-network shape. No clean rerun.
+
+  3. s4sysv_10670  MAC protection at/below MAC (Claw) — CRITL, steps 16-19 block
+     REVIEW-ONLY (latest, 38156158 at 07:21 PST today) · 4 of 8 historic critical-clean.
+     test_check_contactor_1_is_open → AssertionError; test_verify_mac_state_when_one_battery_
+     fails[15-14],[16-1] and ..._and_aileron_2_are_failed[15-14],[16-18] (review by default —
+     these names are not in tests.json yet). A 07:40 rerun then setup-aborted (test_setup).
+     Scaffolding alongside: network_1_fails / comes_back / open_contactor_on_battery_1.
+     Earlier 16-19 runs (10:05-14:32 PST) failed scaffolding only. Steps 6-8 ran CLEAN
+     (14:55, 17 passed). NOTE: the steps 9-12 aileron3/ruddervator1 CRITICAL break from
+     yesterday was NOT re-run this window — still unresolved, not re-confirmed.
+
+  4. s4sysv_12744  Dual/triple inverter board failure (Powered Network) — CRITL
+     REVIEW-ONLY · station-3 variant (38141019): tilt-control-path hold state [3A]/[3B] bare
+     AssertionError + tilt_fail/vp_fail warnings → VerifyCmessage eMissionDisplayActive
+     CrewAlertIds contains 204. Same shape as yesterday's station-5 variant → it repeats
+     across stations. The 80kt station-6 variant PASSED clean (66 tests). 7 of 11 historic clean.
+
+  5. s4sysv_2684  VP1A control sensor open sin/h, 0kt (Powered Network) — CRITL
+     REVIEW-ONLY · first signal on record (0 of 1) · test_verify_the_vp1a_control_sensor_ilm_
+     cbits_are_nominal_before_injection → NotFoundBIT "VariablePitchLocalControlSensorIntegrity
+     IlmNominal from QuadInverterVariablePitchIlm not found in master test set"; scaffolding
+     SetTuningParameterException (30 retries). BIT-name vs software mismatch, lab fine.
+
+  6. s4sysv_10623  Propulsion unit MAC protection / restart after loss of MAC emulation — CRITL
+     REVIEW-ONLY (NOT in tests.json -> defaults review) · 2 fails, 85 ignored (38150502):
+     test_setup__enter_below_mac_by_overcurrenting… → TuningParameterNotInDatabaseException
+     "Emulator/Motor/Propulsion/1A/CurrentSensorGainU … QuadInverterEmulatorTuningDatabase";
+     fly-mode-all-PUs-active → ToolQualifiedConditionCheckerVerificationFailed [72 == 0].
+     Loaded software lacks a tuning param (known playbook shape) — test never reached.
+
+  7. s4sysv_6454  0kt/120kt RHI longitudinal position sensor bias (Pilot Inceptors) — SCITL2
+     Failing = HARNESS, no critical test failed · 38150547 "Tests passed: 91; exit code 1
+     (Run Flight Script with Joby Maestro)" with NO failing test row; Polarion upload then
+     AttributeError get_text (consequence). Run truncated → not counted Ready. 19 of 25 historic
+     critical-clean, so unlikely a feature bug — check flight_script_debug.zip on 38150547.
+
+  CROSS-LAB REPEATS:
+   · SetTuningParameterException / tuning DB (scaffolding): SCITL2 8675, 8668(ESC-5), 6456,
+     6443 + CRITL 2684, 10670, 10623 → recurring across labs = software/tuning-DB skew.
+   · NotFoundBIT: CRITL 2684 + 6269 iteration-1 (LowVoltagePowerSupplyNominal PodlSwitch pos 4).
+   · FM-037 verify-timeout family: CRITL 7747 + 10670 + 6269 (recovered).
+   · Within-lab: 3012 critical both 11/24 and 11/25 (deterministic).
+   · 8677: CRITL Ready (96 passed) while SCITL2 setup-aborted — no conflict, SCITL2 simply unproven.
+
+  READY (15):
+   · CRITL (3): 8677 erroneous ADM input freeze (clean, 96 passed) · 6269 loss of power to an HRR
+     — all 3 iterations clean (15:28-16:05) after 3 critical reds · 6934 common-mode
+     magnetometer failure — clean 19:22 after 5 non-clean builds (StepDefinitionNotFound x2 +
+     canceled + test_land_airplane MovementException x2), counted Ready, flagged FLAKE.
+   · SCITL2 (12): scenario-clean 8671, 8670, 8669, 8667, 6455, 6453, 6452, 6451 (131-320 tests
+     each); critical-tests-clean with scaffolding noise 8675, 8668, 6456, 6443.
+
+════════════════════════════════════════════════════════════════════
+NOISE (kept separate — do not let it dominate)
+ · SETUP-ABORT, lab_configuration passed 0: ONE SCITL2 build (8677, 38150521, 22:00 PST) —
+   FailedToSetHVDCVoltageException "Alarm Voltage 24.0-27.0V after 5 retries, last
+   {1:25,2:0,3:25,4:25}" (pack 2 only; every later build launched). Zero feature information.
+   Down from 38+ aborts last night.
+ · Excluded/harness: 3012 fcs_button CannotVerifyCondition (16 rows over 3 builds).
+ · Scaffolding: tuning-param 30-retry (SCITL2 8675/6456/6443, CRITL 2684/10670), ESC-5
+   EscTelemetryUnrecoverable (8668), 10670 network_1_fails / open_contactor setups.
+ · Sim-quality post-flight trips (review-class, sim-side): 3012.
+ · Canceled build 38152692 (6934, "interrupted by stop") — operator/user cancel, not a result.
+ · Raw TeamCity "failed" counts (5-9 per build) are mostly the families above. 8 of the 29
+   CRITL SaaS builds ended red but "clean" on the critical lens (scaffolding/excluded only).
+
+════════════════════════════════════════════════════════════════════
+DATA-QUALITY WATCH (standing 2026-10-20; visibility only, NO Kata)
+ · Tests with NO verification step: 5 of 182 (readiness denominator 177). Total grew 179 -> 182
+   (+3) with no-verify unchanged at 5 -> the 3 newly added tests carry verifications.
+ · SCRIPTED-FLIGHT (the concern): 1 — s4sysv_41 claw_from_fly_mode_safety_interlocks (7 builds).
+   Unchanged.
+ · Hardware-emulation (EXPECTED, mention lightly): 4389, 4570, 4763, 6952.
+ · changes.new = none · changes.resolved = none. No NEW scripted-flight no-verify; nothing
+   newly gaining a verify. No flag to Ronaldinho/Adrian this window.
+
+════════════════════════════════════════════════════════════════════
+CELEBRATE — newly clean
+ · 6269 (loss of power to an HRR): first critical-tests-clean on record (was 0 of 4) — all
+   three iterations passed clean 11/25 15:28-16:05 PST. Rollup will confirm after the 15:00 refresh.
+ · SCITL2 is producing signal again: 12 scenarios critical-tests-clean in one night, 8 fully
+   scenario-clean, after two days of HVDC setup-aborts.
+ · 6934 recovered (flake cleared) and 12744 80kt station-6 clean.
+ · Rollup newly_clean (prior window 11/24→11/25, raw=feature): 2758 powered-network nominal
+   operation; feature also 10670 (steps 6-8); variants 11809 (x4: 120kt vsc3 real/unreal,
+   160kt vsc2 real, 60kt vsc1 unreal) and 12744 120kt station-4.
+
+════════════════════════════════════════════════════════════════════
+ROUTING + NEED
+
+SETUP-ABORT / lab_configuration → Gattuso
+ NEED: Gattuso — SCITL1 agent itl-sim05 still unregistered (connected=false, day 3, enabled=true):
+   SCITL1 ran 0 builds; the 22:00 chain + 2 nightlies are stranded. Teamcity-agent on the
+   sim PC needs a host-side check/restart; nothing can run on SCITL1 until then.
+ NEED: Gattuso/Rashad — SCITL2 HVDC: recovered (648.9 V steady since ~22:30 PST 11/25, one
+   pack-2 abort at 22:00), but root cause unverified. It has flapped for 8 days — confirm
+   the supply fix before the next unattended batch. Then rerun 8677 on SCITL2 (Never ran).
+
+REAL TEST FAILURE → Ronaldinho + Buffon
+ · CRITICAL: 3012 (AngularVelocityBodyY after fault clear — 2 nights, 0/18 ever clean) and
+   7747 (ESC blue 1 receives no data after reset; FM-037 shape).
+ · REVIEW: 10670 steps 16-19 (contactor / one-battery mac state), 12744 station 3
+   (AssertionError hold state, repeats across stations), 2684 + 6269 (NotFoundBIT: BIT name
+   missing from master test set — test/software BIT skew), 10623 (loaded software missing
+   QuadInverterEmulatorTuningDatabase param), 6454 (maestro exit 1 mid-run, SCITL2 harness).
+ · Add 10623 (and the new 10670 test names) to tests.json classification.
+
+CI-CONFIG → Maldini's lane / Rashad
+ · Report fires 08:05, rollup refreshes 15:00 -> dashboard summary one window behind (unchanged
+   recommendation: move the rollup refresh before the 08:05 dispatch). Supervisor gates.
+ · SCITL2 scitl_2_nightly (38148362, 38155373) + FSCI nightly chain (38154979-85) wait "no
+   idle compatible agents" because itl-sim03 is busy draining ~30 queued S4SYSV builds
+   (DarkCSI 38152685 running now) — EXPECTED, not a strand. Recheck once it goes idle.
+ · SCITL1 nightlies (38148356, 38155374): REAL strand (agent down), not the 0-compatible mismatch.
+ · DARK coverage: SCITL1, ITL1, MCL (infra), not feature results.
+
+Kata/playbook: one NEW distinct signature — NotFoundBIT "BIT … not found in master test set"
+(playbook entry added). No Kata (automation-result rule; no new CI-config infra bug).

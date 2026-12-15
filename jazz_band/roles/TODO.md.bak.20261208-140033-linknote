@@ -1,0 +1,17 @@
+# Cross-agent / orchestrator queue (Zoe)
+
+Zoe-facing TODOs that span MULTIPLE agents or concern the overall jazz_band setup, so they
+belong to no single agent's TODO.md. Agent-specific items live in each
+~/jazz_band/roles/<role>/TODO.md. Same format; newest first.
+
+- [ ] (YYYY-MM-DD / by <who>) <the task or the ask> -- <why / context>
+
+## Open
+- [ ] (2026-12-07 / by Zoe) Set up a ticketing / project-management system for the agents -- so Zoe does not lose track of ongoing investigations; a place to log, assign, and follow open investigations across the jazz_band fleet (tickets/status per investigation).
+- [ ] (2026-12-04 / by Zoe) Create a Lab Manager agent that continuously reads Jira tickets and prompts the SMEs to refresh their memories when there are new findings -- new orchestration agent; watch Jira for new findings and nudge the relevant SME agents to update MEMORY.md.
+- [ ] (2026-12-04 / by Zoe) Link my agents to Rashad's agents -- connect the jazz_band fleet with Rashad Ajward's agent team (interop / shared context); define the mechanism.
+- [ ] (2026-12-04 / by Zoe) Create a program schedule / Smartsheet agent -- an agent that tracks the program schedule via Smartsheet.
+- [ ] (2026-12-04 / by Zoe) Create a Flight Sensors SME agent -- new jazz_band SME role for flight sensors.
+- [ ] (2026-12-04 / by Zoe) Create a Pilot Inceptor SME agent -- new jazz_band SME role for the pilot inceptors.
+- [ ] (2026-12-04 / by Zoe) Create a CLAW SME agent -- new jazz_band SME role for CLAW (control laws).
+- [x] (2026-12-04 / by Zoe; done 2026-12-04) Make ALL agents' outputs CONCISE by default -- lead with the direct answer, keep it short, and offer "want more?" / expandable detail instead of long write-ups. Apply as a house-style line across every agent's identity (CLAUDE.md / role file), including the concierge chat.

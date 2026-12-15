@@ -1,0 +1,20 @@
+# === STAGED cron line — NOT INSTALLED ===
+# Built 2026-10-15 by lab-project-manager. Surfaces the VFT reporting-drift check on the dashboard.
+#
+# GATE: do NOT install/activate this until the Supervisor confirms vft_sync_check.py is on
+# main / pulled onto the box. (As of 2026-10-15 git shows it already merged to origin/main and the
+# box checkout is on main with the file present — so this is expected to be a quick go once the
+# Supervisor gives the explicit word. lab-pm is holding on that confirmation, per the task.)
+#
+# Cadence: 08:50 daily — after the 08:35 databricks sync / 08:00 conductor-clear, just before the
+# 09:00 activity/report window opens, so the dashboard carries a fresh VFT-sync at the start of the
+# reporting day. Read-only check; flock prevents overlap.
+#
+# TO ACTIVATE (after Supervisor confirm):
+#   ( crontab -l; cat ~/lab-team/vft-sync-cron.staged | grep -v '^#' ) | crontab -
+#   # then verify:  crontab -l | grep vft-sync-cycle
+
+# VFT reporting-drift check -> dashboard (read-only, durable publish). STAGED 2026-10-15.
+50 8 * * * /usr/bin/flock -n -o /tmp/vft-sync.lock /home/rashad.ajward/lab-team/vft-sync-cycle.sh >> /home/rashad.ajward/lab-team/vft-sync-cron.log 2>&1
+
+# === ACTIVATED 2026-10-15 by Supervisor (live confirm): this line is now INSTALLED in crontab. Do NOT re-install (would duplicate). Kept for provenance. ===

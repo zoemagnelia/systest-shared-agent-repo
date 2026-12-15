@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ITL Lab Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --panel-2:#fbfcfd; --ink:#11161c; --ink-2:#5a6672;
+    --line:#e5e9ee; --line-2:#eef1f5; --accent:#2f6df6; --accent-ink:#1b4fd0;
+    --ok:#1f9d63; --ok-bg:#e7f6ee; --warn:#c77700; --warn-bg:#fcf1dd;
+    --err:#d23b3b; --err-bg:#fbe7e7; --chip:#eef2f7; --shadow:0 1px 2px rgba(16,22,28,.05),0 2px 8px rgba(16,22,28,.04);
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0f1318; --panel:#161b22; --panel-2:#12171d; --ink:#e8edf3; --ink-2:#9aa7b4;
+    --line:#242c35; --line-2:#1c232b; --accent:#5a8bff; --accent-ink:#8fb0ff;
+    --ok:#39c07d; --ok-bg:#12271d; --warn:#e0a53b; --warn-bg:#2a2112; --err:#f06a6a; --err-bg:#2a1515;
+    --chip:#1d242d; --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.25);
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0f1318; --panel:#161b22; --panel-2:#12171d; --ink:#e8edf3; --ink-2:#9aa7b4;
+    --line:#242c35; --line-2:#1c232b; --accent:#5a8bff; --accent-ink:#8fb0ff;
+    --ok:#39c07d; --ok-bg:#12271d; --warn:#e0a53b; --warn-bg:#2a2112; --err:#f06a6a; --err-bg:#2a1515;
+    --chip:#1d242d; --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 10px rgba(0,0,0,.25);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:14px; line-height:1.45;
+    padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto}
+  .tabbar{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .tab{appearance:none;background:none;border:none;cursor:pointer;font:inherit;font-weight:600;color:var(--ink-2);padding:10px 16px;border-radius:9px 9px 0 0;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--accent-ink);border-bottom-color:var(--accent)}
+  .view{display:none}
+  .view.active{display:block}
+  .masthead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:18px}
+  .title{display:flex;flex-direction:column;gap:2px;margin-right:auto}
+  .title h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .title .sub{color:var(--ink-2);font-size:12.5px;max-width:720px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--panel)}
+  .pill .dot{width:7px;height:7px;border-radius:50%}
+  .pill.ok{color:var(--ok);background:var(--ok-bg);border-color:transparent}.pill.ok .dot{background:var(--ok)}
+  .pill.run{color:var(--accent-ink);background:var(--chip);border-color:transparent}.pill.run .dot{background:var(--accent)}
+  .pill.err{color:var(--err);background:var(--err-bg);border-color:transparent}.pill.err .dot{background:var(--err)}
+  .pill.draft{color:var(--warn);background:var(--warn-bg);border-color:transparent}.pill.draft .dot{background:var(--warn)}
+  .kv{font-size:12px;color:var(--ink-2)} .kv b{color:var(--ink);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  @media (max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;box-shadow:var(--shadow)}
+  .tile .label{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);font-weight:600}
+  .tile .num{font-size:26px;font-weight:700;margin-top:6px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .tile .foot{font-size:11.5px;color:var(--ink-2);margin-top:2px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+  .panel>h2{font-size:13px;font-weight:600;margin:0;padding:12px 15px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;gap:8px}
+  .panel>h2 .count{color:var(--ink-2);font-weight:500}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 15px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2);font-weight:600;background:var(--panel-2)}
+  tr:last-child td{border-bottom:none}
+  .mono{font-family:var(--mono);font-size:12.5px}
+  .tag{display:inline-block;padding:1px 7px;border-radius:6px;background:var(--chip);color:var(--ink-2);font-size:11px;font-weight:600;margin:1px 3px 1px 0}
+  .s-ok{color:var(--ok);font-weight:600}.s-changes{color:var(--warn);font-weight:600}.s-error{color:var(--err);font-weight:600}
+  .names span{display:block;color:var(--ink-2)}.names span.pick{color:var(--ink);font-weight:600}
+  .callout{margin:12px 15px;padding:9px 12px;border-radius:9px;background:var(--chip);color:var(--ink-2);font-size:12px;border:1px solid var(--line-2)}
+  .empty{padding:18px 15px;color:var(--ink-2);font-size:13px}
+  .foot-note{color:var(--ink-2);font-size:11.5px;text-align:center;margin-top:10px}
+  .err-banner{display:none;background:var(--err-bg);color:var(--err);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px;font-weight:500}
+  a{color:var(--accent-ink);text-decoration:none} a:hover{text-decoration:underline}
+  /* mdLite */
+  .md p{margin:0 0 8px} .md ul{margin:4px 0 10px;padding-left:20px} .md li{margin:2px 0}
+  .md code{font-family:var(--mono);font-size:12px;background:var(--chip);padding:1px 5px;border-radius:5px}
+  .md strong{font-weight:700;color:var(--ink)}
+  /* Training */
+  .t-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+  .btn{appearance:none;cursor:pointer;font:inherit;font-weight:600;font-size:12.5px;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 11px}
+  .btn:hover{color:var(--ink);border-color:var(--ink-2)}
+  .t-toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+  .t-toc a{font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--chip);color:var(--ink-2)}
+  .t-toc a:hover{color:var(--ink);text-decoration:none}
+  .sec{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;scroll-margin-top:12px}
+  .sec>.sec-head{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;padding:14px 16px}
+  .sec>.sec-head:hover{background:var(--panel-2)}
+  .sec-head h3{font-size:15px;font-weight:700;margin:0;flex:1;letter-spacing:-.01em}
+  .sec-head .prog{font-size:11.5px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .chev{width:9px;height:9px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(-45deg);transition:transform .15s;flex:none}
+  .sec.open .chev{transform:rotate(45deg)}
+  .sec-body{display:none;padding:0 16px 14px;border-top:1px solid var(--line-2)}
+  .sec.open .sec-body{display:block}
+  .sec-body>.md{padding-top:12px}
+  /* checklist */
+  .steps{list-style:none;margin:10px 0 2px;padding:0}
+  .steps li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-2);align-items:flex-start}
+  .steps li:last-child{border-bottom:none}
+  .steps input{margin-top:2px;width:16px;height:16px;accent-color:var(--accent);flex:none;cursor:pointer}
+  .steps .lbl{font-size:13.5px}
+  .steps li.done .lbl{color:var(--ink-2);text-decoration:line-through}
+  .steps .note{display:block;color:var(--ink-2);font-size:12px;margin-top:3px;white-space:pre-wrap}
+  /* fault cards */
+  .faults{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 2px}
+  @media(min-width:720px){.faults{grid-template-columns:1fr 1fr}}
+  .fault{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel-2)}
+  .fault>.f-head{display:flex;align-items:center;gap:8px;cursor:pointer;padding:11px 13px}
+  .fault>.f-head:hover{background:var(--chip)}
+  .fault .f-name{font-weight:700;font-size:13.5px;flex:1}
+  .badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--chip);color:var(--ink-2);flex:none}
+  .badge.crit{background:var(--err-bg);color:var(--err)}
+  .fault .f-body{display:none;padding:0 13px 12px;font-size:13px}
+  .fault.open .f-body{display:block}
+  .fault .when{color:var(--ink-2);font-size:12px;font-style:italic;margin:8px 0}
+  .todo{background:var(--warn-bg);border:1px solid transparent;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .todo h3{margin:0 0 8px;font-size:14px;color:var(--warn)}
+  .todo ul{margin:0;padding-left:20px} .todo li{margin:4px 0;font-size:13px}
+  /* fault learning modes */
+  .fmode{display:flex;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
+  .fmode .btn.on{color:var(--accent-ink);border-color:var(--accent);background:var(--chip)}
+  .fc-wrap{max-width:540px;margin:6px auto 0}
+  .fcard{position:relative;min-height:180px;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);box-shadow:var(--shadow);padding:22px 20px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .fcard:hover{border-color:var(--ink-2)}
+  .fcard .side-label{position:absolute;top:10px;right:14px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+  .fcard .q{font-size:15.5px;line-height:1.5}
+  .fcard .hint{font-size:12px;color:var(--ink-2)}
+  .fc-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+  .fc-count{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+  .quiz{max-width:560px;margin:6px auto 0}
+  .q-stem{font-size:14.5px;font-weight:600;margin:0 0 12px;line-height:1.5}
+  .q-opt{display:block;width:100%;text-align:left;font:inherit;font-size:13.5px;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 13px;margin-bottom:8px}
+  .q-opt:hover:enabled{border-color:var(--ink-2)}
+  .q-opt.correct{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:600}
+  .q-opt.wrong{border-color:var(--err);background:var(--err-bg);color:var(--err)}
+  .q-opt:disabled{cursor:default}
+  .q-feed{font-size:12.5px;color:var(--ink-2);margin:4px 0 10px}
+  .q-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+  .q-score{font-size:13px;font-weight:600}
+  /* chat */
+  .chat-gate{max-width:420px;margin:10px 0}
+  .chat-gate input{width:100%;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink)}
+  .chat-gate .btn{margin-top:10px}
+  .chat-note{font-size:12px;color:var(--err);margin:8px 0 0;min-height:16px}
+  .chat-log{display:flex;flex-direction:column;gap:10px;margin:6px 0 14px;max-width:760px}
+  .msg{padding:10px 13px;border-radius:12px;font-size:13.5px;line-height:1.55;max-width:88%;word-wrap:break-word}
+  .msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+  .msg.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px}
+  .msg.bot .md p:last-child{margin-bottom:0}
+  .msg.sys{align-self:center;background:var(--chip);color:var(--ink-2);font-size:12px;text-align:center}
+  .msg.thinking{align-self:flex-start;color:var(--ink-2);font-style:italic;font-size:13px}
+  .chat-form{display:flex;gap:8px;max-width:760px;position:sticky;bottom:8px}
+  .chat-form input{flex:1;font:inherit;font-size:14px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+  .chat-form .btn{padding:0 18px;font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabbar" role="tablist">
+    <button class="tab active" data-tab="monitor" role="tab">Lab Monitor</button>
+    <button class="tab" data-tab="triage" role="tab">Triage Routing</button>
+    <button class="tab" data-tab="training" role="tab">ITL Training</button>
+    <button class="tab" data-tab="chat" role="tab">Ask ITL</button>
+  </div>
+
+  <!-- Lab Monitor -->
+  <section id="view-monitor" class="view active">
+    <div class="err-banner" id="errBanner"></div>
+    <div class="masthead">
+      <div class="title"><h1>Lab Configuration Monitor</h1><div class="sub">Jira Asset Management · ITL · SCITL1 · SCITL2</div></div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="grid" id="tiles"></div>
+    <div class="panel"><h2>Labs <span class="count" id="labsCount"></span></h2><div id="labs"></div></div>
+    <div class="panel"><h2>Recent configuration changes <span class="count" id="changesCount"></span></h2><div id="changes"></div></div>
+    <div class="panel"><h2>Naming standardization <span class="count" id="suggCount"></span></h2><div class="callout">Suggestions only — proposed for review, never applied automatically.</div><div id="sugg"></div></div>
+    <div class="foot-note" id="footNote"></div>
+  </section>
+
+  <!-- Triage Routing (polarion_expert / Duke) -->
+  <section id="view-triage" class="view">
+    <div class="masthead">
+      <div class="title"><h1>Triage Routing &amp; Findings</h1><div class="sub" id="tr-sub"></div></div>
+      <div class="meta" id="tr-meta"></div>
+    </div>
+    <div class="err-banner" id="trErr"></div>
+    <div class="grid" id="tr-tiles"></div>
+    <div id="tr-agents"></div>
+    <div class="panel"><h2>Unassigned test cases <span class="count" id="tr-unassignedCount"></span></h2><div class="callout">No review agent mapped yet &mdash; awaiting an owner from Zoe.</div><div id="tr-unassigned"></div></div>
+    <div class="foot-note" id="tr-foot"></div>
+  </section>
+
+  <!-- ITL Training -->
+  <section id="view-training" class="view">
+    <div class="masthead">
+      <div class="title"><h1 id="t-title">ITL — New Test Director Training</h1><div class="sub" id="t-sub"></div></div>
+      <div class="meta" id="t-meta"></div>
+    </div>
+    <div class="err-banner" id="tErr"></div>
+    <div class="t-controls" id="t-controls" style="display:none">
+      <button class="btn" id="expandAll">Expand all</button>
+      <button class="btn" id="collapseAll">Collapse all</button>
+      <button class="btn" id="resetChecks">Reset checkboxes</button>
+    </div>
+    <div class="t-toc" id="t-toc"></div>
+    <div id="t-todos"></div>
+    <div id="t-sections"></div>
+    <div class="foot-note" id="t-foot"></div>
+  </section>
+
+  <!-- Ask ITL (concierge chat) -->
+  <section id="view-chat" class="view">
+    <div class="masthead"><div class="title"><h1>Ask ITL</h1><div class="sub">A read-only concierge. Answers come only from the approved ITL training material and the lab agents' notes — it can't take actions or command the other agents. Password required; replies take a few seconds.</div></div></div>
+    <div class="chat-gate" id="chat-gate">
+      <input id="chat-pw" type="password" placeholder="Enter access password" autocomplete="off">
+      <button class="btn" id="chat-unlock">Unlock</button>
+      <div class="chat-note" id="chat-gate-msg"></div>
+    </div>
+    <div id="chat-main" style="display:none">
+      <div class="chat-log" id="chat-log"></div>
+      <form class="chat-form" id="chat-form" autocomplete="off">
+        <input id="chat-input" type="text" placeholder="Ask about running the ITL…" maxlength="2000">
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script>
+const REFRESH_MS=60000;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function relTime(iso){if(!iso)return '—';const t=Date.parse(iso);if(isNaN(t))return esc(iso);const s=Math.round((Date.now()-t)/1000),a=Math.abs(s);const f=(n,u)=>`${n} ${u}${n===1?'':'s'} ${s<0?'from now':'ago'}`;if(a<60)return 'just now';if(a<3600)return f(Math.round(a/60),'min');if(a<86400)return f(Math.round(a/3600),'hour');return f(Math.round(a/86400),'day');}
+function absTime(iso){if(!iso)return '';const d=new Date(iso);return isNaN(d)?'':d.toLocaleString([],{dateStyle:'medium',timeStyle:'short'});}
+/* mdLite: escape, then **bold**, `code`, - bullets, paragraphs */
+function mdLite(src){
+  const lines=String(src||'').split('\n'); let html='',inUl=false;
+  const inline=t=>esc(t).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  let para=[];
+  const flushP=()=>{ if(para.length){ html+='<p>'+para.map(inline).join('<br>')+'</p>'; para=[]; } };
+  for(const ln of lines){
+    const t=ln.trim();
+    if(/^[-•]\s+/.test(t)){ flushP(); if(!inUl){html+='<ul>';inUl=true;} html+='<li>'+inline(t.replace(/^[-•]\s+/,''))+'</li>'; }
+    else if(t===''){ if(inUl){html+='</ul>';inUl=false;} flushP(); }
+    else { if(inUl){html+='</ul>';inUl=false;} para.push(t); }
+  }
+  if(inUl)html+='</ul>'; flushP(); return html||'';
+}
+/* training state (declared early so boot-time tab restore can call loadTraining safely) */
+let trainingLoadedAt=0, ckKey='itlhub_checks_v1', FAULTS=[], fcIdx=0, fcFlip=false, fcOrder=[], quizQ=[], quizI=0, quizScore=0, quizAnswered=false;
+
+/* tabs */
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+  const t=btn.dataset.tab;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+t));
+  try{localStorage.setItem('itlhub_tab',t);}catch(e){}
+  if(t==='training')loadTraining();
+  if(t==='chat')chatOpen();
+  if(t==='triage')loadTriage();
+}));
+(function(){try{const t=localStorage.getItem('itlhub_tab');if(t){const b=document.querySelector('.tab[data-tab="'+t+'"]');if(b)b.click();}}catch(e){}})();
+
+/* ---- Lab Monitor ---- */
+function statePill(st){const s=(st||'').toLowerCase();if(s==='running')return '<span class="pill run"><span class="dot"></span>Running</span>';if(s==='error')return '<span class="pill err"><span class="dot"></span>Error</span>';return '<span class="pill ok"><span class="dot"></span>Idle</span>';}
+const LAB_ORDER={ITL:0,SCITL1:1,SCITL2:2};
+function renderMonitor(d){const st=d.status||{};
+  document.getElementById('meta').innerHTML=statePill(st.agentState)+`<span class="kv">Last run <b title="${esc(absTime(st.lastRunAt))}">${esc(relTime(st.lastRunAt))}</b></span><span class="kv">Next <b title="${esc(absTime(st.nextRunAt))}">${esc(relTime(st.nextRunAt))}</b></span><span class="kv">Host <b class="mono">${esc(st.host||'—')}</b></span>`;
+  const labs=(d.labs||[]).slice().sort((a,b)=>(LAB_ORDER[a.key]??9)-(LAB_ORDER[b.key]??9));
+  const items=labs.reduce((n,l)=>n+(l.itemCount||0),0),chg=labs.reduce((n,l)=>n+(l.changesSinceLast||0),0),sugg=d.suggestions||[];
+  document.getElementById('tiles').innerHTML=[['Labs monitored',st.labsMonitored??labs.length,'Jira asset groups'],['Items tracked',items.toLocaleString(),'across all labs'],['Changes, last run',chg,chg?'need review':'no changes'],['Naming suggestions',sugg.length,'proposed']].map(([l,n,f])=>`<div class="tile"><div class="label">${esc(l)}</div><div class="num">${esc(n)}</div><div class="foot">${esc(f)}</div></div>`).join('');
+  document.getElementById('labsCount').textContent=`· ${labs.length}`;
+  document.getElementById('labs').innerHTML=labs.length?`<table><thead><tr><th>Lab</th><th>Asset</th><th>Items</th><th>Δ last run</th><th>Status</th><th>Checked</th></tr></thead><tbody>${labs.map(l=>`<tr><td><b>${esc(l.name||l.key)}</b></td><td><a href="${esc(l.assetUrl||'#')}" target="_blank" rel="noopener" class="mono">${esc(l.assetId||'')}</a></td><td class="mono">${esc((l.itemCount||0).toLocaleString())}</td><td class="mono">${l.changesSinceLast?('+'+l.changesSinceLast):'0'}</td><td class="${l.status==='ok'?'s-ok':l.status==='error'?'s-error':'s-changes'}">${esc(l.status||'')}</td><td class="kv">${esc(relTime(l.lastCheckedAt))}</td></tr>`).join('')}</tbody></table>`:`<div class="empty">No lab data yet.</div>`;
+  const changes=d.changes||[];document.getElementById('changesCount').textContent=`· ${changes.length}`;
+  document.getElementById('changes').innerHTML=changes.length?`<table><thead><tr><th>Lab</th><th>Item</th><th>Part #</th><th>Field</th><th>Was</th><th>Now</th></tr></thead><tbody>${changes.map(c=>`<tr><td>${esc(c.lab)}</td><td>${esc(c.item)}</td><td class="mono">${esc(c.partNumber)}</td><td>${esc(c.field)}</td><td class="kv">${esc(c.oldValue)}</td><td><b>${esc(c.newValue)}</b></td></tr>`).join('')}</tbody></table>`:`<div class="empty">No configuration changes detected in the latest run.</div>`;
+  const sorted=sugg.slice().sort((a,b)=>String(a.partNumber).localeCompare(String(b.partNumber)));document.getElementById('suggCount').textContent=`· ${sugg.length}`;
+  document.getElementById('sugg').innerHTML=sorted.length?`<table><thead><tr><th>Part #</th><th>Labs</th><th>Current names</th><th>Suggested</th></tr></thead><tbody>${sorted.map(s=>`<tr><td class="mono">${esc(s.partNumber)}</td><td>${(s.labs||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</td><td class="names">${(s.currentNames||[]).map(n=>`<span class="${n===s.suggestedName?'pick':''}">${esc(n)||'<i>(blank)</i>'}</span>`).join('')}</td><td><b>${esc(s.suggestedName)}</b></td></tr>`).join('')}</tbody></table>`:`<div class="empty">No naming suggestions.</div>`;
+  document.getElementById('footNote').textContent=`Data written by monitor.py on ${st.host||'host'} · auto-refreshes every ${REFRESH_MS/1000}s · last loaded ${new Date().toLocaleTimeString()}`;
+}
+async function loadMonitor(){const b=document.getElementById('errBanner');try{const r=await fetch('dashboard.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);renderMonitor(await r.json());b.style.display='none';}catch(e){b.textContent='Could not load monitor data ('+e.message+'). Will retry.';b.style.display='block';}}
+
+/* ---- ITL Training ---- */
+function loadChecks(){try{return JSON.parse(localStorage.getItem(ckKey)||'{}');}catch(e){return {};}}
+function saveChecks(o){try{localStorage.setItem(ckKey,JSON.stringify(o));}catch(e){}}
+function slug(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);}
+function sevBadge(sev){const s=(sev||'').toUpperCase();if(!s)return '';return `<span class="badge ${s==='CRITICAL'?'crit':''}">${esc(s)}</span>`;}
+function renderTraining(d){
+  const status=(d.status||'').toLowerCase();
+  const pill=status==='draft'?'<span class="pill draft"><span class="dot"></span>Draft — pending approval</span>':status==='approved'?'<span class="pill ok"><span class="dot"></span>Approved</span>':(d.status?`<span class="pill">${esc(d.status)}</span>`:'');
+  document.getElementById('t-title').textContent=d.title||'ITL — New Test Director Training';
+  document.getElementById('t-sub').textContent=d.source?('Source: '+d.source):'';
+  document.getElementById('t-meta').innerHTML=pill+(d.updatedAt?`<span class="kv">Updated <b title="${esc(absTime(d.updatedAt))}">${esc(relTime(d.updatedAt))}</b></span>`:'');
+  const secs=Array.isArray(d.sections)?d.sections:[];
+  document.getElementById('t-controls').style.display=secs.length?'flex':'none';
+  document.getElementById('t-toc').innerHTML=secs.map((s,i)=>`<a href="#sec${i}">${esc(s.heading||('Section '+(i+1)))}</a>`).join('');
+  // TODOs
+  const todos=Array.isArray(d.todos)?d.todos:[];
+  document.getElementById('t-todos').innerHTML=todos.length?`<div class="todo"><h3>⚑ Open items / TODO for Zoe</h3><ul>${todos.map(t=>`<li>${mdLite(t)}</li>`).join('')}</ul></div>`:'';
+  const checks=loadChecks();
+  document.getElementById('t-sections').innerHTML=secs.length?secs.map((s,i)=>{
+    const steps=Array.isArray(s.steps)?s.steps:[]; const faults=Array.isArray(s.faults)?s.faults:[];
+    let done=0; const stepsHtml=steps.length?`<ul class="steps">${steps.map((st,j)=>{const id='s'+i+'_'+j;const ck=!!checks[id];if(ck)done++;return `<li class="${ck?'done':''}" data-ck="${id}"><input type="checkbox" ${ck?'checked':''} data-ck="${id}"><div><span class="lbl">${esc(st.label||'')}</span>${st.note?`<span class="note">${esc(st.note)}</span>`:''}</div></li>`;}).join('')}</ul>`:'';
+    const prog=steps.length?`<span class="prog" data-prog="${i}">${done}/${steps.length}</span>`:'';
+    if(faults.length)FAULTS=faults;
+    const faultsHtml=faults.length?faultSection(faults):'';
+    const body=s.body?`<div class="md">${mdLite(s.body)}</div>`:'';
+    const open=i===0?'open':'';
+    return `<div class="sec ${open}" id="sec${i}"><div class="sec-head" data-sec="${i}"><h3>${esc(s.heading||('Section '+(i+1)))}</h3>${prog}<span class="chev"></span></div><div class="sec-body">${body}${stepsHtml}${faultsHtml}</div></div>`;
+  }).join(''):'<div class="empty">No training sections yet.</div>';
+  wireTraining();
+  document.getElementById('t-foot').textContent=`Written by ITL-instructor · last loaded ${new Date().toLocaleTimeString()}`;
+}
+function wireTraining(){
+  document.querySelectorAll('.sec-head').forEach(h=>h.onclick=e=>{if(e.target.tagName==='A')return;h.parentElement.classList.toggle('open');});
+  document.querySelectorAll('.fault .f-head').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+  document.querySelectorAll('.steps input[type=checkbox]').forEach(cb=>cb.onchange=()=>{
+    const checks=loadChecks(); const id=cb.dataset.ck; checks[id]=cb.checked; saveChecks(checks);
+    const li=cb.closest('li'); li.classList.toggle('done',cb.checked);
+    // update section progress
+    const sec=cb.closest('.sec'); const i=sec.id.replace('sec',''); const boxes=sec.querySelectorAll('.steps input[type=checkbox]');
+    const done=[...boxes].filter(b=>b.checked).length; const p=sec.querySelector('[data-prog]'); if(p)p.textContent=done+'/'+boxes.length;
+  });
+  document.querySelectorAll('.t-toc a').forEach(a=>a.onclick=()=>{const id=a.getAttribute('href').slice(1);const el=document.getElementById(id);if(el)el.classList.add('open');});
+  document.querySelectorAll('.fmode .btn').forEach(b=>b.onclick=()=>{
+    const m=b.dataset.fmode, bar=b.parentElement, sec=b.closest('.sec');
+    bar.querySelectorAll('.btn').forEach(x=>x.classList.toggle('on',x===b));
+    sec.querySelector('#fm-study').style.display=m==='study'?'':'none';
+    sec.querySelector('#fm-cards').style.display=m==='cards'?'':'none';
+    sec.querySelector('#fm-quiz').style.display=m==='quiz'?'':'none';
+    if(m==='cards')fcInit(); if(m==='quiz')quizInit();
+  });
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function firstLine(s){return String(s||'').split('\n').map(x=>x.trim()).filter(Boolean)[0]||'';}
+function faultCardsHtml(faults){return `<div class="faults">${faults.map((f,k)=>`<div class="fault" data-f="${k}"><div class="f-head"><span class="f-name">${esc(f.name||'Fault')}</span>${sevBadge(f.severity)}<span class="chev"></span></div><div class="f-body">${f.when?`<div class="when">When: ${esc(f.when)}</div>`:''}<div class="md">${mdLite(f.procedure||f.body||'')}</div></div></div>`).join('')}</div>`;}
+function faultSection(faults){return `<div class="fmode"><button class="btn on" data-fmode="study">Study</button><button class="btn" data-fmode="cards">Flashcards</button><button class="btn" data-fmode="quiz">Quiz</button></div><div id="fm-study">${faultCardsHtml(faults)}</div><div id="fm-cards" style="display:none"></div><div id="fm-quiz" style="display:none"></div>`;}
+function fcInit(){fcOrder=FAULTS.map((_,i)=>i);fcIdx=0;fcFlip=false;fcRender();}
+function fcRender(){
+  const el=document.getElementById('fm-cards'); if(!el||!FAULTS.length)return;
+  const f=FAULTS[fcOrder[fcIdx]];
+  const front=f.when?('<div class="q"><strong>When:</strong> '+esc(f.when)+'</div><div class="hint">Tap to reveal the method &amp; procedure</div>'):('<div class="q">'+esc(f.name)+'</div><div class="hint">Tap to reveal the procedure</div>');
+  const back='<div class="q"><strong>'+esc(f.name)+'</strong> '+sevBadge(f.severity)+'</div><div class="md">'+mdLite(f.procedure||'')+'</div>';
+  el.innerHTML='<div class="fc-wrap"><div class="fcard" id="thecard"><span class="side-label">'+(fcFlip?'Answer':'Scenario')+'</span>'+(fcFlip?back:front)+'</div><div class="fc-nav"><button class="btn" id="fcPrev">&lsaquo; Prev</button><span class="fc-count">'+(fcIdx+1)+' / '+FAULTS.length+'</span><button class="btn" id="fcNext">Next &rsaquo;</button><button class="btn" id="fcShuf">Shuffle</button></div></div>';
+  document.getElementById('thecard').onclick=()=>{fcFlip=!fcFlip;fcRender();};
+  document.getElementById('fcPrev').onclick=e=>{e.stopPropagation();fcIdx=(fcIdx-1+FAULTS.length)%FAULTS.length;fcFlip=false;fcRender();};
+  document.getElementById('fcNext').onclick=e=>{e.stopPropagation();fcIdx=(fcIdx+1)%FAULTS.length;fcFlip=false;fcRender();};
+  document.getElementById('fcShuf').onclick=e=>{e.stopPropagation();fcOrder=shuffle(fcOrder);fcIdx=0;fcFlip=false;fcRender();};
+}
+function quizInit(){
+  const pool=FAULTS.filter(f=>f.when); const names=FAULTS.map(f=>f.name);
+  quizQ=shuffle(pool).map(f=>({stem:f.when, answer:f.name, opts:shuffle([f.name].concat(shuffle(names.filter(n=>n!==f.name)).slice(0,3))), note:(f.severity?('['+f.severity+'] '):'')+firstLine(f.procedure)}));
+  quizI=0;quizScore=0;quizAnswered=false;quizRender();
+}
+function quizRender(){
+  const el=document.getElementById('fm-quiz'); if(!el)return;
+  if(!quizQ.length){el.innerHTML='<div class="empty">Not enough data for a quiz.</div>';return;}
+  if(quizI>=quizQ.length){el.innerHTML='<div class="quiz"><div class="q-score">Score: '+quizScore+' / '+quizQ.length+'</div><div class="q-bar"><span class="q-feed">Nice work — review any you missed in Study or Flashcards.</span><button class="btn" id="quizRetry">Retry (reshuffle)</button></div></div>';document.getElementById('quizRetry').onclick=quizInit;return;}
+  const q=quizQ[quizI];
+  el.innerHTML='<div class="quiz"><div class="q-stem">Q'+(quizI+1)+' / '+quizQ.length+'. Which fault-injection method do you use when: '+esc(q.stem)+'?</div>'+q.opts.map(o=>'<button class="q-opt" data-opt="'+esc(o)+'">'+esc(o)+'</button>').join('')+'<div class="q-feed" id="qfeed"></div><div class="q-bar"><span class="q-score">Score: '+quizScore+'</span><button class="btn" id="quizNext" style="display:none">Next &rsaquo;</button></div></div>';
+  quizAnswered=false;
+  el.querySelectorAll('.q-opt').forEach(b=>b.onclick=()=>{
+    if(quizAnswered)return; quizAnswered=true;
+    const chosen=b.dataset.opt, correct=q.answer;
+    el.querySelectorAll('.q-opt').forEach(x=>{x.disabled=true;if(x.dataset.opt===correct)x.classList.add('correct');else if(x.dataset.opt===chosen)x.classList.add('wrong');});
+    if(chosen===correct)quizScore++;
+    document.getElementById('qfeed').innerHTML=(chosen===correct?'✓ Correct. ':'✗ Correct answer: <strong>'+esc(correct)+'</strong>. ')+esc(q.note||'');
+    document.getElementById('quizNext').style.display='';
+  });
+  const nb=document.getElementById('quizNext'); if(nb)nb.onclick=()=>{quizI++;quizRender();};
+}
+document.getElementById('expandAll').onclick=()=>document.querySelectorAll('.sec').forEach(s=>s.classList.add('open'));
+document.getElementById('collapseAll').onclick=()=>document.querySelectorAll('.sec').forEach(s=>s.classList.remove('open'));
+document.getElementById('resetChecks').onclick=()=>{saveChecks({});document.querySelectorAll('.steps input[type=checkbox]').forEach(cb=>{cb.checked=false;cb.closest('li').classList.remove('done');});document.querySelectorAll('[data-prog]').forEach(p=>{const n=p.closest('.sec').querySelectorAll('.steps input').length;p.textContent='0/'+n;});};
+async function loadTraining(force){
+  if(!force&&Date.now()-trainingLoadedAt<4000)return; trainingLoadedAt=Date.now();
+  const err=document.getElementById('tErr');
+  try{const r=await fetch('itl_training.json?ts='+Date.now(),{cache:'no-store'});
+    if(r.status===404){err.style.display='block';err.textContent='ITL-instructor is still generating the training material — this tab will fill in once it is written.';document.getElementById('t-sections').innerHTML='';document.getElementById('t-toc').innerHTML='';document.getElementById('t-todos').innerHTML='';document.getElementById('t-controls').style.display='none';return;}
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    renderTraining(await r.json());err.style.display='none';
+  }catch(e){err.style.display='block';err.textContent='Could not load the training material ('+e.message+').';}
+}
+/* ---- Ask ITL (concierge chat) ---- */
+let chatPw='';
+function chatOpen(){
+  try{chatPw=sessionStorage.getItem('itlhub_cpw')||'';}catch(e){}
+  document.getElementById('chat-gate').style.display=chatPw?'none':'';
+  document.getElementById('chat-main').style.display=chatPw?'':'none';
+}
+function chatMsg(cls,html){
+  const log=document.getElementById('chat-log');
+  const d=document.createElement('div'); d.className='msg '+cls; d.innerHTML=html; log.appendChild(d);
+  d.scrollIntoView({block:'nearest'}); return d;
+}
+function chatUnlock(){
+  const pw=document.getElementById('chat-pw').value; if(!pw)return;
+  chatPw=pw; try{sessionStorage.setItem('itlhub_cpw',pw);}catch(e){}
+  document.getElementById('chat-gate-msg').textContent='';
+  document.getElementById('chat-gate').style.display='none';
+  document.getElementById('chat-main').style.display='';
+  if(!document.getElementById('chat-log').children.length)
+    chatMsg('sys','Ask the ITL concierge a question. It answers only from the approved training material and the agents’ notes (read-only).');
+  document.getElementById('chat-input').focus();
+}
+document.getElementById('chat-unlock').onclick=chatUnlock;
+document.getElementById('chat-pw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chatUnlock();}});
+document.getElementById('chat-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const inp=document.getElementById('chat-input'); const q=inp.value.trim(); if(!q)return;
+  inp.value=''; chatMsg('user',esc(q));
+  const think=chatMsg('thinking','ITL concierge is thinking…');
+  try{
+    const r=await fetch('/api/concierge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:chatPw,question:q})});
+    think.remove();
+    if(r.status===401){
+      chatPw=''; try{sessionStorage.removeItem('itlhub_cpw');}catch(e){}
+      document.getElementById('chat-main').style.display='none';
+      document.getElementById('chat-gate').style.display='';
+      document.getElementById('chat-gate-msg').textContent='Incorrect password — try again.';
+      return;
+    }
+    const d=await r.json();
+    if(d.reply) chatMsg('bot','<div class="md">'+mdLite(d.reply)+'</div>');
+    else chatMsg('sys',esc(d.error||'No response.'));
+  }catch(err){ think.remove(); chatMsg('sys','Network error reaching the concierge.'); }
+});
+
+/* ---- Triage Routing (polarion_expert / Duke) ---- */
+function verdictClass(v){v=(v||'').toLowerCase();if(v==='failed')return 's-error';if(v==='blocked')return 's-changes';if(v==='passed')return 's-ok';return '';}
+function renderTriage(d){
+  const tr=d.testRun||{};
+  document.getElementById('tr-sub').textContent=tr.id?((tr.project?tr.project+' · ':'')+tr.id+(tr.name?' — '+tr.name:'')):'';
+  document.getElementById('tr-meta').innerHTML=(d.generatedAt?`<span class="kv">Updated <b title="${esc(absTime(d.generatedAt))}">${esc(relTime(d.generatedAt))}</b></span>`:'')+(d.generatedBy?`<span class="kv">By <b>${esc(d.generatedBy)}</b></span>`:'');
+  const agents=Array.isArray(d.agents)?d.agents:[], un=Array.isArray(d.unassigned)?d.unassigned:[];
+  const disp=agents.reduce((n,a)=>n+(a.dispatched||0),0), fnd=agents.reduce((n,a)=>n+((a.findings||[]).length),0);
+  document.getElementById('tr-tiles').innerHTML=[['Review agents',agents.length,'with cases'],['Cases dispatched',disp,'under review'],['Findings reported',fnd,fnd?'need attention':'none yet'],['Unassigned',un.length,'no agent']].map(([l,n,f])=>`<div class="tile"><div class="label">${esc(l)}</div><div class="num">${esc(n)}</div><div class="foot">${esc(f)}</div></div>`).join('');
+  document.getElementById('tr-agents').innerHTML=agents.length?agents.map(a=>{
+    const fs=Array.isArray(a.findings)?a.findings:[];
+    const head=`<h2>${esc(a.alias||a.agent||'Agent')} <span class="count">· ${esc(a.agent||'')} · ${a.dispatched||0} dispatched${a.reviewed!=null?(' · '+a.reviewed+' reviewed'):''}</span></h2>`;
+    const summary=a.summary?`<div class="callout">${esc(a.summary)}</div>`:'';
+    const table=fs.length?`<table><thead><tr><th>Case</th><th>Title</th><th>Lab</th><th>Verdict</th><th>Consistent?</th><th>Issue / evidence</th></tr></thead><tbody>${fs.map(f=>`<tr><td class="mono">${esc(f.case||'')}</td><td>${esc(f.title||'')}</td><td>${esc(f.lab||'\u2014')}</td><td class="${verdictClass(f.verdict)}">${esc(f.verdict||'—')}</td><td>${f.consistent===true?'<span class="s-ok">yes</span>':f.consistent===false?'<span class="s-error">NO</span>':'—'}</td><td>${esc(f.issue||'')}</td></tr>`).join('')}</tbody></table>`:`<div class="empty">No findings reported yet — review in progress.</div>`;
+    return `<div class="panel">${head}${summary}${table}</div>`;
+  }).join(''):`<div class="panel"><div class="empty">No agents have cases yet.</div></div>`;
+  document.getElementById('tr-unassignedCount').textContent=`· ${un.length}`;
+  document.getElementById('tr-unassigned').innerHTML=un.length?`<table><thead><tr><th>Case</th><th>Title</th><th>Subsystem</th><th>Suggested owner</th></tr></thead><tbody>${un.map(u=>`<tr><td class="mono">${esc(u.case||'')}</td><td>${esc(u.title||'')}</td><td>${esc(u.subsystem||'')}</td><td class="kv">${esc(u.suggestedOwner||'')}</td></tr>`).join('')}</tbody></table>`:`<div class="empty">No unassigned cases.</div>`;
+  document.getElementById('tr-foot').textContent=`Written by polarion_expert (Duke) · auto-refreshes every ${REFRESH_MS/1000}s · last loaded ${new Date().toLocaleTimeString()}`;
+}
+let triageLoadedAt=0;
+async function loadTriage(force){
+  if(!force&&Date.now()-triageLoadedAt<4000)return; triageLoadedAt=Date.now();
+  const err=document.getElementById('trErr');
+  try{const r=await fetch('triage.json?ts='+Date.now(),{cache:'no-store'});
+    if(r.status===404){err.style.display='block';err.textContent='No triage data yet — Duke writes it after triaging a test run.';document.getElementById('tr-agents').innerHTML='';document.getElementById('tr-unassigned').innerHTML='';document.getElementById('tr-tiles').innerHTML='';return;}
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    renderTriage(await r.json());err.style.display='none';
+  }catch(e){err.style.display='block';err.textContent='Could not load triage data ('+e.message+').';}
+}
+loadMonitor();setInterval(loadMonitor,REFRESH_MS);
+loadTriage();setInterval(loadTriage,REFRESH_MS);
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "createdAt": "2026-11-02T18:54:55Z",
+  "currentNames": [
+    "Isolation Monitor",
+    "Safety Light Controller - Control by Web"
+  ],
+  "labs": [
+    "ITL",
+    "SCITL1",
+    "SCITL2"
+  ],
+  "partNumber": "X-412-I",
+  "rationale": "3 units across ITL, SCITL1, SCITL2; Name differs from the majority for this Part Number; align the odd one(s).",
+  "status": "proposed",
+  "suggestedName": "Isolation Monitor"
+}

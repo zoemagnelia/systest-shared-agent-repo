@@ -1,0 +1,40 @@
+{
+  "updatedAt": "2026-12-14T15:40:24-08:00",
+  "cases": [
+    {
+      "id": "CASE-20261209-STA3-VP-STUCK-AT-72",
+      "title": "STA3 VP stuck at +72 hardstop / homing failures",
+      "status": "closed",
+      "owner": "zoe.magnelia",
+      "priority": "high",
+      "subsystems": [
+        "VP actuator (STA3)",
+        "pitch mechanism"
+      ],
+      "occurred": {
+        "start": "2026-12-09T16:48:00-08:00",
+        "end": "2026-12-09T16:48:50-08:00"
+      },
+      "updated": "2026-12-14T15:40:24-08:00",
+      "path": "cases/CASE-20261209-STA3-VP-STUCK-AT-72.json"
+    },
+    {
+      "id": "CASE-20261214-FAILED-INVALID-BATTERY-PACK",
+      "title": "Failed: Invalid Battery Pack Accelerometer",
+      "status": "closed",
+      "owner": "zoe.magnelia",
+      "priority": "normal",
+      "subsystems": [
+        "battery"
+      ],
+      "occurred": {
+        "start": "2026-12-14T09:57:45-08:00"
+      },
+      "updated": "2026-12-14T15:40:24-08:00",
+      "path": "cases/CASE-20261214-FAILED-INVALID-BATTERY-PACK.json"
+    }
+  ],
+  "source_index": {
+    "polarion:S4SYSV-13969": "CASE-20261214-FAILED-INVALID-BATTERY-PACK"
+  }
+}

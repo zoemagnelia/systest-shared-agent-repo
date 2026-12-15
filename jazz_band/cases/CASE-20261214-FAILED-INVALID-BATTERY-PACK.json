@@ -1,0 +1,92 @@
+{
+  "id": "CASE-20261214-FAILED-INVALID-BATTERY-PACK",
+  "title": "Failed: Invalid Battery Pack Accelerometer",
+  "status": "closed",
+  "created": "2026-12-14T13:00:03-08:00",
+  "created_by": "Quincy",
+  "owner": "zoe.magnelia",
+  "priority": "normal",
+  "subsystems": [
+    "battery"
+  ],
+  "lab": "ITL-Marina",
+  "tags": [],
+  "occurred": {
+    "start": "2026-12-14T09:57:45-08:00"
+  },
+  "links": {
+    "polarion_run": "S4SYSV-13969",
+    "jira": [],
+    "grafana": [],
+    "related_cases": []
+  },
+  "question": "Failed: Invalid Battery Pack Accelerometer [defect/draft]",
+  "data_windows": [],
+  "assigned_smes": [],
+  "tasks": [],
+  "findings": [],
+  "root_cause": {
+    "statement": "",
+    "confidence": "",
+    "status": "draft"
+  },
+  "next_actions": [],
+  "governance": {
+    "pending": [
+      {
+        "id": "P1",
+        "gate": "dismiss",
+        "summary": "Known issue — Zoe does not want this investigated (auto-opened before the no-auto-open rule).",
+        "target": {},
+        "requested_ts": "2026-12-14T14:54:27-08:00",
+        "resolved": "approve"
+      }
+    ],
+    "approvals": [
+      {
+        "pending_id": "P1",
+        "decision": "approve",
+        "by": "zoe.magnelia",
+        "by_uid": "zoe.magnelia",
+        "via": "host-cli",
+        "note": "Close it — known issue.",
+        "ts": "2026-12-14T14:54:27-08:00",
+        "applied": true
+      }
+    ],
+    "memory_commits": [],
+    "history": [
+      {
+        "ts": "2026-12-14T13:00:03-08:00",
+        "actor": "Quincy",
+        "action": "opened"
+      },
+      {
+        "ts": "2026-12-14T13:00:03-08:00",
+        "actor": "Quincy",
+        "action": "opened from polarion event S4SYSV-13969; routed to (no owner)"
+      },
+      {
+        "ts": "2026-12-14T14:54:27-08:00",
+        "actor": "Quincy",
+        "action": "requested approval [P1] dismiss: Known issue — Zoe does not want this investigated (auto-opened before the no-auto-open rule)."
+      },
+      {
+        "ts": "2026-12-14T14:54:27-08:00",
+        "actor": "zoe.magnelia (host-cli)",
+        "action": "approve P1 — Close it — known issue."
+      },
+      {
+        "ts": "2026-12-14T14:54:27-08:00",
+        "actor": "Quincy",
+        "action": "approved P1 -> dismissed + closed (no investigation)"
+      }
+    ]
+  },
+  "resolution": {
+    "disposition": "dismissed",
+    "note": "Known issue — Zoe does not want this investigated (auto-opened before the no-auto-open rule).",
+    "by": "zoe.magnelia",
+    "ts": "2026-12-14T14:54:27-08:00"
+  }
+}

@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# bdgui — Backdoor GUI Launcher
+#
+# Launch any lab GUI from any directory in your terminal.
+#
+# Usage:
+#   bdgui scitl1       Launch SCITL1 inverter control GUI
+#   bdgui scitl2       Launch SCITL2 inverter control GUI
+#   bdgui designer     Launch SCITL2 Maison Inverter (designer mode)
+#
+# Install once (adds to PATH permanently):
+#   ln -sf "$PWD/bdgui" ~/.local/bin/bdgui
+
+LAUNCHER_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+LAUNCHER_PY="$LAUNCHER_DIR/launcher_qt.py"
+DESIGNER_PY="$LAUNCHER_DIR/for_fun/designer_launcher.py"
+
+_usage() {
+    echo "Usage: bdgui [scitl1|scitl2|designer]"
+    echo ""
+    echo "  scitl1    — SCITL1 inverter control GUI"
+    echo "  scitl2    — SCITL2 inverter control GUI  (CG + Parameter Tool tabs)"
+    echo "  designer  — SCITL2 Maison Inverter mode  (for_fun)"
+    echo ""
+    echo "Launcher lives at: $LAUNCHER_DIR"
+}
+
+case "${1:-}" in
+    scitl1)
+        python3 "$LAUNCHER_PY" "$LAUNCHER_DIR/scitl1/config.yaml" &
+        ;;
+    scitl2)
+        python3 "$LAUNCHER_PY" "$LAUNCHER_DIR/scitl2/config.yaml" &
+        ;;
+    designer)
+        python3 "$DESIGNER_PY" "$LAUNCHER_DIR/scitl2/config.yaml" &
+        ;;
+    "")
+        _usage
+        ;;
+    *)
+        echo "bdgui: unknown target '${1}'"
+        echo ""
+        _usage
+        exit 1
+        ;;
+esac

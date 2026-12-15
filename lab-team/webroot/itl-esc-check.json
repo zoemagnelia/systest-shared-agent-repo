@@ -1,0 +1,6 @@
+{
+  "ts": "2026-11-20 12:30:03",
+  "status": "captured",
+  "traceback_present": false,
+  "detail": "=== ITL ESC-gate capture @ 2026-11-20 12:30:03 ===\ntrigger: powered=False max_v=0.3 state=off deployed=True\nCAP=OK newest=itl_launch_2026-11-20_12-25-39.log mtime=2026-11-20 12:29\n----- GATE2-ESC block + import traceback -----\n----- end -----\n"
+}

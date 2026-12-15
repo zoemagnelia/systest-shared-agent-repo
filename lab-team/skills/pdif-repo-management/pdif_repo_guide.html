@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDIF Repo — A Practical Guide</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --panel:#ffffff; --ink:#1c2430; --muted:#5b6675; --line:#e3e7ee;
+    --design:#2563eb; --design-bg:#eaf1ff; --maint:#16a34a; --maint-bg:#e7f6ec;
+    --readback:#7c3aed; --readback-bg:#f1e9ff; --warn:#b45309; --warn-bg:#fef3e2;
+    --accent:#0f766e; --code:#0b1220; --codeink:#e6edf3; --chip:#eef1f6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --panel:#161b22; --ink:#e6edf3; --muted:#9aa7b4; --line:#283040;
+      --design:#7aa2ff; --design-bg:#152241; --maint:#5fd88a; --maint-bg:#122a1c;
+      --readback:#c4a5ff; --readback-bg:#241640; --warn:#fbbf5b; --warn-bg:#31240f;
+      --accent:#4fd1c5; --chip:#20272f; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  header.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);
+    padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  header.top b{font-size:15px}
+  header.top nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+  header.top nav a{color:var(--muted);text-decoration:none}
+  header.top nav a:hover{color:var(--accent)}
+  main{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+  h1{font-size:30px;margin:.2em 0 .1em}
+  .sub{color:var(--muted);margin:0 0 8px}
+  h2{font-size:22px;margin:2.2em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:1.5em 0 .3em}
+  p{margin:.6em 0}
+  a{color:var(--accent)}
+  code{background:var(--chip);padding:1px 6px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+  pre{background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.5}
+  pre code{background:none;padding:0;color:inherit}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+  .callout{border-left:4px solid var(--accent);background:var(--panel);border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:12px 16px;margin:14px 0}
+  .warn{border-left-color:var(--warn);background:var(--warn-bg)}
+  .design{color:var(--design)} .maint{color:var(--maint)} .readback{color:var(--readback)}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;border:1px solid var(--line);background:var(--chip);color:var(--muted);vertical-align:middle}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--chip);font-weight:600}
+  dl.gloss dt{font-weight:700;margin-top:14px}
+  dl.gloss dt .tag{margin-left:8px}
+  dl.gloss dd{margin:2px 0 0;color:var(--ink)}
+  .fig{margin:16px 0;text-align:center}
+  .fig svg{max-width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  .figcap{color:var(--muted);font-size:13px;margin-top:6px}
+  ol.steps{padding-left:20px} ol.steps li{margin:.4em 0}
+  .kbd{font-family:ui-monospace,monospace;background:var(--chip);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:12px}
+  .small{font-size:13px;color:var(--muted)}
+  .lede{font-size:18px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <b>PDIF Repo Guide</b>
+  <nav>
+    <a href="#bigpicture">Big picture</a>
+    <a href="#design-vs-override">Design vs Override</a>
+    <a href="#anatomy">Anatomy</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#workflow">Reconcile flow</a>
+    <a href="#coach">The Coach</a>
+    <a href="#tools">Tools</a>
+    <a href="#cases">Case studies</a>
+    <a href="#links">Links</a>
+  </nav>
+</header>
+<main>
+  <h1>PDIF Repo — A Practical Guide</h1>
+  <p class="sub">For ITL / systems-test engineers. Plain-English definitions, how the pieces fit, and how to drive the <code>pdif_coach</code>.</p>
+  <p class="lede">A PDIF is one aircraft box's configuration. This guide explains the three places that config can live, why they drift apart, and how to fix it safely.</p>
+
+  <!-- ============ BIG PICTURE ============ -->
+  <h2 id="bigpicture">1. The big picture: three sources of truth</h2>
+  <p>Every configurable value on the aircraft can exist in <b>three</b> places. Most confusion comes from mixing them up. Keeping them straight is the whole game.</p>
+
+  <div class="fig">
+  <svg viewBox="0 0 860 430" role="img" aria-label="Three sources of truth diagram">
+    <defs>
+      <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#7b8794"/></marker>
+    </defs>
+    <!-- Design -->
+    <rect x="30" y="40" width="360" height="120" rx="12" fill="var(--design-bg)" stroke="var(--design)"/>
+    <text x="50" y="70" font-size="16" font-weight="700" fill="var(--design)">1 · Design PDIF</text>
+    <text x="50" y="94" font-size="13" fill="var(--ink)">The git-governed baseline — "what the value</text>
+    <text x="50" y="112" font-size="13" fill="var(--ink)">should be by design." Lives in the Joby monorepo</text>
+    <text x="50" y="130" font-size="13" fill="var(--ink)">(Tools/act/design_pdif/). Changed via a PR.</text>
+    <text x="50" y="150" font-size="12" fill="var(--muted)">e.g. InputResolverFeedbackLowerLimit = 158</text>
+
+    <!-- Override -->
+    <rect x="470" y="40" width="360" height="120" rx="12" fill="var(--maint-bg)" stroke="var(--maint)"/>
+    <text x="490" y="70" font-size="16" font-weight="700" fill="var(--maint)">2 · PDIF Repo override</text>
+    <text x="490" y="94" font-size="13" fill="var(--ink)">Per-lab / per-unit values posted on top of</text>
+    <text x="490" y="112" font-size="13" fill="var(--ink)">design, stored in ACT Central ("the PDIF repo").</text>
+    <text x="490" y="130" font-size="13" fill="var(--ink)">Identified by partition + tag. Optional.</text>
+    <text x="490" y="150" font-size="12" fill="var(--muted)">e.g. tag=itl pins OutputPositionSensorOffset</text>
+
+    <!-- combine -->
+    <line x1="210" y1="160" x2="360" y2="220" stroke="#7b8794" marker-end="url(#arr)"/>
+    <line x1="650" y1="160" x2="500" y2="220" stroke="#7b8794" marker-end="url(#arr)"/>
+    <rect x="300" y="222" width="260" height="60" rx="10" fill="var(--panel)" stroke="var(--line)"/>
+    <text x="430" y="250" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">Load (act load)</text>
+    <text x="430" y="270" font-size="12" fill="var(--muted)" text-anchor="middle">design + overrides → written to the LRU</text>
+
+    <!-- readback -->
+    <line x1="430" y1="282" x2="430" y2="330" stroke="#7b8794" marker-end="url(#arr)"/>
+    <rect x="230" y="332" width="400" height="76" rx="12" fill="var(--readback-bg)" stroke="var(--readback)"/>
+    <text x="430" y="360" font-size="16" font-weight="700" fill="var(--readback)" text-anchor="middle">3 · Live LRU / Snapshot</text>
+    <text x="430" y="382" font-size="13" fill="var(--ink)" text-anchor="middle">What is ACTUALLY running on the box right now.</text>
+    <text x="430" y="399" font-size="12" fill="var(--muted)" text-anchor="middle">Captured by a config-check readback or an `act snapshot`.</text>
+
+    <!-- compare arrows -->
+    <path d="M645 370 q120 -10 120 -150 q0 -120 -180 -150" fill="none" stroke="var(--warn)" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <text x="700" y="230" font-size="12" fill="var(--warn)" text-anchor="middle">config</text>
+    <text x="700" y="246" font-size="12" fill="var(--warn)" text-anchor="middle">check</text>
+  </svg>
+  <div class="figcap">Design defines the baseline; overrides layer on top; both are loaded onto the LRU; a config-check/snapshot reads back what's actually there and compares.</div>
+  </div>
+
+  <div class="callout"><b>Key idea:</b> "Is value X wrong?" is meaningless until you say <i>which of the three</i> you mean. Design says one thing, the repo override may say another, and the hardware may have a third. Every real question is a <b>comparison between two of these three</b>.</div>
+
+  <!-- ============ DESIGN VS OVERRIDE ============ -->
+  <h2 id="design-vs-override">2. Design PDIF vs Override — the part everyone trips on</h2>
+  <p>A <b>design PDIF</b> is the default configuration for a box, written in the monorepo and governed by pull requests. A <b>repo override</b> (a.k.a. "maintenance PDIF") is an instance posted into ACT Central that <i>replaces</i> design for a specific tag/LRU — used to pin values that design shouldn't own, like per-unit calibration offsets measured on a bench.</p>
+
+  <p>The trap is a <b>v3 limitation</b>: an override is <b>all-or-nothing per instance</b>. You can't override a single value — the override carries the <i>whole</i> PDIF. So it ends up holding two kinds of value:</p>
+
+  <div class="fig">
+  <svg viewBox="0 0 860 360" role="img" aria-label="Design-owned vs maintenance-owned memberVars">
+    <!-- design side -->
+    <rect x="30" y="40" width="360" height="280" rx="12" fill="var(--design-bg)" stroke="var(--design)"/>
+    <text x="50" y="68" font-size="15" font-weight="700" fill="var(--design)">Design PDIF (monorepo)</text>
+    <text x="50" y="88" font-size="12" fill="var(--muted)">VpCalibrationData1A_alpha4 · type VpCalibrationDataType</text>
+    <rect x="50" y="104" width="320" height="34" rx="7" fill="var(--panel)" stroke="var(--design)"/>
+    <text x="64" y="126" font-size="13" fill="var(--design)">InputResolverFeedbackLowerLimit: 158</text>
+    <rect x="50" y="146" width="320" height="34" rx="7" fill="var(--panel)" stroke="var(--line)"/>
+    <text x="64" y="168" font-size="13" fill="var(--ink)">OutputPositionSensorOffset: 1.736 (nominal)</text>
+    <rect x="50" y="188" width="320" height="34" rx="7" fill="var(--panel)" stroke="var(--line)"/>
+    <text x="64" y="210" font-size="13" fill="var(--ink)">…44 more design values…</text>
+    <text x="50" y="252" font-size="12" fill="var(--muted)">Changed only by a PR (e.g. PR #63675 set</text>
+    <text x="50" y="270" font-size="12" fill="var(--muted)">InputResolverFeedbackLowerLimit → 158).</text>
+
+    <!-- override side -->
+    <rect x="470" y="40" width="360" height="280" rx="12" fill="var(--maint-bg)" stroke="var(--maint)"/>
+    <text x="490" y="68" font-size="15" font-weight="700" fill="var(--maint)">Repo override (ACT Central, tag=itl)</text>
+    <text x="490" y="88" font-size="12" fill="var(--muted)">whole instance replaces design for this tag/LRU</text>
+    <rect x="490" y="104" width="320" height="34" rx="7" fill="var(--panel)" stroke="var(--design)"/>
+    <text x="504" y="126" font-size="13" fill="var(--design)">InputResolverFeedbackLowerLimit: 0 ⚠ stale</text>
+    <rect x="490" y="146" width="320" height="34" rx="7" fill="var(--panel)" stroke="var(--maint)"/>
+    <text x="504" y="168" font-size="13" fill="var(--maint)">OutputPositionSensorOffset: 1.935 (this unit)</text>
+    <rect x="490" y="188" width="320" height="34" rx="7" fill="var(--panel)" stroke="var(--line)"/>
+    <text x="504" y="210" font-size="13" fill="var(--ink)">…44 more (copied from design)…</text>
+    <text x="490" y="252" font-size="12" fill="var(--muted)">Because it's all-or-nothing, the design-owned</text>
+    <text x="490" y="270" font-size="12" fill="var(--muted)">value rides along — and goes stale when design moves.</text>
+  </svg>
+  <div class="figcap">The same instance holds <span class="design">design-owned</span> values (must track design) and <span class="maint">maintenance-owned</span> values (this unit keeps). When a PR moves a design-owned value, the override still has the old one → <b>drift</b>.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel"><b class="design">Design-owned memberVar</b><br><span class="small">Governed by a design PR. The override must be updated to match when design changes. <br>e.g. <code>InputResolverFeedbackLowerLimit</code></span></div>
+    <div class="panel"><b class="maint">Maintenance-owned memberVar</b><br><span class="small">A per-unit / per-lab value ITL sets and keeps. Design must NOT clobber it. <br>e.g. <code>OutputPositionSensorOffset</code> (a bench calibration)</span></div>
+  </div>
+
+  <div class="callout warn"><b>Why "reconcile" exists:</b> when a design PR changes a <span class="design">design-owned</span> value, any override that pins the same instance is now stale for that one value. The fix is to update <i>only</i> that value in the override, leaving the <span class="maint">maintenance-owned</span> values untouched. That's a <b>reconcile</b>. <span class="small">(v4 makes overrides granular, so this whole class of drift goes away.)</span></div>
+
+  <!-- ============ ANATOMY ============ -->
+  <h2 id="anatomy">3. Anatomy of a PDIF instance</h2>
+  <p>When you GET an instance from the repo, these are the fields that matter:</p>
+  <div class="panel">
+  <table>
+    <tr><th>Field</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td><code>pdifType</code></td><td>The kind/schema of PDIF — decides which memberVars exist.</td><td><code>VpCalibrationDataType</code></td></tr>
+    <tr><td><code>memberVars</code></td><td>The actual settings (the payload).</td><td><code>{ InputResolverFeedbackLowerLimit: 158, … }</code></td></tr>
+    <tr><td><code>tagAssociations</code></td><td>Which tag(s) + which LRU (category + position) this instance is bound to.</td><td><code>tags:[itl] QuadInverter.1A</code></td></tr>
+    <tr><td><code>partition</code></td><td>Top-level namespace in the repo.</td><td><code>flight-test</code></td></tr>
+    <tr><td><code>usid</code></td><td>Unified Schema Identifier — the schema version.</td><td><code>246f5d971261b7a3</code></td></tr>
+    <tr><td><code>persistentId</code></td><td>Unique ID of this specific instance.</td><td><code>05417242-…</code></td></tr>
+  </table>
+  </div>
+  <p><b>How you address an LRU:</b> <code>Category.Position</code> — e.g. <code>QuadInverter.1A</code>, <code>MissionDisplayAircraft.1</code>, <code>FlightComputer.2</code>. A bare category with no position matches nothing.</p>
+
+  <!-- ============ GLOSSARY ============ -->
+  <h2 id="glossary">4. Glossary</h2>
+  <div class="panel">
+  <dl class="gloss">
+    <dt>PDIF</dt><dd>Platform Definition and Implementation File. In practice: one LRU's configuration/calibration record — a set of <b>memberVars</b> of a given <b>type</b>, targeting one or more LRU positions.</dd>
+    <dt>LRU <span class="tag">hardware</span></dt><dd>Line Replaceable Unit — a physical box on the aircraft (FlightComputer, QuadInverter, MissionDisplayAircraft, VehicleSensorComputer…). Addressed as <code>Category.Position</code>.</dd>
+    <dt>memberVars</dt><dd>The individual values inside a PDIF: gains, offsets, calibration numbers, feature flags.</dd>
+    <dt>PDIF type</dt><dd>The schema/kind of a PDIF (e.g. <code>VpCalibrationDataType</code>, <code>CockpitConfiguration</code>). Determines which memberVars it has.</dd>
+    <dt>Design PDIF <span class="tag">git</span></dt><dd>The baseline config in the Joby monorepo (<code>Tools/act/design_pdif/</code> and <code>load_environments/</code>). "What it should be by design." Changed only by PR.</dd>
+    <dt>Override / Maintenance PDIF <span class="tag">repo</span></dt><dd>An instance posted into ACT Central that replaces design for a specific <b>tag</b>/LRU. Used for per-unit values design shouldn't own.</dd>
+    <dt>Design-owned memberVar</dt><dd>Governed by design PRs; an override must track it. e.g. <code>InputResolverFeedbackLowerLimit</code>.</dd>
+    <dt>Maintenance-owned memberVar</dt><dd>A per-unit / per-lab value ITL sets and keeps. e.g. <code>OutputPositionSensorOffset</code>.</dd>
+    <dt>v3 all-or-nothing</dt><dd>In v3, an override replaces the <i>whole</i> instance, so design-owned values ride along and can go stale. v4 makes it per-memberVar.</dd>
+    <dt>ACT Central / PDIF Repo</dt><dd>The backend service storing live PDIF instances (the "repo" in "PDIF repo"). API host: <code>act-central-api.sandbox…</code></dd>
+    <dt>ACT / <code>act</code> CLI</dt><dd>Aircraft Configuration Tool — loads images/config onto LRUs, discovers devices, takes snapshots, queries live PDIFs.</dd>
+    <dt>partition</dt><dd>Top-level namespace in the repo that scopes instances. e.g. <code>flight-test</code>.</dd>
+    <dt>tag / association tag</dt><dd>A label grouping instances for a lab or unit. e.g. <code>itl</code>, <code>scitl2</code>, a tail number (<code>N547JX</code>), or a GCS id. Loading uses a tag to pick which overrides apply.</dd>
+    <dt>load environment</dt><dd>A named recipe (e.g. <code>hw_2p1_remote</code>) defining what/how to load onto each LRU, including which <code>pdif_tag</code> to use. Defined in <code>lab_configs/&lt;lab&gt;/software_update_config_*.yaml</code> and the monorepo <code>load_environments/</code>.</dd>
+    <dt>build tag / git ref</dt><dd>A tag identifying a monorepo commit/build (e.g. <code>s4tc-v3-b274</code>, <code>s4tc-v3.10</code>). Design PDIFs are resolved <i>at</i> a build tag.</dd>
+    <dt>snapshot</dt><dd>An ACT hardware-discovery capture of the actual loaded state, stored in ACT Central, taggable, comparable side-by-side.</dd>
+    <dt>config check</dt><dd>Reads config back off a live aircraft and compares to the repo. Four verdicts: <b>match / mismatch / incomplete / not-compared</b>. "Incomplete" (something wasn't read) is a warning, never a pass.</dd>
+    <dt>readback</dt><dd>The values read live off an LRU.</dd>
+    <dt>drift</dt><dd>When the override (or the loaded data) no longer matches the current design.</dd>
+    <dt>reconcile</dt><dd>Updating an override so its design-owned value(s) match design again — without disturbing maintenance-owned values.</dd>
+    <dt><code>pdif_change --merge_yaml</code></dt><dd>The safe write: GET the current instance, merge a minimal patch (patch wins, repo fills the rest), show a diff, require a typed <code>yes</code>.</dd>
+    <dt>PDIF Workbench</dt><dd>The web UI for browsing/editing/comparing PDIFs, snapshots, and config-check reports.</dd>
+    <dt>Common LRUs</dt><dd>MDC = Mission Display Computer (<code>MissionDisplayAircraft</code>). FCC = Flight Computer. VSC = Vehicle Sensor Computer. QI = Quad Inverter. VP = Variable Pitch.</dd>
+    <dt>Labs</dt><dd>ITL / SCITL / CRITL integration test labs: <code>itl1</code>, <code>scitl1</code>, <code>scitl2</code>, <code>critl</code>. Note casing can differ between an <code>act snapshot -t SCITL2</code> tag and the repo tag <code>scitl2</code> — confirm per lab.</dd>
+  </dl>
+  </div>
+
+  <!-- ============ WORKFLOW ============ -->
+  <h2 id="workflow">5. The reconcile workflow</h2>
+  <p>Whenever someone says "design changed X, please update the repo," this is the loop. The first step is the one that saves you: <b>confirm the drift is real before writing anything.</b></p>
+
+  <div class="fig">
+  <svg viewBox="0 0 860 250" role="img" aria-label="Reconcile workflow steps">
+    <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#7b8794"/></marker></defs>
+    <g font-size="12" fill="var(--ink)">
+      <rect x="16" y="40" width="150" height="70" rx="10" fill="var(--warn-bg)" stroke="var(--warn)"/>
+      <text x="91" y="66" text-anchor="middle" font-weight="700">1 · Confirm drift</text>
+      <text x="91" y="86" text-anchor="middle" fill="var(--muted)">GET + compare to</text>
+      <text x="91" y="101" text-anchor="middle" fill="var(--muted)">design/snapshot</text>
+
+      <rect x="192" y="40" width="150" height="70" rx="10" fill="var(--panel)" stroke="var(--line)"/>
+      <text x="267" y="66" text-anchor="middle" font-weight="700">2 · Minimal patch</text>
+      <text x="267" y="86" text-anchor="middle" fill="var(--muted)">only the changed</text>
+      <text x="267" y="101" text-anchor="middle" fill="var(--muted)">memberVar(s)</text>
+
+      <rect x="368" y="40" width="150" height="70" rx="10" fill="var(--panel)" stroke="var(--line)"/>
+      <text x="443" y="66" text-anchor="middle" font-weight="700">3 · Merge change</text>
+      <text x="443" y="86" text-anchor="middle" fill="var(--muted)">pdif_change</text>
+      <text x="443" y="101" text-anchor="middle" fill="var(--muted)">--merge_yaml</text>
+
+      <rect x="544" y="40" width="150" height="70" rx="10" fill="var(--warn-bg)" stroke="var(--warn)"/>
+      <text x="619" y="66" text-anchor="middle" font-weight="700">4 · Review diff</text>
+      <text x="619" y="86" text-anchor="middle" fill="var(--muted)">only your var</text>
+      <text x="619" y="101" text-anchor="middle" fill="var(--muted)">should change</text>
+
+      <rect x="700" y="40" width="146" height="70" rx="10" fill="var(--maint-bg)" stroke="var(--maint)"/>
+      <text x="773" y="66" text-anchor="middle" font-weight="700">5 · Type 'yes'</text>
+      <text x="773" y="86" text-anchor="middle" fill="var(--muted)">the only write</text>
+      <text x="773" y="101" text-anchor="middle" fill="var(--muted)">gate</text>
+
+      <rect x="300" y="150" width="150" height="60" rx="10" fill="var(--panel)" stroke="var(--line)"/>
+      <text x="375" y="176" text-anchor="middle" font-weight="700">6 · Verify</text>
+      <text x="375" y="195" text-anchor="middle" fill="var(--muted)">re-compare</text>
+
+      <rect x="476" y="150" width="150" height="60" rx="10" fill="var(--panel)" stroke="var(--line)"/>
+      <text x="551" y="176" text-anchor="middle" font-weight="700">7 · Log it</text>
+      <text x="551" y="195" text-anchor="middle" fill="var(--muted)">MEMORY.md</text>
+    </g>
+    <line x1="166" y1="75" x2="192" y2="75" stroke="#7b8794" marker-end="url(#a2)"/>
+    <line x1="342" y1="75" x2="368" y2="75" stroke="#7b8794" marker-end="url(#a2)"/>
+    <line x1="518" y1="75" x2="544" y2="75" stroke="#7b8794" marker-end="url(#a2)"/>
+    <line x1="694" y1="75" x2="700" y2="75" stroke="#7b8794" marker-end="url(#a2)"/>
+    <path d="M773 110 q0 40 -398 40" fill="none" stroke="#7b8794" marker-end="url(#a2)"/>
+    <line x1="450" y1="180" x2="476" y2="180" stroke="#7b8794" marker-end="url(#a2)"/>
+  </svg>
+  <div class="figcap">Steps 1 and 4 are the safety spine: verify the drift exists, and verify the diff shows only what you intended — then it's one typed <span class="kbd">yes</span>.</div>
+  </div>
+
+  <div class="callout"><b>Reality check from real asks:</b> both recent requests ended in "no change needed" — one was already reconciled, one had no override at all. Correctly saying <i>"no, and here's the evidence"</i> is the job. A GET plus a git diff turns "I think X is stale" into a definitive yes/no.</div>
+
+  <!-- ============ COACH ============ -->
+  <h2 id="coach">6. How to use the Coach</h2>
+  <p><code>pdif_coach</code> drops you into a Claude session that already knows this whole workflow (it loads the <code>pdif-repo-management</code> skill) with the tools on PATH and the safety rules pre-loaded.</p>
+
+  <div class="grid2">
+    <div class="panel"><b><code>pdif_coach</code></b><br><span class="small">Plain session in your terminal. Fast, one-off. Use when you just want to do the change now.</span>
+      <pre><code>pdif_coach
+pdif_coach "Arpan: MDC scitl2
+  remote may be stale on 3.10"</code></pre>
+    </div>
+    <div class="panel"><b><code>pdif_coach_deck</code></b><br><span class="small">Same, but as a tracked <b>agent-deck</b> session (shows in the deck, forkable, restartable). Use for parallel work or to keep the transcript.</span>
+      <pre><code>pdif_coach_deck "reconcile VP
+  alpha4 IRFLL to 158"
+# then:  agent-deck  → Enter</code></pre>
+    </div>
+  </div>
+
+  <div class="callout warn"><b>The one rule to remember — it's "coach me," not "do it all for me."</b> The tools ask for your <b>SSO username/password</b> interactively, and no agent can type that. So the coach <i>hands you</i> the GET/compare commands to run in your own shell, you paste the results back, and <b>you type the final <span class="kbd">yes</span></b> at the diff gate. That's by design — you stay in control of credentials and every write.</div>
+
+  <h3>What the coach will do</h3>
+  <ol class="steps">
+    <li>Ask for the specifics it needs: LRU, tag, partition, which memberVar(s), and the design change / PR / Slack message.</li>
+    <li>Tell you the exact <code>pdif_repo_client … get</code> to run, then read the result and compare to design.</li>
+    <li>If there's real drift, build a minimal patch YAML and give you the <code>pdif_change --merge_yaml</code> command.</li>
+    <li>Have you review the diff and type <code>yes</code>; then verify and log the outcome.</li>
+    <li>If there's <i>no</i> drift (or no override exists), say so with the evidence — and stop.</li>
+  </ol>
+
+  <!-- ============ TOOLS ============ -->
+  <h2 id="tools">7. Tools reference</h2>
+  <div class="panel">
+  <h3>Read the repo (safe, read-only)</h3>
+  <pre><code># one LRU
+~/svops/bin/pdif_repo_client --request_type get \
+  --pdif_partition flight-test --association_tag itl \
+  --target_lru QuadInverter.1A --pdif_type VpCalibrationDataType
+
+# everything under a tag (discover what exists)
+~/svops/bin/pdif_repo_client --request_type get \
+  --pdif_partition flight-test --association_tag scitl2</code></pre>
+
+  <h3>Write (reconcile) — safe merge with review gate</h3>
+  <pre><code>~/svops/bin/pdif_repo_client --pdif_change --merge_yaml patch.yaml \
+  --pdif_partition flight-test --association_tag itl --target_lru QuadInverter.1A
+# GETs current values, merges your patch on top, shows a diff, waits for 'yes'.</code></pre>
+  <p class="small">Minimal patch YAML — top-level key is the write tag; <code>type</code>+<code>targets</code> bind it to the instance; only include the memberVar(s) you're changing:</p>
+  <pre><code>itl:
+  VpCalibrationData_1A:
+    type: VpCalibrationDataType
+    targets: { QuadInverter: ["1A"] }
+    memberVars: { InputResolverFeedbackLowerLimit: 158 }</code></pre>
+
+  <h3>Capture the live state (needs lab hardware access)</h3>
+  <pre><code>svops                 # activate the venv
+act start
+act snapshot -t SCITL2 -d "SCITL2 Snapshot for s4tc-v3.10"</code></pre>
+
+  <h3>Compare against design</h3>
+  <pre><code>~/svops/bin/pdif_compare --git_ref s4tc-v3.10 --load_environment hw_2p1 --include QuadInverter.1A</code></pre>
+  </div>
+
+  <!-- ============ CASES ============ -->
+  <h2 id="cases">8. Two real case studies</h2>
+  <div class="panel">
+    <h3>Case A — VP alpha4 (a "real" reconcile that turned out already done)</h3>
+    <p class="small">Design PR #63675 set <code>InputResolverFeedbackLowerLimit</code> → 158 for VP alpha4. We GET-ed the <code>itl</code> overrides for all six QuadInverter positions and found they were <b>already at 158</b>. No write needed. The "confirm drift" step prevented six pointless PUTs. This is the textbook shape: an <i>existing</i> override, a design-owned var that <i>could</i> be stale — you check, then act only if it actually drifted.</p>
+  </div>
+  <div class="panel">
+    <h3>Case B — MDC on SCITL-2 (looked identical, was completely different)</h3>
+    <p class="small">A report said the MDC "still references build b274 on SW 3.10." Investigation: (1) the <code>scitl2</code> tag has 51 overrides but <b>zero for the MDC</b> — there's no override to be stale; (2) <code>s4tc-v3.10</code> <b>is</b> build <code>s4tc-v3-b274</code> (same commit) — no design change anyway. Verdict: <b>not a PDIF-repo problem.</b> If the MDC looks old, it's a load/firmware-image matter (re-load / config-check), not a <code>pdif_change</code>. Lesson: a request that <i>sounds</i> like a known case can be a different animal — confirm before acting.</p>
+  </div>
+
+  <!-- ============ LINKS ============ -->
+  <h2 id="links">9. Useful links</h2>
+  <div class="panel">
+  <table>
+    <tr><th>Thing</th><th>Where</th></tr>
+    <tr><td>PDIF Workbench (browse / edit / snapshots / config checks)</td><td><a href="https://svops-api.lab02.joby.aero/pdif-workbench/">svops-api.lab02.joby.aero/pdif-workbench/</a></td></tr>
+    <tr><td>Credentials portal (ACT token + git token)</td><td><a href="http://svops-api.lab02.joby.aero/">svops-api.lab02.joby.aero</a></td></tr>
+    <tr><td>ACT Central API (the PDIF repo backend)</td><td><code>act-central-api.sandbox.vft-eks.az.joby.aero</code> (swagger at <code>/swagger/index.html</code>)</td></tr>
+    <tr><td>A specific snapshot</td><td><code>go/snapshots/&lt;id&gt;</code></td></tr>
+    <tr><td>Schema registry (usid → schema version)</td><td><a href="https://schema.az.joby.aero">schema.az.joby.aero</a></td></tr>
+    <tr><td>Jira (report attachments)</td><td><a href="https://jira.na.joby.aero">jira.na.joby.aero</a></td></tr>
+    <tr><td>Config-check guide (for testers)</td><td><code>SVOps/docs/pdif-config-check-guide.md</code></td></tr>
+    <tr><td>The Coach skill (source of truth)</td><td><code>~/.claude/skills/pdif-repo-management/</code></td></tr>
+    <tr><td>PDIF CLIs</td><td><code>~/svops/bin/pdif_repo_client</code>, <code>pdif_compare</code>, <code>act</code></td></tr>
+    <tr><td>Design PDIFs (monorepo)</td><td><code>Joby/Tools/act/design_pdif/</code>, <code>…/load_environments/pdif_repo_aircraft/</code></td></tr>
+    <tr><td>Lab configs (tag ↔ LRU ↔ load env)</td><td><code>lab-automation/lab_configs/&lt;lab&gt;/software_update_config_*.yaml</code></td></tr>
+  </table>
+  </div>
+
+  <p class="small" style="margin-top:30px">Generated 2026-09-05. Reflects the PDIF tooling as it existed then; the Coach's <code>MEMORY.md</code> is the living record — check it for newer ownership rules and handled cases.</p>
+</main>
+</body>
+</html>

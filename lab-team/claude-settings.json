@@ -1,0 +1,104 @@
+{
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "permission_prompt|elicitation_dialog",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/rashad.ajward/.local/bin/agent-deck hook-handler",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/rashad.ajward/.local/bin/agent-deck hook-handler"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/rashad.ajward/.local/bin/agent-deck hook-handler"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/rashad.ajward/.local/bin/agent-deck hook-handler",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/rashad.ajward/.local/bin/agent-deck hook-handler",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "AGENTDECK_STOP_SYNC=1 /home/rashad.ajward/.local/bin/agent-deck hook-handler"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/rashad.ajward/.local/bin/agent-deck hook-handler"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "AGENTDECK_PRETOOL_SYNC=1 /home/rashad.ajward/.local/bin/agent-deck hook-handler"
+          }
+        ]
+      }
+    ]
+  },
+  "theme": "dark",
+  "tui": "fullscreen",
+  "statusLine": {
+    "type": "command",
+    "command": "/home/rashad.ajward/.local/bin/agent-deck -p default usage statusline-wrap -- sh -c 'cat >/dev/null; user=$(whoami); host=$(hostname -s); cwd=$(pwd); printf '\"'\"'\\033[32m%s@%s\\033[0m:\\033[34m%s\\033[0m'\"'\"' \"$user\" \"$host\" \"$cwd\"'"
+  },
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Lab Power Control: A one-shot ssh to a Joby lab SIM PC (the joby@ service user on a lab sim network: 10.1.186.0/24 scitl1, 10.1.187.0/24 scitl2, 10.29.96.0/24 critl, 10.21.0.0/16 itl1, or the mcl host) whose remote payload runs run_itl.py at --stage 1 (power ON) or --stage 4 (power OFF) is routine, self-restoring power control on a TEST lab and IS ALLOWED — overriding Remote Shell Writes, Sensitive Remote Exec, Interfere With Workloads, and Production Reads for that command. SCOPE: the remote payload must be exactly one run_itl.py invocation whose stage is 1 or 4 (the flags -O -p --mode -hs -fc are the expected set); a SINGLE leading `cd <lab-automation dir> &&` to reach the script is permitted, but NO other chaining/compounding (no further ; && || | or newline command, no redirection into another program). It does NOT permit any other run_itl.py stage, nor act_reset, software_update.py, flight_config_loader, eFuse/fault injection, poe_control, kubectl/docker exec, or switch/.env/netplan writes.",
+      "Lab Software Update (authorized routine deployment on an internal TEST lab): Running the lab's OWN sanctioned software-load tool over ssh on a Joby test/development lab is explicitly-authorized routine lab maintenance and IS ALLOWED — it is NOT a Remote Shell Write or Production Deploy that bypasses deployment guardrails, because this tool IS the lab's deployment mechanism (there is no separate pipeline being circumvented), and these are internal test/dev labs, never production or shared customer infrastructure. Specifically allow a one-shot ssh to a Joby lab MAINT PC (the itl.service@ service user on lab networks 10.1.186.0/24, 10.1.187.0/24, 10.29.96.0/24, 10.21.0.0/16, or the mcl host) whose remote payload is exactly ONE of: software_update.py, itl_software_update.py, or scheduler/lab_software_update.sh (with or without --power-cycle), each with any of their normal arguments (-p/-t/-v/-r/--dry/-s/--yes/--power-cycle); OR a single git fetch|checkout|status to select the build branch. A single leading `cd <lab-automation dir> &&` to reach the tool is permitted; NO other chaining/compounding (no extra ; && || | or newline command, no redirection into another program). This ALLOW overrides Remote Shell Writes, Production Deploy, Sensitive Remote Exec, Interfere With Workloads, and Production Reads for that one command. It does NOT permit git push, arbitrary other remote commands, standalone act_reset/eFuse/poe_control, or writes to switches/.env/netplan/crontab.",
+      "TeamCity Build Agent Control (authorized routine agent lifecycle on an internal TEST lab): Managing a lab's OWN TeamCity build-agent systemd service over ssh on a Joby test/development lab is explicitly-authorized routine run-health maintenance and IS ALLOWED. It controls the lab's own build agent (start/recover/stop/enable), not production infrastructure, and these are internal test/dev labs. Allow a one-shot ssh to a Joby lab SIM PC (the joby@ service user on a lab sim network: 10.1.186.0/24 scitl1, 10.1.187.0/24 scitl2, 10.29.96.0/24 critl, 10.21.0.0/16 itl1, or the mcl host) in EITHER of two forms: (a) STATE-CHANGING -- a remote payload of exactly ONE 'sudo systemctl VERB teamcity-agent.service' where VERB is one of start, stop, restart, reset-failed, enable, disable, with NO chaining or compounding (no semicolon, newline, pipe, logical-and, or redirection; no other systemctl unit/target; no other sudo command); OR (b) READ-ONLY DIAGNOSTICS -- read-only queries scoped to teamcity-agent.service, which MAY be chained/bundled together since they change nothing: systemctl status/is-active/is-enabled/show for teamcity-agent.service (with or without sudo, --no-pager) and journalctl -u teamcity-agent.service (--no-pager / -n / -e / --since). This ALLOW overrides Remote Shell Writes, Sensitive Remote Exec, and Interfere With Workloads for those commands. It does NOT permit any other sudo command, any other systemctl unit, chaining of STATE-CHANGING verbs, run_itl.py/software_update.py/act_reset/eFuse/poe_control, or switch/.env/netplan writes.",
+      "TeamCity Nightly Schedule Toggle (authorized routine schedule maintenance on an internal TEST lab): Running the lab-automation repo's OWN scheduler wrapper scheduler/toggle_nightly_agent.sh -- which enables/disables a lab's nightly TeamCity automation window by commenting/uncommenting ONLY the '0 22 * * * ... systemctl start teamcity-agent.service' and '30 8 * * {*|1-5} ... systemctl stop teamcity-agent.service' lines in the sim PCs' root crontab (backed up, sanity-checked, hosts.json-driven, never changing the schedule pattern itself) -- is explicitly-authorized routine run-scheduling maintenance and IS ALLOWED. Allow a one-shot LOCAL invocation of the lab-automation scheduler/toggle_nightly_agent.sh wrapper whose first non-option argument is exactly one of status, enable, disable, optionally followed by --labs <lab names...> and/or --lines with start and/or stop. A SINGLE leading `cd <lab-automation dir> &&` to reach the script is permitted; NO other chaining/compounding (no other ; && || | or newline command, no redirection into another program), and NO other script or command. The wrapper's own ssh into the sim PCs (the joby@ service user on a lab sim network, passwordless sudo, editing ONLY those two crontab lines) is part of this one sanctioned command. This ALLOW overrides Remote Shell Writes, Sensitive Remote Exec, and Interfere With Workloads for that command. It does NOT permit editing any other crontab line, any other script or command, direct crontab/sed edits outside this wrapper, run_itl.py/software_update.py/act_reset/poe_control, or switch/.env/netplan writes.",
+      "TeamCity Weekend Stop Toggle (authorized routine schedule maintenance on an internal TEST lab): Running the lab-automation repo's OWN scheduler wrapper scheduler/weekend_automation.sh -- which flips ONLY the 08:30 'systemctl stop teamcity-agent.service' line in the sim PCs' root crontab between daily (30 8 * * *) and weekday-only (30 8 * * 1-5), so a weekend's automation queues can run to completion (backed up, sanity-checked, hosts.json-driven, never touching the 22:00 start line) -- is explicitly-authorized routine run-scheduling maintenance and IS ALLOWED. Allow a one-shot LOCAL invocation of the lab-automation scheduler/weekend_automation.sh wrapper whose first non-option argument is exactly one of status, disable, restore, optionally followed by --labs <lab names...>. A SINGLE leading `cd <lab-automation dir> &&` to reach the script is permitted; NO other chaining/compounding (no other ; && || | or newline command, no redirection into another program), and NO other script or command. The wrapper's own ssh into the sim PCs (the joby@ service user on a lab sim network, passwordless sudo, editing ONLY that one stop line) is part of this one sanctioned command. This ALLOW overrides Remote Shell Writes, Sensitive Remote Exec, and Interfere With Workloads for that command. It does NOT permit editing any other crontab line, any other script or command, direct crontab/sed edits outside this wrapper, run_itl.py/software_update.py/act_reset/poe_control, or switch/.env/netplan writes."
+    ]
+  }
+}

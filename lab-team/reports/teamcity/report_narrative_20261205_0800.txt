@@ -1,0 +1,173 @@
+S4SYSV FEATURE-HEALTH — Nightly Report · window 2026-12-04 08:00 → 2026-12-05 08:00 PT
+(critical-vs-noise lens · read-only · Maldini / teamcity-monitor · written 2026-12-05 08:15 PST)
+
+────────────────────────────────────────────────────────────────────
+DATA-SOURCE NOTE (read first)
+ · s4sysv-rollup.json / s4sysv-tests.json were built 12-04 15:00, so rollup last_night is the PRIOR window
+   (12/03→12/04: 15 of 24 tests critical-tests-clean = 62.5%; 28 of 44 critical runs clean; 138 raw scenario fails
+   over 47 builds; newly_clean = 6327 + 10584 feature, plus 8674 raw — all already credited last report).
+   nightly-report.json "summary" is the same stale line. The labs[] blocks in nightly-report.json ARE current
+   (generated 08:00 PST, window 12/04→12/05). THIS narrative is rebuilt live from labs[] + read-only TeamCity GETs
+   (build property env.FLIGHT_SCRIPT_FILE for the SaaS scenario ids; testOccurrences status:FAILURE per non-clean
+   build; per-config / per-script prior-build history) and classed against s4sysv-tests.json (critical /
+   scaffolding / review / excluded; names normalised after stripping "sim-automation.run_00N:"). Where rollup and
+   live disagree, live wins.
+ · Unit = lab x scenario; the latest conclusive build of each variant wins (canceled = inconclusive, not counted).
+   A scenario with several iterations / speed variants is Failing if its latest run of ANY variant is critical- or
+   review-dirty. Review-class fails count as Failing (not clean) but are shown below the critical ones.
+ · LABELS: critical-tests-clean (the critical/review tests ran + passed) · scenario-clean (every test passed) ·
+   Ready / Failing / Never ran.
+ · SCOPE: CRITL ran 47 builds (29 SaaS BDD: 24 pass / 5 fail; 16 S4SYSV weekly/nightly: 12 pass / 4 fail; 2 FSCI-BDD
+   100% pass) = 25 lab-scenarios. SCITL2 ran NOTHING conclusive (2 canceled builds only, then the agent unregistered).
+   A BIG night for CRITL, a ONE-LAB night for the fleet — the % is CRITL's, not a fleet-wide sweep.
+
+════════════════════════════════════════════════════════════════════
+FLEET HEADLINE — LAST NIGHT (12/04 08:00 → 12/05 08:00)
+
+★ 20 of 25 lab-scenarios critical-tests-clean (80%) = 20 Ready / 4 Failing / 1 Never ran.
+  Scenario-clean (every test passed): 19 of 25 (the 20th Ready, 6262, carries one setup flake on it.1).
+  Up from 61% (14/23) last night. Two stories, kept apart:
+   1. FEATURES: 4 real breaks, all lab-launched, none setup-class. 2 carry CRITICAL fails: 2756 (4, worsening),
+      3012 vsc2 60 kt (1 critical + review, regressed within a day). 2 are REVIEW-class only: 12796 (identical every
+      week since 11-08) and 5437 (one sim-quality flag). 6972 is Never ran (setup flake took the whole run).
+      Repeats of earlier nights: 12796 (5 weeks identical), 5437 (11-30 too), 3012 60 kt (flaky: 4 of its last 6
+      launched runs dirty), 2756 (red 11-22, 11-28, today).
+   2. COVERAGE: only CRITL produced results. SCITL2 DARK for results (agent unregistered since 12-04 08:31; ~37 queued,
+      start cron commented) · SCITL1 DARK (itl-sim05 unregistered since 11-29) · ITL1 DARK · MCL DARK = coverage gaps
+      (infra), NOT feature results. No lab_configuration setup-aborts this window.
+
+════════════════════════════════════════════════════════════════════
+PER LAB
+
+CRITL (critl-sim01) — RAN · 80% critical-tests-clean (20 of 25) = 20 Ready / 4 Failing / 1 Never ran
+  47 builds 08:50 12/04 → 07:51 12/05. Agent connected; ~158 S4SYSV items still queued (user batch; not a fault).
+  SaaS BDD (29 builds, 08:50→23:22): 9 scenarios, 8 Ready / 1 Failing.
+    Ready (8): 7266 loss of remote 1A/1B RHI (0/60/120 kt, 182/179/179), 7271 loss of remote 1B+1C RHI (0/60/120 kt,
+      181/178/178), 12744 station-1 dual/triple inverter board failure (0 kt, 71 — only 1 of 6 variants ran),
+      6278 loss of data to a VNC (it.1-3, 65/59/59), 6269 loss of power to an HRR (it.1-2, 74/69; it.3 not run),
+      6262 loss of data to an HRR (it.2-3 145 each clean; it.1 = setup flake, see below), 13814 BCDM data-comm loss
+      detection (it.1-4, 63 each), 6327 loss of data through QuadPHY-1 (it.1-3 — see NEWLY CLEAN).
+    Failing (1): 3012 loss of all inceptor inputs to a VSC (vsc2 60 kt) — see REAL BREAKS.
+  Weekly / nightly S4SYSV (16 builds, 02:00→07:51): 12 Ready / 3 Failing / 1 Never ran.
+    Ready, scenario-clean (12): 6330 QuadPHY-5 it.3 (99), 6329 QuadPHY-2 it.1 (143), 6249 loss of power+data VNC it.1
+      (65), 9743 loss of power FCC it.1 (50), 6259 loss of power+data FCC it.1 (61), 6273 loss of data FCC it.2 (58),
+      12553 PFEF + lift-effector thrust limiting (112), 6271 loss of data VSC-Air it.2 (60), 6255 quad inverter it.3
+      (67), 6270 loss of data MDC it.2 (57), 2878 dark VNC it.1 (69), 3672 dark FCC it.1 (66).
+    Failing (3): 2756, 12796, 5437 — see REAL BREAKS.
+    Never ran (1): 6972 VSC JPoDL failures — test_setup died (AircraftModeFailedToSet eFly, aircraft stuck in ePreFly);
+      3 passed / 36 ignored, so its critical tests never executed. Setup-class, NOT a feature result.
+  FSCI-BDD: 14:46 12/04 (20/20) and 00:01→01:18 12/05 (100/100) — CRITL probe alive.
+
+SCITL2 (itl-sim03) — NO CONCLUSIVE RESULT · 0 Ready / 0 Failing / 0 Never ran (rate n/a; 2 builds canceled-inconclusive)
+  6171 Erroneous Remote 3a ISP (08:02→08:31 12/04): 161 passed through runs 1-2, then run_003 `interrupted_by_stop`
+    (excluded) — canceledInfo "Build agent shutdown". 6169 Erroneous Remote 2c LHI (08:31): "Agent itl-sim03
+    unregistered" with no tests. Neither is a feature result; nothing has run since. Agent connected=false,
+    lastActivity 08:31 PST 12/04 ("Agent has unregistered"), ~37 items queued behind it (rough count).
+  Unexplained: both canceledInfo timestamps (12-05 06:00 and 04:05 PST) are hours AFTER the builds' finishDate
+    (08:31 12/04) — consistent with builds left "running" on a dead agent until TeamCity reaped them (inference).
+
+SCITL1 (itl-sim05) — NO BUILDS. Agent connected=false (enabled, authorized; last activity 11-29 01:33 PST).
+ITL1 — DARK (0 builds).   MCL — DARK (0 builds).   DARK = infra gap, not feature results.
+
+════════════════════════════════════════════════════════════════════
+REAL BREAKS — Failing scenarios, critical-first, most-broken first
+
+ 1. 2756 Powered Network Inter-Port / Intra-Port Power and Data Independence (CRITL) — CRITICAL, 4 fails of 598
+    (02:00→02:43; 594 passed; FM-037). Lead: `test_verify_esc_blue_1_port_j4pair1_output_voltage_drops_to_0_after_its_
+    power_fault` and the `…port_j7pair1_…` twin → VerifyMultipleCmessageException "Failed to verify cmessage within
+    specified time"; plus `test_verify_esc_blue_1_reports_a_low_voltage_power_supply_cbit_for_port_j4pair1` / `…j7pair1`
+    → CannotVerifyCondition "LowVoltagePowerSupplyNominal active was not met". All four are one ESC (Blue 1), two
+    port pairs: a shared cause, not four defects. WORSENING weekly: clean 11-14 (595 pass) → 2 fails 11-22 → 2 fails
+    11-28 → 4 fails today. No scaffolding/excluded noise alongside.
+ 2. 3012 Loss of all inceptor inputs to a VSC, vsc2 60 kt (CRITL) — CRITICAL 1 on the latest run (12:00; 227 passed)
+    + REVIEW. 12:00: `test_verify_aircraft_on_ground` (CRITICAL; wait_until AircraftOnGround == True timed out)
+    + `test_transition_to_eload` (review; AircraftModeFailedToSet eLoad, mode stuck {eFly,eFly,eFly}). 10:06 run: same
+    eLoad fail + `test_post_flight_verification_sim_quality` (69 violations; VehicleMonitorException roll 1.52
+    outside ±1.13) — review-only. REGRESSION within a day: clean 12-03 07:33 (229) → red x2 today. vsc1 0 kt (217)
+    and vsc3 120 kt (211) were clean tonight. Same variant flipped clean↔red through 12-02/12-03 (2 of its last 4
+    launched runs red the day before) = nondeterministic; don't bank a clean. FM-136 / FM-410.
+ 3. 12796 CLAW DTH and DTW with Loss of Ground Speed (CRITL) — REVIEW, 2 fails + 1 scaffolding (06:13→06:31; 14
+    passed of 17). `test_reachieve_100_knots` (WaitUntilFailed: never reached 100 kt) and `test_verify_acceleration_
+    equals_015g_after_dtw_gps_failure` (FailedAsyncTasks: 0 of 3 tasks succeeded). Scaffolding alongside (de-emphasized):
+    `test_take_off_and_achieve_100_knots` same wait timeout. DETERMINISTIC: identical 3 fails / 11-14 passed on all 5
+    weekly runs back to 11-08; tests.json critical_clean 0 of 7 builds. FM-022. Looks like one root cause (aircraft
+    never reaches 100 kt in this script) hiding the later review checks.
+ 4. 5437 Dark BCDM — loss of redundant PODL power and data inputs, it.3 (CRITL) — REVIEW, 1 fail (04:07→04:30; 63
+    passed). Only `test_post_flight_verification_sim_quality`: SimLossOfQualityEventCount rose 237→238 during
+    'Verify Crew Alert System messages for loss of BCDM 3' (1 violation). Same single fail on 11-30 → recurring
+    sim-quality flag, not a feature miss (all 63 feature checks passed). FM-459. Only it.3 ran this window.
+
+ Cross-lab repeats: none (SCITL2 produced no conclusive scenario). Cross-SCENARIO repeats:
+   · AircraftModeFailedToSet "eFly, current ePreFly" in test_setup — 6972 (06:31) AND 6262 it.1 (17:21 12/04); and
+     3012's eLoad variant of the same exception. Startup mode-set family, now on CRITL as well as SCITL2 (12-01/12-02).
+   · WaitUntilFailed on a flight-state target — 12796 (100 kt) and 3012 (AircraftOnGround).
+ Watch (Ready, de-emphasized): 13814 it.3 was red on 11-28, 11-30 and 12-03 and is now clean on all 4 iterations
+ (63 x4) — one more clean night before believing it. 6262 it.1 is "Ready" only on it.2 + it.3: its it.1 run died in
+ test_setup (3 passed / 146 ignored) and was not rerun, so there is no critical-clean it.1 sample tonight.
+
+════════════════════════════════════════════════════════════════════
+NEWLY CLEAN (celebrate)
+  ★ 6327 loss of data through QuadPHY-1 — ALL THREE iterations now critical-clean for the first time: it.1 208 (22:31),
+    it.2 203 (22:57), it.3 185 (23:22). It.2 was the last red: 12 fails on 12-03 14:45 (15 on 11-27), then two
+    setup-flake reds this evening (19:58 / 20:28, `test_setup__wait_for_esc_4_data_to_resume_after_fault_clearance`,
+    48 ignored) and clean reruns at 20:59 (204) and 22:31 (203). Rollup credits 6327 (it.1 + it.3) for the PRIOR
+    window; tonight completes the scenario. Compare again next report — 8674 flipped back within a day last week.
+  ★ Rollup newly_clean (prior window, credit stands, NOT re-run this window): 10584 hover VP1 and raw 8674 60 kt.
+  ★ 13814 BCDM data-comm loss detection — it.3 clean after three red days (see Watch).
+  ★ CRITL 12 weekly/nightly scenarios scenario-clean in one overnight sweep (6330, 6329, 6249, 9743, 6259, 6273,
+    12553, 6271, 6255, 6270, 2878, 3672), plus FSCI-BDD 100/100.
+  (No SCITL2 recoveries to credit — it produced no conclusive runs.)
+
+════════════════════════════════════════════════════════════════════
+NOISE — kept apart, never let it dominate
+  · Excluded / harness: SCITL2 `interrupted_by_stop` (6171 run_003) — agent shutdown, not a feature signal. No
+    Maestro/Polarion exit-1 builds this window (the SCITL2 -11 segfault tally stays at the 12-04 count).
+  · Scaffolding / setup (lab launched, rest executed): 6972 and 6262 it.1 `test_setup` (AircraftModeFailedToSet eFly,
+    mode stuck ePreFly); 6327 it.2 `test_setup__wait_for_esc_4_data_to_resume_after_fault_clearance`
+    (VerifyMultipleCmessageException; this name is NOT in tests.json classes — nightly-report.json counted it as a
+    review fail, I treated it as scaffolding by name; it cleared on rerun either way); 12796 `test_take_off_and_
+    achieve_100_knots` (same root as its review fails).
+  · IGNORED (cost of a setup fail = partial coverage, not a break): 6972 36 · 6262 it.1 146 · 6327 it.2 48 (x2).
+  · lab_configuration setup-aborts: NONE this window (no passed:0 builds on either lab). HVDC pack-3 0 V did not recur.
+  · Canceled builds are not Failing: SCITL2 6171 and 6169 (agent shutdown / unregistered).
+  · SCITL2 IDLE: nothing ran after 08:31 12/04 (~23.7 h at the window close). Unlike earlier days this is NOT a
+    morning stop followed by an evening restart: the agent never came back (unregistered), and both root-cron lines
+    (`stop` 30 8 * * 1-5, `start` 0 22 * * *) are commented out on the scitl2 sim PC (re-read read-only 08:0x PST).
+
+════════════════════════════════════════════════════════════════════
+DATA-QUALITY WATCH — tests with no verify step (standing 2026-10-20; visibility only, NO Kata)
+  total_tests 190 · no-verify 1 (readiness denominator 189) — unchanged vs last night.
+  SCRIPTED-FLIGHT (the concern): 1 — s4sysv_41 claw_from_fly_mode_safety_interlocks (7 builds). Did not run this
+    window; still has no verify step.
+  Hardware-emulation (EXPECTED, mention lightly): 0 remaining.  Unknown: 0.
+  CHANGES: new = none (no NEW scripted-flight no-verify — nothing to flag to Ronaldinho/Adrian). resolved = none
+    (baseline_established=false). 41 remains the one standing open item.
+
+════════════════════════════════════════════════════════════════════
+ROUTING + NEED
+  SETUP-ABORT / lab_configuration → Gattuso:
+   NEED: Gattuso — SCITL2 itl-sim03 teamcity-agent is unregistered (last activity 08:31 PST 12/04); ~37 items stranded,
+         both root-cron lines (start 22:00, stop 08:30) commented out. Is this a deliberate hold? (Who/when
+         unknown; Kata lab-team#5r2c already open.) SCITL1 itl-sim05 unregistered since 11-29.
+   NEED: Gattuso — startup mode-set flake: AircraftModeFailedToSet eFly (aircraft stuck ePreFly) hit CRITL twice
+         (6972 06:31, 6262 it.1 17:21) and 3012 eLoad; plus 6327 it.2 wait_for_esc_4 setup flake x2 (cleared on rerun).
+   NEED: Gattuso — ITL1 / MCL: zero builds (DARK).
+   (No lab_configuration aborts tonight.)
+  REAL TEST FAILURE → Ronaldinho + Buffon (lab launched; 2 critical + 2 review-class breaks):
+   NEED: Ronaldinho + Buffon — critical-first: 2756 (ESC Blue 1 j4pair1/j7pair1 voltage-drop cmessage + LowVoltagePower-
+         SupplyNominal CBIT; 2→2→4 fails over three weeks, 594 others pass), 3012 vsc2 60 kt (test_verify_aircraft_on_
+         ground + eLoad mode-set; clean→red in a day, flaky). Review-class: 12796 (aircraft never reaches 100 kt; same 3
+         fails for 5 weeks — chronic, never critical-clean), 5437 it.3 (one sim-quality violation, 2nd occurrence).
+         Please classify `test_setup__wait_for_esc_4_data_to_resume_after_fault_clearance` (6327) in tests.json.
+  CI-CONFIG → my lane / Rashad:
+   NEED: Rashad/Supervisor — same open decision as 02:00/06:00: SCITL1/SCITL2 start cron commented + both agents
+         unregistered (~37 stranded on scitl2). Intentional hold, or approve re-enabling the 22:00 start (one-shot
+         `systemctl start`, my scoped grant — NOT run)? Note CRITL is carrying the S4SYSV batch SCITL2 would have.
+   NEED: Rashad/Supervisor — scitl_{1,2}_nightly composites compatibleAgents=0 (last verified 12-02; not re-checked
+         tonight): decision pending on ONE lab-team ticket.
+   NEED: Rashad/Supervisor — rollup / tests.json refresh (15:00) precedes the 08:00 window close, so the dashboard
+         structured summary is always one window behind this narrative (repeats nightly).
+  Playbook: no new distinct failure signature (2756 = known VerifyMultipleCmessage / CannotVerifyCondition; the
+  eFly mode-set flake is already recorded).
+  No Kata (no new CI-CONFIG / safety bug; #5r2c already carries the strand; standing no-Kata-for-automation-results
+  rule). Read-only on TeamCity and all labs throughout.

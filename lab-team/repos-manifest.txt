@@ -1,0 +1,9 @@
+# Repos the dev box clones under ~/repos -- regenerated nightly by backup-to-github.sh.
+# On a new box, run these to restore the fleet/tooling repos the team references.
+# (lab-team itself is cloned from github per REDEPLOY.md step 1.)
+git clone -b develop git@git.na.joby.aero:Joby/automation.git ~/repos/git.na.joby.aero/automation
+git clone -b developer git@git.na.joby.aero:Joby/Integration-Test-Lab.git ~/repos/git.na.joby.aero/Integration-Test-Lab
+git clone -b develop git@git.na.joby.aero:Joby/Joby.git ~/repos/git.na.joby.aero/Joby
+git clone -b main git@git.na.joby.aero:Joby/lab-automation.git ~/repos/git.na.joby.aero/lab-automation
+git clone -b feature/isic-stack-integrity git@git.na.joby.aero:Joby/SVOps.git ~/repos/git.na.joby.aero/SVOps
+git clone -b develop git@git.na.joby.aero:Joby/virtual-flight-tower.git ~/repos/git.na.joby.aero/virtual-flight-tower

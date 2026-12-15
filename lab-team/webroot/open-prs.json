@@ -1,0 +1,27 @@
+{
+"updated": "2026-12-15 09:10 PST",
+"repo": "Joby/lab-automation",
+"count": 1,
+"prs": [
+{
+"additions": 96,
+"author": {
+"id": "MDQ6VXNlcjY1Mg==",
+"is_bot": false,
+"login": "laura-firta",
+"name": "Laura Firta"
+},
+"baseRefName": "main",
+"changedFiles": 4,
+"createdAt": "2025-07-29T18:22:42Z",
+"deletions": 0,
+"headRefName": "feature/S4TC-74588",
+"isDraft": false,
+"number": 2,
+"reviewDecision": "",
+"title": "S4TC-74588: Create appsettings file per SW version to ensure correct lab bring-up behavior",
+"updatedAt": "2025-07-29T18:23:32Z",
+"url": "https://git.na.joby.aero/Joby/lab-automation/pull/2"
+}
+]
+}

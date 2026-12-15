@@ -1,0 +1,16 @@
+{
+  "createdAt": "2026-11-02T18:54:55Z",
+  "currentNames": [
+    "Ethernet RJ45 to LEMO",
+    "LRU Blue Network Harness, 14FT",
+    "LRU Blue Network Harness, 46FT",
+    "PoDL Harness VSC Ground"
+  ],
+  "labs": [
+    "SCITL2"
+  ],
+  "partNumber": "509901-002",
+  "rationale": "16 units across SCITL2; Name differs from the majority for this Part Number; align the odd one(s).",
+  "status": "proposed",
+  "suggestedName": "LRU Blue Network Harness, 14FT"
+}

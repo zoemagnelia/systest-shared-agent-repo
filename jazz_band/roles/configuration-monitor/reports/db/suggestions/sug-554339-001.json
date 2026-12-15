@@ -1,0 +1,14 @@
+{
+  "createdAt": "2026-11-02T18:54:55Z",
+  "currentNames": [
+    "Rigid Coupler - Dyno",
+    "Rigid Coupler - Dyno "
+  ],
+  "labs": [
+    "ITL"
+  ],
+  "partNumber": "554339-001",
+  "rationale": "3 units across ITL; Name formatting varies (casing/whitespace); standardize the written form.",
+  "status": "proposed",
+  "suggestedName": "Rigid Coupler - Dyno"
+}

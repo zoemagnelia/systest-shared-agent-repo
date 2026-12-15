@@ -1,0 +1,23 @@
+{
+  "createdAt": "2026-11-02T18:54:55Z",
+  "currentNames": [
+    " PoDL Fault Injection Board, Blue 3",
+    " PoDL Fault Injection Board, Green 2",
+    "PoDL Fault Injection Board, Blue 1",
+    "PoDL Fault Injection Board, Blue 2",
+    "PoDL Fault Injection Board, Blue 3",
+    "PoDL Fault Injection Board, Green 1",
+    "PoDL Fault Injection Board, Green 2",
+    "PoDL Fault Injection Board, Green 3",
+    "Podl Fault Injection Board, Blue 3"
+  ],
+  "labs": [
+    "ITL",
+    "SCITL1",
+    "SCITL2"
+  ],
+  "partNumber": "529621-001",
+  "rationale": "13 units across ITL, SCITL1, SCITL2; Same part in different locations/variants; normalize base-name formatting only and keep each distinguishing token (3 item(s) need cleanup).",
+  "status": "proposed",
+  "suggestedName": "PoDL Fault Injection Board"
+}

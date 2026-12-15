@@ -1,0 +1,84 @@
+S4SYSV FEATURE-HEALTH — Nightly Report · window 2026-12-12 08:00 → 2026-12-13 08:00 PT
+(critical-vs-noise lens · read-only · Maldini / teamcity-monitor · written 2026-12-13 08:15 PST)
+
+────────────────────────────────────────────────────────────────────
+DATA-SOURCE NOTE (read first)
+ · s4sysv-rollup.json last_night is the window 12-11 08:00 → 12-12 08:00 (rollup + tests.json updated 12-12 15:01) — that is the PREVIOUS night, not credited here; nightly-report.json "summary" repeats it. 8th night the rollup lags the 08:00 close, so this narrative is rebuilt live: labs[] (08:00 PST) + read-only TeamCity GETs (47 builds, 0 errors): env.FLIGHT_SCRIPT_FILE per build, testOccurrences status:FAILURE per failing build, classes from s4sysv-tests.json, prior run of each scenario.
+ · Unit = lab × scenario variant (latest conclusive build wins). Ready = critical/review tests ran + passed. Failing = a critical/review fail. Never ran = ignored > passed (setup/stop mid-run), not a clean result.
+ · LABELS: critical-tests-clean (critical/review tests ran + passed) · scenario-clean (every test passed) · Ready / Failing / Never ran.
+ · SCOPE: SCITL1 = 45 user-triggered SaaS BDD runs (Saturday 08:11→20:51 PST, adrian.aviles, one scenario each); SCITL2 = the 00:00 FSCI chain only. NO scheduled S4SYSV nightly ran on any lab. Not comparable with last night's 60.0% (55 units) or the rollup's per-test figures.
+
+════════════════════════════════════════════════════════════════════
+FLEET HEADLINE — LAST NIGHT (12/12 08:00 → 12/13 08:00)
+
+★ 21 of 47 lab-scenarios critical-tests-clean (44.7%) = 21 Ready / 23 Failing / 3 Never ran.      (12-12 report: 60.0% on 55 units — different set)
+  Scenario-clean (every test passed): 19 of 47 — the other 2 Ready units carry only a scaffolding fail.
+  Coverage: SCITL1, SCITL2 ran · CRITL, ITL1, MCL = zero builds (DARK, infra coverage gap — not a feature result).
+
+PER LAB
+ • SCITL1 — 20 of 45 critical-tests-clean (44.4%) = 20 Ready / 22 Failing / 3 Never ran. 18 Ready are scenario-clean: RHI/LHI position-sensor family (6453, 6456, 6443, 3266, 6439, 6440, 3112, 3114, 3032), ADM/pressure (8655, 8650, 8654, 8668), IMU 3039, 6169 (120 kt loss of remote 2C LHI), CLAW 12418 / 12583 / 13261. 2 Ready with scaffolding-only fail: 8670, 7508.
+ • SCITL2 — 1 of 2 critical-tests-clean (50%) = 1 Ready / 1 Failing / 0 Never ran. FSCI BDD 80/0 (Ready; build red only on the known exit-code-1 Upload-Results step, FM-054). FSCI Wingborne 187/13 Failing. Scheduled S4SYSV sweep did not run (see CI-CONFIG).
+ • CRITL — DARK. Zero builds; critl-sim01 disconnected since 12-11 14:39 PST (~41 h).
+ • ITL1, MCL — DARK (zero builds; no schedule expected this window).
+
+★ NEWLY CLEAN (celebrate)
+ · SCITL1 8655 (erroneous dynamic-pressure bias VSC1, 35 kt): 47 passed / 0 failed — was 44/3 on 12-09.
+ · rollup newly_clean.raw = 6173 (CRITL 0 kt vsc1) — that is the PRIOR window (credited in last night's report); feature-level newly_clean is empty.
+ · Steady-clean (no prior red): 13261, 3114 unchanged-green vs 12-09/12-10 runs.
+ REGRESSED: SCITL1 3047 (VNC3 GPS/IMU drift) clean 138/0 on 12-11 → 59 passed / 37 failed / 66 ignored now (see Never ran).
+
+════════════════════════════════════════════════════════════════════
+REAL BREAKS — Failing scenarios, critical-first, most-broken first
+
+ 1. SCITL1 3547 0 kt (loss of remote 1B RHI) — 98 passed / 48 failed. CRITICAL 26 (lead test_verify_vsc_2_is_reporting_invalid_values_after_injecting_the_faults + test_verify_cbit_after_fault_injection[InceptorRightHand{Lateral,Longitudinal,Directional}SensorCommunications…]): CannotVerifyCondition "…CommunicationsNominal active was not met". Noise alongside: 21 excluded, 19 ignored. (CRITL 60/120 kt of 3547 were newly clean 12-12; 0 kt is the SCITL1 gap.)
+ 2. SCITL1 3048 vnc1 0 kt (VNC loses GPS/IMU data) — 165 / 36. CRITICAL 34 (lead test_check_cas_message_is_active_within_25_minutes, IMU B/C fault-injection verifies, GPS-valid fault injection). CAS error = VerifyCmessageException eMissionDisplayActiveCrewAlertsMessage.CrewAlertIds. 2 scaffolding noise.
+ 3. SCITL1 8661 (erroneous magnetometer w/ failed GPS, VNC2) — 74 / 16 and 8663 (erroneous IMU w/ failed GPS bias, VNC2 0 kt) — 112 / 16. Each CRITICAL 15 (lead test_check_for_fcc_cbits_for_gps[NavigationOutputPrimary…]): NotFoundBIT — BIT "NavigationOutputPrimary…Channel2Comm…" not in the loaded BIT set. SHARED CAUSE (BIT names vs loaded software; same family as 12-09→12-12) = one defect, two scenarios.
+ 4. SCITL1 7271 120 kt (loss of remote 1B+1C RHI) — 65 / 74 failed. CRITICAL 14 (lead test_verify_fault_injection__vsc_2_and_3_are_reporting_communication_is_invalid + CAS RhiLat/LonPosDeg); CAS CrewAlertIds again. Noise: 55 excluded, 52 ignored. Repeat of 7271 on 12-12 (74/86-class break).
+ 5. SCITL1 1954 0 kt (loss of remote 2C LHI) — 70 / 38. CRITICAL 11 (lead test_verify_fault_injection__vsc_3_is_reporting_false_for_communicationsinvalid + test_verify_injected_fault__cbits_active_failing[InceptorLeftHand…]); 25 excluded noise. (CRITL 1954 60 kt newly clean 12-12.)
+ 6. SCITL1 3033 (erroneous magnetometer drift, VNC2 60 kt) — 62 / 9. CRITICAL 7 (lead test_verify_magnetic_heading_ism_output_is_mean_value[1-3], …filter_goes_into_initializing): VerifyMultipleCmessageException timeout. Related: 8669 (Never ran, below) = same magnetometer/ISM-health area.
+ 7. SCITL1 6173 vsc2 60 kt (erroneous inceptor inputs) — 178 / 7. CRITICAL 4 (test_verify_injected_drift_faults[ProportionalChannel*Axis]): "Derivative rate of change out of expected bounds" (is_derivative_rate_within_bounds). 3 review. Same assertion as 3047 → one drift-bounds family.
+ 8. SCITL1 8677 (ADM input freeze) — 94 / 2 CRITICAL (test_check_for_cbits_reported_by_vnc: VehicleSensorPressureAltitudeChannel1 / VerticalVelocityChannel1 FaultIsolationNominal not active). Repeat of the 2904 failure seen 12-12.
+ 9. SCITL1 9400 (CLAW variable-pitch command response) — 44 / 2 CRITICAL (test_inverters_torque_command_is_not_zero_after_reset[e1A,e1B]; VerifyCmessage DriveMotorTorqueCommand). Persistent: identical 44/2 on 12-10.
+ 10. SCITL1 10670 (MAC protection) — 34 / 4: 1 CRITICAL (test_verify_results_when_tilt_3_is_jammed) + 3 review (VP2 hard stop, commandshape/sim-quality post-flight); 8 ignored. Persistent since 12-08/09 (44/2 → 34/4).
+ 11. SCITL1 8659 (static-pressure noise) — 46 / 1 CRITICAL (test_verify_injected_faults_were_removed, FailedAsyncTasks "≥3 tasks, got 2"). SCITL1 8651 (AoS freeze VSC1, 50 kt) — 43 / 1 CRITICAL (test_verify_injected_fault_is_reverted); persistent, identical 43/1 on 12-09, while SCITL2 8651 was clean 12-12 → lab-divergent.
+ REVIEW-ONLY fails (no critical-class fail, still Failing): SCITL1 39 (CLAW inceptor backup, 44/6, verify_cmessage index; improving from 22/15), 38 (20/1), 9935 (27/2), 12553 (111/1 commandshape post-flight), 12559 (17/1 DTH rolling landing), 9872 (13/1), 11768 (5/4, tuning-parameter lookup get_tuning_value_by_name_and_group — identical 5/4 on 12-10), 42 (19/3), 12557 (8/5 decel-to-waypoint); SCITL2 FSCI Wingborne (187/13: eFly→eLoad and eLoad→eReady transitions, flight_computer.py wait_for_aircraft_mode ×8 + sim-quality post-flight ×5 — same Load vs Trip Settings family as 12-10).
+
+ CROSS-LAB / CROSS-UNIT REPEATS
+  · CAS CrewAlertIds not shown: SCITL1 3048, 3546, 7271 (+ CRITL 6173 vsc2 / 8213 on prior nights) — one CAS-display root cause across labs.
+  · NotFoundBIT: SCITL1 8661 + 8663 (and 12-09→12-12 on SCITL1/CRITL) — BIT-set mismatch.
+  · Loss-of-remote RHI/LHI injection (3547 0 kt, 1954 0 kt, 7271, 3546): lead failures are "…CommunicationsNominal/Invalid" — likely one family; 60–120 kt on CRITL were clean 12-12, so check SCITL1 build vs CRITL build.
+  · Drift-rate bounds: 3047 + 6173 vsc2.
+  · FaultIsolationNominal not active: 8677 + 2904 (prior night).
+  · 8651 clean on SCITL2 / failing on SCITL1 — lab-divergent.
+
+════════════════════════════════════════════════════════════════════
+NEVER RAN (ignored > passed — no usable critical result)
+ · SCITL1 3546 0 kt (loss of remote 1C RHI) — 42 passed / 48 ignored; 6 critical (CAS CrewAlertIds) then the rest skipped; 35 excluded.
+ · SCITL1 3047 vnc3 — 59 passed / 66 ignored; 2 critical (CAS GPS-active, primary-filter GPS CBIT) + 24 drift-bounds. REGRESSION from 138/0 on 12-11.
+ · SCITL1 8669 (magnetometer bias VNC3 120 kt) — 19 passed / 45 ignored; 1 critical (confirmed magnetic-field source) then skipped.
+ Don't read these as clean.
+
+NOISE (de-emphasized — never the headline)
+ · EXCLUDED/harness: 148 — 7271 ×55, 3546 ×35, 1954 ×25, 3547 ×21, 3047 ×9, 8669 ×3.
+ · SCAFFOLDING: 8670 + 7508 (Ready, scaffolding-only: change_true_heading / aileron-fault step), 3048 ×2, 8661, 3033, 8669, 3546.
+ · IGNORED (skipped after first fail): 240 across 3546, 3047, 3547, 10670, 8669, 7271, 12557.
+ · lab_configuration setup-aborts: none this window (every build launched).
+ · FSCI no_reposition: exit code 1 with 80/0 tests = FM-054 Upload-Results step (known, not a feature fail).
+
+DATA-QUALITY WATCH (standing 2026-10-20; visibility only, no Kata)
+ · no-verification: 0 of 197 tests (scripted-flight 0, hardware-emulation 0, unknown 0). changes.new = [] · changes.resolved = [] (baseline_established=false). No new scripted-flight no-verify to flag to Ronaldinho/Adrian; nothing gained a verify.
+
+════════════════════════════════════════════════════════════════════
+CI-CONFIG / INFRA (my lane)
+ · No scheduled S4SYSV ran anywhere. The 02:00 PST composites full_system_ci_bdd_scitl_{1,2}_nightly (38467806/7) are still queued ~6 h: "no idle compatible agents", compatible-agents locator returns 0 though itl-sim03 / itl-sim05 are connected + idle (last activity 08:05 PST). Persistent strand, not transient. Commented on lab-team#5r2c.
+ · critl-sim01 connected=False since 12-11 14:39 PST (~41 h): CRITL has no nightly or user runs; queue 211 total (202 "no idle compatible agents"; CRITL Weekly* + CRITL1_BDD). Existing ticket lab-team#9gze.
+ · SCITL1 ran only user runs after 20:51 PST Saturday — normal for a weekend (cron stop Mon–Fri only), but the nightly sweep never started.
+
+════════════════════════════════════════════════════════════════════
+ROUTING
+ · SETUP-ABORT / lab_configuration → Gattuso: none this window. DARK CRITL (critl-sim01 agent down; confirm host power/service) → Gattuso for the physical/service check, via Supervisor gate.
+ · REAL TEST FAILURE → Ronaldinho + Buffon: (a) 3547/1954/7271/3546 loss-of-remote CommunicationsNominal/Invalid family; (b) CAS CrewAlertIds not displayed (3048, 3546, 7271); (c) NotFoundBIT 8661/8663 — BIT set vs loaded SCITL1 software; (d) 3047 regression 138/0 → 59/37 + drift-rate-bounds (3047, 6173 vsc2); (e) 3033/8669 magnetometer ISM verify; (f) persistent small criticals 9400, 10670, 8659, 8651 (SCITL1-only).
+ · CI-CONFIG → my lane / Rashad.
+NEED: Rashad/Supervisor — approve review of the nightly composite agent requirements (full_system_ci_bdd_scitl_{1,2}_nightly show 0 compatible agents with agents idle; no scheduled S4SYSV ran on any lab) (lab-team#5r2c).
+NEED: Gattuso (via Supervisor) — critl-sim01 is down ~41 h (#9gze); 211 builds queued behind it.
+NEED: Ronaldinho + Buffon — triage 3047 regression and the CAS CrewAlertIds / NotFoundBIT cross-scenario families above.

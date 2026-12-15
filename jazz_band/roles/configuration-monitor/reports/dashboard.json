@@ -1,0 +1,326 @@
+{
+  "changes": [
+    {
+      "detectedAt": "2026-12-15T18:07:02Z",
+      "field": "(installed)",
+      "id": "chg-20261215T180702Z-001",
+      "item": "Ethernet Switch Computer Assembly (203383-013;JBY00035533;)",
+      "lab": "SCITL2",
+      "newValue": "Ethernet Switch Computer Assembly (203383-013;JBY00035533;)",
+      "oldValue": null,
+      "partNumber": null
+    }
+  ],
+  "labs": [
+    {
+      "assetId": "AIR-6678",
+      "assetUrl": "https://jira.na.joby.aero/secure/insight/assets/AIR-6678?v=1",
+      "changesSinceLast": 0,
+      "config": {
+        "db:Lab_Software": [
+          "ITL Launch Web Server 1.0.0.16",
+          "ITL Motor and Resolver FI 00.02.03",
+          "ITL Launch.exe 01.02.09",
+          "Aruba Firmware KB.16.11.0027",
+          "Jewel PoDL III 02.00.04",
+          "Veristand ITL 00.00.10"
+        ],
+        "db:Software_Version": [
+          "s4tc-v3.13.02"
+        ]
+      },
+      "itemCount": 415,
+      "key": "ITL",
+      "lastCheckedAt": "2026-12-15T18:07:02Z",
+      "name": "ITL",
+      "status": "ok"
+    },
+    {
+      "assetId": "AIR-13220",
+      "assetUrl": "https://jira.na.joby.aero/secure/insight/assets/AIR-13220?v=0",
+      "changesSinceLast": 1,
+      "itemCount": 423,
+      "key": "SCITL2",
+      "lastCheckedAt": "2026-12-15T18:07:02Z",
+      "name": "SCITL2",
+      "status": "changes"
+    },
+    {
+      "assetId": "AIR-10643",
+      "assetUrl": "https://jira.na.joby.aero/secure/insight/assets/AIR-10643?v=0",
+      "changesSinceLast": 0,
+      "itemCount": 355,
+      "key": "SCITL1",
+      "lastCheckedAt": "2026-12-15T18:07:02Z",
+      "name": "SCITL1",
+      "status": "ok"
+    }
+  ],
+  "status": {
+    "agentState": "idle",
+    "host": "systest-dev01",
+    "labsMonitored": 3,
+    "lastRunAt": "2026-12-15T18:07:02Z",
+    "nextRunAt": "2026-12-15T20:07:02Z",
+    "updatedAt": "2026-12-15T18:07:02Z"
+  },
+  "suggestions": [
+    {
+      "createdAt": "2026-12-02T18:07:02Z",
+      "currentNames": [
+        "NI 9482",
+        "NI 9482 Module"
+      ],
+      "id": "sug-155304C-01L",
+      "labs": [
+        "ITL"
+      ],
+      "partNumber": "155304C-01L",
+      "rationale": "4 units across ITL; Name differs from the majority for this Part Number; align the odd one(s).",
+      "status": "proposed",
+      "suggestedName": "NI 9482"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        "NI 9205",
+        "NI 9205 Module"
+      ],
+      "id": "sug-199015E-01L",
+      "labs": [
+        "ITL"
+      ],
+      "partNumber": "199015E-01L",
+      "rationale": "3 units across ITL; Name differs from the majority for this Part Number; align the odd one(s).",
+      "status": "proposed",
+      "suggestedName": "NI 9205"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        " PoDL Sea Level Board, Green 3",
+        "PoDL Sea Level Board, Blue 1",
+        "PoDL Sea Level Board, Blue 2",
+        "PoDL Sea Level Board, Blue 3",
+        "PoDL Sea Level Board, Green 1",
+        "PoDL Sea Level Board, Green 2",
+        "PoDL Sea Level Board, Green 3"
+      ],
+      "id": "sug-463M-OEM",
+      "labs": [
+        "ITL",
+        "SCITL1",
+        "SCITL2"
+      ],
+      "partNumber": "463M-OEM",
+      "rationale": "18 units across ITL, SCITL1, SCITL2; Same part in different locations/variants; normalize base-name formatting only and keep each distinguishing token (1 item(s) need cleanup).",
+      "status": "proposed",
+      "suggestedName": "PoDL Sea Level Board"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        " T1 PHY Card Assembly",
+        "T1 PHY Card Assembly"
+      ],
+      "id": "sug-505164-003",
+      "labs": [
+        "SCITL1",
+        "SCITL2"
+      ],
+      "partNumber": "505164-003",
+      "rationale": "64 units across SCITL1, SCITL2; Name formatting varies (casing/whitespace); standardize the written form.",
+      "status": "proposed",
+      "suggestedName": "T1 PHY Card Assembly"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        "Ethernet RJ45 to LEMO",
+        "LRU Blue Network Harness, 14FT",
+        "LRU Blue Network Harness, 46FT",
+        "PoDL Harness VSC Ground"
+      ],
+      "id": "sug-509901-002",
+      "labs": [
+        "SCITL2"
+      ],
+      "partNumber": "509901-002",
+      "rationale": "16 units across SCITL2; Name differs from the majority for this Part Number; align the odd one(s).",
+      "status": "proposed",
+      "suggestedName": "LRU Blue Network Harness, 14FT"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        "Ethernet RJ45 to LEMO",
+        "LRU Green Network Harness, 14FT",
+        "LRU Green Network Harness, 46FT",
+        "PoDL Harness VSC Ground"
+      ],
+      "id": "sug-509901-004",
+      "labs": [
+        "SCITL2"
+      ],
+      "partNumber": "509901-004",
+      "rationale": "16 units across SCITL2; Name differs from the majority for this Part Number; align the odd one(s).",
+      "status": "proposed",
+      "suggestedName": "LRU Green Network Harness, 14FT"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        "Harness, VSC1 Tophat J1.IN In to Switch Panels",
+        "Harness, VSC2 Tophat J1.IN In to Switch Panels",
+        "Harness, VSC3 Tophat J1.IN In to Switch Panels",
+        "VSC P07 Harness"
+      ],
+      "id": "sug-527711-001",
+      "labs": [
+        "SCITL1",
+        "SCITL2"
+      ],
+      "partNumber": "527711-001",
+      "rationale": "4 units across SCITL1, SCITL2; Name differs from the majority for this Part Number; align the odd one(s).",
+      "status": "proposed",
+      "suggestedName": "Harness, VSC1 Tophat J1.IN In to Switch Panels"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        "PoDL Breaker Box",
+        "PoDL Fault Injection Box"
+      ],
+      "id": "sug-528984-002",
+      "labs": [
+        "ITL"
+      ],
+      "partNumber": "528984-002",
+      "rationale": "6 units across ITL; Name differs from the majority for this Part Number; align the odd one(s).",
+      "status": "proposed",
+      "suggestedName": "PoDL Breaker Box"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        " PoDL Fault Injection Board, Blue 3",
+        " PoDL Fault Injection Board, Green 2",
+        "PoDL Fault Injection Board, Blue 1",
+        "PoDL Fault Injection Board, Blue 2",
+        "PoDL Fault Injection Board, Blue 3",
+        "PoDL Fault Injection Board, Green 1",
+        "PoDL Fault Injection Board, Green 2",
+        "PoDL Fault Injection Board, Green 3",
+        "Podl Fault Injection Board, Blue 3"
+      ],
+      "id": "sug-529621-001",
+      "labs": [
+        "ITL",
+        "SCITL1",
+        "SCITL2"
+      ],
+      "partNumber": "529621-001",
+      "rationale": "13 units across ITL, SCITL1, SCITL2; Same part in different locations/variants; normalize base-name formatting only and keep each distinguishing token (3 item(s) need cleanup).",
+      "status": "proposed",
+      "suggestedName": "PoDL Fault Injection Board"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        "ESC Suppression Board",
+        "ESC Voltage Suppression Board"
+      ],
+      "id": "sug-551855-001",
+      "labs": [
+        "ITL"
+      ],
+      "partNumber": "551855-001",
+      "rationale": "6 units across ITL; Name differs from the majority for this Part Number; align the odd one(s).",
+      "status": "proposed",
+      "suggestedName": "ESC Suppression Board"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        "Rigid Coupler - Dyno",
+        "Rigid Coupler - Dyno "
+      ],
+      "id": "sug-554339-001",
+      "labs": [
+        "ITL"
+      ],
+      "partNumber": "554339-001",
+      "rationale": "3 units across ITL; Name formatting varies (casing/whitespace); standardize the written form.",
+      "status": "proposed",
+      "suggestedName": "Rigid Coupler - Dyno"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        "Verivolt Current Sensor",
+        "Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V)"
+      ],
+      "id": "sug-ISOBLOCK__I-ZF___20A_10V_",
+      "labs": [
+        "ITL"
+      ],
+      "partNumber": "ISOBLOCK (I-ZF) (20A 10V)",
+      "rationale": "13 units across ITL; Name differs from the majority for this Part Number; align the odd one(s).",
+      "status": "proposed",
+      "suggestedName": "Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V)"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        " Serial Comm Data Repeater",
+        "Serial Comm Data Repeater"
+      ],
+      "id": "sug-RS-485_422-9E",
+      "labs": [
+        "SCITL1",
+        "SCITL2"
+      ],
+      "partNumber": "RS-485/422-9E",
+      "rationale": "2 units across SCITL1, SCITL2; Name formatting varies (casing/whitespace); standardize the written form.",
+      "status": "proposed",
+      "suggestedName": "Serial Comm Data Repeater"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        " Battery 1 VeriVolt V-1c",
+        " Battery 3 VeriVolt V-1c",
+        " Battery 4 VeriVolt V-1c",
+        "Battery 1 VeriVolt V-1c",
+        "Battery 2 VeriVolt V-1c",
+        "Battery 4 VeriVolt V-1c"
+      ],
+      "id": "sug-V-1c",
+      "labs": [
+        "SCITL1",
+        "SCITL2"
+      ],
+      "partNumber": "V-1c",
+      "rationale": "8 units across SCITL1, SCITL2; Same part in different locations/variants; normalize base-name formatting only and keep each distinguishing token (4 item(s) need cleanup).",
+      "status": "proposed",
+      "suggestedName": "VeriVolt V-1c"
+    },
+    {
+      "createdAt": "2026-11-02T18:54:55Z",
+      "currentNames": [
+        "Isolation Monitor",
+        "Safety Light Controller - Control by Web"
+      ],
+      "id": "sug-X-412-I",
+      "labs": [
+        "ITL",
+        "SCITL1",
+        "SCITL2"
+      ],
+      "partNumber": "X-412-I",
+      "rationale": "3 units across ITL, SCITL1, SCITL2; Name differs from the majority for this Part Number; align the odd one(s).",
+      "status": "proposed",
+      "suggestedName": "Isolation Monitor"
+    }
+  ]
+}

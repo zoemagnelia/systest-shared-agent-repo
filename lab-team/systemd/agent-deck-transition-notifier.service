@@ -1,0 +1,19 @@
+[Unit]
+Description=Agent Deck Transition Notifier
+After=network.target
+
+[Service]
+Type=simple
+ExecStartPre=-/bin/mkdir -p "/home/rashad.ajward/.local/share/agent-deck/logs"
+ExecStart="/home/rashad.ajward/.local/bin/agent-deck" notify-daemon
+Restart=always
+RestartSec=5
+RuntimeMaxSec=86400
+WorkingDirectory=/home/rashad.ajward
+StandardOutput=append:/home/rashad.ajward/.local/share/agent-deck/logs/transition-notifier.log
+StandardError=append:/home/rashad.ajward/.local/share/agent-deck/logs/transition-notifier.log
+Environment="PATH=/home/rashad.ajward/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+Environment="HOME=/home/rashad.ajward"
+
+[Install]
+WantedBy=default.target

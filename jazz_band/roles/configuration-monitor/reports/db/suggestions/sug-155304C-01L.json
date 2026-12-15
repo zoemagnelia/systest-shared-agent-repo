@@ -1,0 +1,14 @@
+{
+  "createdAt": "2026-12-02T18:07:02Z",
+  "currentNames": [
+    "NI 9482",
+    "NI 9482 Module"
+  ],
+  "labs": [
+    "ITL"
+  ],
+  "partNumber": "155304C-01L",
+  "rationale": "4 units across ITL; Name differs from the majority for this Part Number; align the odd one(s).",
+  "status": "proposed",
+  "suggestedName": "NI 9482"
+}

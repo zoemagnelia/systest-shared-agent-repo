@@ -1,0 +1,250 @@
+# SCITL2 — Backdoor GUI Launcher config
+# launcher_qt.py reads this file. Edit IPs/ports here; no code changes needed.
+
+station: "SCITL2"
+
+# Paths to the two tool directories on SCITL2.
+controlgui_dir:   "~/Joby/InverterGUIs/ControlGUI"
+parametertool_dir: "~/Joby/InverterGUIs/ParameterTool"
+
+# ip at the group level is shared by all buttons in that row.
+# ip at the button level overrides the group ip (used for aileron/ruddervator).
+# port tells the launcher which inverter_gui_<port>.ini to update before launching.
+groups:
+  - label: "QI 1A"
+    ip: "192.168.144.35"
+    buttons:
+      - label: "VP"
+        script: "VP.sh"
+        port: 45452
+      - label: "Tilt"
+        script: "tilt.sh"
+        port: 45451
+      - label: "Pumpfan"
+        script: "fanpump.sh"
+        port: 45453
+      - label: "Prop"
+        script: "prop.sh"
+        port: 45450
+
+  - label: "QI 1B"
+    ip: "192.168.144.36"
+    buttons:
+      - label: "VP"
+        script: "VP.sh"
+        port: 45452
+      - label: "Tilt"
+        script: "tilt.sh"
+        port: 45451
+      - label: "Pumpfan"
+        script: "fanpump.sh"
+        port: 45453
+      - label: "Prop"
+        script: "prop.sh"
+        port: 45450
+
+  - label: "QI 2A"
+    ip: "192.168.144.37"
+    buttons:
+      - label: "VP"
+        script: "VP.sh"
+        port: 45452
+      - label: "Tilt"
+        script: "tilt.sh"
+        port: 45451
+      - label: "Pumpfan"
+        script: "fanpump.sh"
+        port: 45453
+      - label: "Prop"
+        script: "prop.sh"
+        port: 45450
+
+  - label: "QI 2B"
+    ip: "192.168.144.38"
+    buttons:
+      - label: "VP"
+        script: "VP.sh"
+        port: 45452
+      - label: "Tilt"
+        script: "tilt.sh"
+        port: 45451
+      - label: "Pumpfan"
+        script: "fanpump.sh"
+        port: 45453
+      - label: "Prop"
+        script: "prop.sh"
+        port: 45450
+
+  - label: "QI 3A"
+    ip: "192.168.144.39"
+    buttons:
+      - label: "VP"
+        script: "VP.sh"
+        port: 45452
+      - label: "Tilt"
+        script: "tilt.sh"
+        port: 45451
+      - label: "Pumpfan"
+        script: "fanpump.sh"
+        port: 45453
+      - label: "Prop"
+        script: "prop.sh"
+        port: 45450
+
+  - label: "QI 3B"
+    ip: "192.168.144.40"
+    buttons:
+      - label: "VP"
+        script: "VP.sh"
+        port: 45452
+      - label: "Tilt"
+        script: "tilt.sh"
+        port: 45451
+      - label: "Pumpfan"
+        script: "fanpump.sh"
+        port: 45453
+      - label: "Prop"
+        script: "prop.sh"
+        port: 45450
+
+  - label: "QI 4A"
+    ip: "192.168.144.41"
+    buttons:
+      - label: "VP"
+        script: "VP.sh"
+        port: 45452
+      - label: "Tilt"
+        script: "tilt.sh"
+        port: 45451
+      - label: "Pumpfan"
+        script: "fanpump.sh"
+        port: 45453
+      - label: "Prop"
+        script: "prop.sh"
+        port: 45450
+
+  - label: "QI 4B"
+    ip: "192.168.144.42"
+    buttons:
+      - label: "VP"
+        script: "VP.sh"
+        port: 45452
+      - label: "Tilt"
+        script: "tilt.sh"
+        port: 45451
+      - label: "Pumpfan"
+        script: "fanpump.sh"
+        port: 45453
+      - label: "Prop"
+        script: "prop.sh"
+        port: 45450
+
+  - label: "QI 5A"
+    ip: "192.168.144.43"
+    buttons:
+      - label: "VP"
+        script: "VP.sh"
+        port: 45452
+      - label: "Tilt"
+        script: "tilt.sh"
+        port: 45451
+      - label: "Pumpfan"
+        script: "fanpump.sh"
+        port: 45453
+      - label: "Prop"
+        script: "prop.sh"
+        port: 45450
+
+  - label: "QI 5B"
+    ip: "192.168.144.44"
+    buttons:
+      - label: "VP"
+        script: "VP.sh"
+        port: 45452
+      - label: "Tilt"
+        script: "tilt.sh"
+        port: 45451
+      - label: "Pumpfan"
+        script: "fanpump.sh"
+        port: 45453
+      - label: "Prop"
+        script: "prop.sh"
+        port: 45450
+
+  - label: "QI 6A"
+    ip: "192.168.144.45"
+    buttons:
+      - label: "VP"
+        script: "VP.sh"
+        port: 45452
+      - label: "Tilt"
+        script: "tilt.sh"
+        port: 45451
+      - label: "Pumpfan"
+        script: "fanpump.sh"
+        port: 45453
+      - label: "Prop"
+        script: "prop.sh"
+        port: 45450
+
+  - label: "QI 6B"
+    ip: "192.168.144.46"
+    buttons:
+      - label: "VP"
+        script: "VP.sh"
+        port: 45452
+      - label: "Tilt"
+        script: "tilt.sh"
+        port: 45451
+      - label: "Pumpfan"
+        script: "fanpump.sh"
+        port: 45453
+      - label: "Prop"
+        script: "prop.sh"
+        port: 45450
+
+  - label: "Aileron"
+    buttons:
+      - label: "1"
+        script: "aileron.sh"
+        port: 45456
+        ip: "192.168.144.20"
+      - label: "2"
+        script: "aileron.sh"
+        port: 45456
+        ip: "192.168.144.21"
+      - label: "3"
+        script: "aileron.sh"
+        port: 45456
+        ip: "192.168.144.22"
+      - label: "4"
+        script: "aileron.sh"
+        port: 45456
+        ip: "192.168.144.23"
+
+  - label: "Ruddervator"
+    buttons:
+      - label: "1"
+        script: "ruddervator.sh"
+        port: 45457
+        ip: "192.168.144.28"
+      - label: "2"
+        script: "ruddervator.sh"
+        port: 45457
+        ip: "192.168.144.29"
+      - label: "3"
+        script: "ruddervator.sh"
+        port: 45457
+        ip: "192.168.144.30"
+      - label: "4"
+        script: "ruddervator.sh"
+        port: 45457
+        ip: "192.168.144.31"
+      - label: "5"
+        script: "ruddervator.sh"
+        port: 45457
+        ip: "192.168.144.32"
+      - label: "6"
+        script: "ruddervator.sh"
+        port: 45457
+        ip: "192.168.144.33"

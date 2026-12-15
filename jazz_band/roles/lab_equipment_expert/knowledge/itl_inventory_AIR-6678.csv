@@ -1,0 +1,416 @@
+object_type,key,label,Manufacturer,Model,Part Number,Serial Number,Status,Description,Calibration Due Date,Calibration Status
+Generic Infrastructure,INFRA-14231,Acromag Control Box (524200-003;001;),Joby,524200-003,,001,In Service,Fault Injection Control Assy STA1 VP & Tilt Phase,,
+Generic Infrastructure,INFRA-14237,Acromag Control Box (524200-003;002;),Joby,524200-003,,002,In Service,Fault Injection Control Assy STA3 VP & Tilt Phase,,
+Generic Infrastructure,INFRA-14235,Acromag Control Box (524200-003;003;),Joby,524200-003,,003,In Service,Fault Injection Control Assy STA6 VP & Tilt Phase,,
+Generic Infrastructure,INFRA-14234,Acromag Control Box (524200-003;004;),Joby,524200-003,,004,In Service,Fault Injection Control Assy STA3 Tilt Resolver,,
+Generic Infrastructure,INFRA-14236,Acromag Control Box (524200-003;005;),Joby,524200-003,,005,In Service,Fault Injection Control Assy STA3 VPA Resolver,,
+Generic Infrastructure,INFRA-14232,Acromag Control Box (524200-003;006;),Joby,524200-003,,006,In Service,Fault Injection Control Assy R1/R3/R4/R6,,
+Generic Infrastructure,INFRA-92883,BLOOMY BATTERY SIMULATOR 1200 (1200-00006;07CT1321-0543;),,1200-00006,,07CT1321-0543,,Bloomy 1200 - 1,,
+Generic Infrastructure,INFRA-14245,Bloomy battery simulator (Battery Simulator 1200;09CT2122-0621;),Bloomy Controls,Battery Simulator 1200,,09CT2122-0621,In Service,Cell Voltage and Temperature Emulator 2,,
+Generic Infrastructure,INFRA-92916,CSA Position Sensor (ENCODER PCB) (999-0361-01;1002126105000206;),,999-0361-01,,1002126105000206,In Service,A4 Encoder PCB,,
+Generic Infrastructure,INFRA-47130,"CSA Rotary Encoder (MC115DCB20BDNP00, SN: 100212417002962  Install New Encoder - PN: MC115DCB20BDNP00, SN: 100212417003313;100212417003313;)",,"MC115DCB20BDNP00, SN: 100212417002962  Install New Encoder - PN: MC115DCB20BDNP00, SN: 100212417003313",,100212417003313,In Service,CSA Rotary Encoder,,
+Generic Infrastructure,INFRA-85817,EPU Dyno ZeroMax to Wine Glass Coupler (554338-001;JBY0000001;),,554338-001,,JBY0000001,In Service,EPU Dyno ZeroMax to Wine Glass Coupler - Station 6,,
+Generic Infrastructure,INFRA-44690,EPU Fault Injection Interface (549184-001;EPUFIPCB-01;),Joby,549184-001,,EPUFIPCB-01,In Service,EPU Fault Injection Board,,
+Generic Infrastructure,INFRA-44692,EPU Fault Injection Interface (549184-001;EPUFIPCB-02;),Joby,549184-001,,EPUFIPCB-02,In Service,EPU Fault Injection Board,,
+Generic Infrastructure,INFRA-44694,EPU Fault Injection Interface (549184-001;EPUFIPCB-03;),Joby,549184-001,,EPUFIPCB-03,Out of Service,EPU Fault Injection Board,,
+Generic Infrastructure,INFRA-44696,EPU Fault Injection Interface (549184-001;EPUFIPCB-04;),Joby,549184-001,,EPUFIPCB-04,Out of Service,EPU Fault Injection Board,,
+Generic Infrastructure,INFRA-44698,EPU Fault Injection Interface (549184-001;EPUFIPCB-05;),Joby,549184-001,,EPUFIPCB-05,In Service,EPU Fault Injection Board,,
+Generic Infrastructure,INFRA-44700,EPU Fault Injection Interface (549184-001;EPUFIPCB-06;),,549184-001,,EPUFIPCB-06,In Service,EPU Fault Injection Board,,
+Generic Infrastructure,INFRA-47270,ESC Suppression Board (551855-001;JBY1100002;),Joby,551855-001,,JBY1100002,In Service,ESC Suppression Board BLUE 3,,
+Generic Infrastructure,INFRA-47272,ESC Suppression Board (551855-001;JBY1100003;),,551855-001,,JBY1100003,In Service,ESC Suppression Board GREEN 3,,
+Generic Infrastructure,INFRA-47274,ESC Suppression Board (551855-001;JBY1100004;),Joby,551855-001,,JBY1100004,In Service,ESC Suppression Board GREEN 2,,
+Generic Infrastructure,INFRA-47276,ESC Suppression Board (551855-001;JBY1100005;),Joby,551855-001,,JBY1100005,In Service,ESC Suppression Board BLUE 5,,
+Generic Infrastructure,INFRA-47278,ESC Suppression Board (551855-001;JBY1100006;),Joby,551855-001,,JBY1100006,In Service,ESC Suppression Board BLUE 2,,
+Generic Infrastructure,INFRA-47268,ESC Voltage Suppression Board (551855-001;JBY1100001;),Joby,551855-001,,JBY1100001,In Service,ESC Suppression Board GREEN 1,,
+Generic Infrastructure,INFRA-85814,Encoder Harness - CSA (999-0521-00;JBY11000001;),Renishaw,999-0521-00,,JBY11000001,In Service,,,
+Generic Infrastructure,INFRA-87167,Ground High Resolution Recorder (Qotom Q1055GE;DIN-10029;),,Qotom Q1055GE,,DIN-10029,,,,
+Generic Infrastructure,INFRA-14244,High Voltage DC Test Equipment (547480-001;001;),Joby,547480-001,,001,In Service,Left side HVDC FI STE,,
+Generic Infrastructure,INFRA-14247,High Voltage DC Test Equipment (547480-002;001;),Joby,547480-002,,001,In Service,Right side HVDC FI STE,,
+Generic Infrastructure,INFRA-94430,Inertial Disk (533149-001;TEH-10643-01;),Joby,533149-001,,TEH-10643-01,In Service,Inertial Disk - Sta 1,,
+Generic Infrastructure,INFRA-94432,Inertial Disk - Dyno (533149-001;TEH-10643-02;),,533149-001,,TEH-10643-02,In Service,STA 3 Inertial Disk,,
+Generic Infrastructure,INFRA-94434,Inertial Disk - Dyno (533149-001;TEH-10643-03;),,533149-001,,TEH-10643-03,In Service,STA 6 Inertial Disk,,
+Generic Infrastructure,INFRA-85810,Magnetic Big Ring - CSA (999-0142-01;C7KA04;),Renishaw,999-0142-01,,C7KA04,In Service,,,
+Generic Infrastructure,INFRA-14208,Motor Phase Test Equipment (518873-001;001;),Joby,518873-001,,001,In Service,EPU Motor Phase FI STE STA1,,
+Generic Infrastructure,INFRA-14211,Motor Phase Test Equipment (518873-001;002;),Joby,518873-001,,002,In Service,EPU Motor Phase FI STE STA3,,
+Generic Infrastructure,INFRA-14210,Motor Phase Test Equipment (518873-001;003;),Joby,518873-001,,003,In Service,EPU Motor Phase FI STE STA6,,
+Generic Infrastructure,INFRA-92959,NI 9145 Chassis (143035B-01L;206B4FF;),National Instruments,143035B-01L,,206B4FF,In Service,NI 9145 Chassis,,
+Generic Infrastructure,INFRA-92961,NI 9145 Chassis (143035B-01L;206B516;),National Instruments,143035B-01L,,206B516,In Service,NI 9145 Chassis,,
+Generic Infrastructure,INFRA-92957,NI 9145 Chassis (143035B-01L;206B520;),National Instruments,143035B-01L,,206B520,In Service,NI 9145 Chassis,,
+Generic Infrastructure,INFRA-92953,NI 9145 Chassis (143035B-01L;20C694F;),National Instruments,143035B-01L,,20C694F,In Service,NI 9145 Chassis,,
+Generic Infrastructure,INFRA-47260,PXI Controller (PXIe-8881;3420C61;),,PXIe-8881,,3420C61,In Service,PXI Controller,,
+Generic Infrastructure,INFRA-14238,PoDL Breaker Box (528984-002;001;),Joby,528984-002,,001,In Service,PoDL FI Box Blue 1,,
+Generic Infrastructure,INFRA-14239,PoDL Breaker Box (528984-002;003;),Joby,528984-002,,003,In Service,PoDL FI Box Blue 3,,
+Generic Infrastructure,INFRA-14240,PoDL Breaker Box (528984-002;005;),Joby,528984-002,,005,In Service,PoDL FI Box Green 2,,
+Generic Infrastructure,INFRA-14242,PoDL Breaker Box (528984-002;006;),Joby,528984-002,,006,In Service,PoDL FI Box Green 3,,
+Generic Infrastructure,INFRA-15373,PoDL Breaker Box (528984-002;012;),Joby,528984-002,,012,,PoDL Fault Injection Green 1,,
+Generic Infrastructure,INFRA-14091,PoDL Fault Injection Box (528984-002;022;),Joby,528984-002,,022,In Service,"PoDL FI BOX, ESC Blue 2",,
+Generic Infrastructure,INFRA-93836,PoDL Fault Injection Relay Board (556546-001;TEH-11363-01;),,556546-001,,TEH-11363-01,In Service,PoDL Fault Injection Relay Board,,
+Generic Infrastructure,INFRA-85322,"PoDL Sea Level Board, Blue 1 (463M-OEM;1028;)",,463M-OEM,,1028,In Service,"PoDL Sea Level Board, Blue 1",,
+Generic Infrastructure,INFRA-85324,"PoDL Sea Level Board, Blue 2 (463M-OEM;1029;)",,463M-OEM,,1029,In Service,"PoDL Sea Level Board, Blue 2",,
+Generic Infrastructure,INFRA-85308,"PoDL Sea Level Board, Blue 3 (463M-OEM;1025;)",,463M-OEM,,1025,In Service,"PODL SeaLevel Control Board, Blue 3",,
+Generic Infrastructure,INFRA-85326,"PoDL Sea Level Board, Green 1 (463M-OEM;1026;)",,463M-OEM,,1026,In Service,"PoDL Sea Level Board, Green 1",,
+Generic Infrastructure,INFRA-85328,"PoDL Sea Level Board, Green 2 (463M-OEM;1027;)",,463M-OEM,,1027,In Service,"PoDL Sea Level Board, Green 2",,
+Generic Infrastructure,INFRA-85330,"PoDL Sea Level Board, Green 3 (463M-OEM;1030;)",,463M-OEM,,1030,In Service,"PoDL Sea Level Board, Green 3",,
+Generic Infrastructure,INFRA-88122,"Podl Fault Injection Board, Blue 3 (529621-001;001;)",,529621-001,,001,In Service,"PoDL Fault Injection Board, Blue 3",,
+Generic Infrastructure,INFRA-46860,Quad Gigabit Media Adapter Assembly (530884-001-A;JBY00007208;),,530884-001-A,,JBY00007208,In Service,Quad Gigabit Media Adapter,,
+Generic Infrastructure,INFRA-94738,Resistor Load Array (548030-001;019;),Joby,548030-001,,019,In Service,Resistor Load Array - C1,,
+Generic Infrastructure,INFRA-94740,Resistor Load Array (548030-001;020;),Joby,548030-001,,020,In Service,Resistor Load Array - C2,,
+Generic Infrastructure,INFRA-94742,Resistor Load Array (548030-001;021;),Joby,548030-001,,021,In Service,Resistor Load Array - C3,,
+Generic Infrastructure,INFRA-94744,Resistor Load Array (548030-001;022;),Joby,548030-001,,022,In Service,Resistor Load Array - C4,,
+Generic Infrastructure,INFRA-94746,Resistor Load Array (548030-001;023;),Joby,548030-001,,023,In Service,Resistor Load Array - C5,,
+Generic Infrastructure,INFRA-94748,Resistor Load Array (548030-001;024;),Joby,548030-001,,024,In Service,Resistor Load Array - C6,,
+Generic Infrastructure,INFRA-94750,Resistor Load Array (548030-001;025;),Joby,548030-001,,025,In Service,Resistor Load Array - C7,,
+Generic Infrastructure,INFRA-14224,Resolver Test Equipment (519388-001;001;),Joby,519388-001,,001,In Service,"Dual FI board STE, Internal Control, STA1 Tilt",,
+Generic Infrastructure,INFRA-14225,Resolver Test Equipment (519388-001;002;),Joby,519388-001,,002,In Service,"Dual FI board STE, Internal Control, STA1 VPA",,
+Generic Infrastructure,INFRA-14226,Resolver Test Equipment (519388-001;003;),Joby,519388-001,,003,In Service,"Dual FI board STE, Internal Control, STA6 Tilt",,
+Generic Infrastructure,INFRA-14227,Resolver Test Equipment (519388-001;004;),Joby,519388-001,,004,In Service,"Dual FI board STE, Internal Control, STA6 VPA",,
+Generic Infrastructure,INFRA-14221,Resolver Test Equipment (519388-001;005;),Joby,519388-001,,005,In Service,"Dual FI board STE, Internal Control, RUD 1-3",,
+Generic Infrastructure,INFRA-14223,Resolver Test Equipment (519388-001;006;),Joby,519388-001,,006,In Service,"Dual FI board STE, Internal Control, RUD 4-6",,
+Generic Infrastructure,INFRA-14228,Resolver Test Equipment (519388-002;001;),Joby,519388-002,,001,In Service,"Dual FI board STE, External Control, STA3 Tilt",,
+Generic Infrastructure,INFRA-14229,Resolver Test Equipment (519388-002;002;),Joby,519388-002,,002,In Service,"Dual FI board STE, External Control, STA3 VPA",,
+Generic Infrastructure,INFRA-14233,Resolver Test Equipment (519388-003;001;),Joby,519388-003,,001,In Service,"Single FI board STE, Internal Control, CSA2",,
+Generic Infrastructure,INFRA-14230,Resolver Test Equipment (519388-003;002;),Joby,519388-003,,002,In Service,"Single FI board STE, Internal Control, CSA4",,
+Generic Infrastructure,INFRA-94424,Rigid Coupler - Dyno (554339-001;TEH-11277-01;),,554339-001,,TEH-11277-01,In Service,STA 1,,
+Generic Infrastructure,INFRA-94426,Rigid Coupler - Dyno (554339-001;TEH-11277-02;),,554339-001,,TEH-11277-02,In Service,STA 6 Rigid Coupler,,
+Generic Infrastructure,INFRA-94428,Rigid Coupler - Dyno (554339-001;TEH-11277-03;),,554339-001,,TEH-11277-03,In Service,STA3,,
+Generic Infrastructure,INFRA-85045,SITOP PSU200M 24V Power Supply (6EP1334-3BA10;Q6T4B0SCHQ9;),Siemens,6EP1334-3BA10,,Q6T4B0SCHQ9,In Service,24V POWER SUPPLY - SITOP PSU200M STA. 6,,
+Generic Infrastructure,INFRA-85047,SMALL MOTOR LRU 3PH FAULT INJECTION BOARD (519086-001;JBY0000096;),,519086-001,,JBY0000096,In Service,SMALL MOTOR LRU 3PH FAULT INJECTION BOARD - STA. 1 TILT 3A,,
+Generic Infrastructure,INFRA-84841,SMALL MOTOR LRU 3PH FAULT INJECTION BOARD (519086-001;JBY0000097;),,519086-001,,JBY0000097,In Service,"SMALL MOTOR LRU 3PH FAULT INJECTION BOARD - STATION 3, TILT 3A",,
+Generic Infrastructure,INFRA-84839,SMALL MOTOR LRU 3PH FAULT INJECTION BOARD (519086-001;JBY0000098;),,519086-001,,JBY0000098,In Service,SMALL MOTOR LRU 3PH FAULT INJECTION BOARD,,
+Generic Infrastructure,INFRA-84837,SMALL MOTOR LRU 3PH FAULT INJECTION BOARD (519086-001;JBY0000099;),,519086-001,,JBY0000099,In Service,SMALL MOTOR LRU 3PH FAULT INJECTION BOARD - B SIDE STATION 1 VP,,
+Generic Infrastructure,INFRA-86287,Safety Light Controller - Control by Web (X-412-I;00-0C-C8-07-7F-3A;),,X-412-I,,00-0C-C8-07-7F-3A,In Service,Safety Light Controller - Control by Web,,
+Generic Infrastructure,INFRA-14212,Small Motor Phase Test Equipment (519036-002;001;),Joby,519036-002,,001,In Service,Motor Phase single board assy (15A) FI STE CSA2,,
+Generic Infrastructure,INFRA-14219,Small Motor Phase Test Equipment (519036-002;002;),Joby,519036-002,,002,In Service,Motor Phase single board assy (15A) FI STE CSA4,,
+Generic Infrastructure,INFRA-14215,Small Motor Phase Test Equipment (519036-003;001;),Joby,519036-003,,001,In Service,Dual FI board STE board assy (30A) STA1,,
+Generic Infrastructure,INFRA-14217,Small Motor Phase Test Equipment (519036-003;002;),Joby,519036-003,,002,In Service,Dual FI board STE board assy (30A) STA3,,
+Generic Infrastructure,INFRA-14214,Small Motor Phase Test Equipment (519036-003;003;),Joby,519036-003,,003,In Service,Dual FI board STE board assy (30A) STA6,,
+Generic Infrastructure,INFRA-14213,Small Motor Phase Test Equipment (519036-004;001;),Joby,519036-004,,001,In Service,Dual FI board STE board assy (15A) STA1,,
+Generic Infrastructure,INFRA-14220,Small Motor Phase Test Equipment (519036-004;002;),Joby,519036-004,,002,In Service,Dual FI board STE board assy (15A) STA3,,
+Generic Infrastructure,INFRA-14216,Small Motor Phase Test Equipment (519036-004;003;),Joby,519036-004,,003,In Service,Dual FI board STE board assy (15A) STA6,,
+Generic Infrastructure,INFRA-14222,Small Motor Phase Test Equipment (519036-004;004;),Joby,519036-004,,004,In Service,Dual FI board STE board assy (15A) RUD 1-3,,
+Generic Infrastructure,INFRA-14218,Small Motor Phase Test Equipment (519036-004;005;),Joby,519036-004,,005,In Service,Dual FI board STE board assy (15A) RUD 4-6,,
+Generic Infrastructure,INFRA-14181,T1 PHY Card Assembly (505163-001;SUPAA-17061;),Joby,505163-001,,SUPAA-17061,In Service,T1 PHY Card Assembly CVA4,,
+Generic Infrastructure,INFRA-14188,T1 PHY Card Assembly (505163-001;SUPAA-17062;),Joby,505163-001,,SUPAA-17062,In Service,T1 PHY Card Assembly EPU6B,,
+Generic Infrastructure,INFRA-14185,T1 PHY Card Assembly (505163-001;SUPAA-17063;),Joby,505163-001,,SUPAA-17063,In Service,T1 PHY Card Assembly CVR1,,
+Generic Infrastructure,INFRA-14186,T1 PHY Card Assembly (505163-001;SUPAA-17064;),Joby,505163-001,,SUPAA-17064,In Service,T1 PHY Card Assembly EPU3A,,
+Generic Infrastructure,INFRA-14183,T1 PHY Card Assembly (505163-001;SUPAA-17065;),Joby,505163-001,,SUPAA-17065,In Service,T1 PHY Card Assembly EPU3B,,
+Generic Infrastructure,INFRA-14182,T1 PHY Card Assembly (505163-001;SUPAA-17066;),Joby,505163-001,,SUPAA-17066,In Service,T1 PHY Card Assembly CVA3,,
+Generic Infrastructure,INFRA-14187,T1 PHY Card Assembly (505163-001;SUPAA-17067;),Joby,505163-001,,SUPAA-17067,In Service,T1 PHY Card Assembly EPU2B,,
+Generic Infrastructure,INFRA-14193,T1 PHY Card Assembly (505163-001;SUPAA-17069;),Joby,505163-001,,SUPAA-17069,In Service,T1 PHY Card Assembly CVR5,,
+Generic Infrastructure,INFRA-14189,T1 PHY Card Assembly (505163-001;SUPAA-17070;),Joby,505163-001,,SUPAA-17070,In Service,T1 PHY Card Assembly EPU1B,,
+Generic Infrastructure,INFRA-14184,T1 PHY Card Assembly (505163-001;SUPAA-17074;),Joby,505163-001,,SUPAA-17074,In Service,T1 PHY Card Assembly VSC1,,
+Generic Infrastructure,INFRA-14191,T1 PHY Card Assembly (505163-001;SUPAA-17075;),Joby,505163-001,,SUPAA-17075,In Service,T1 PHY Card Assembly EPU1A,,
+Generic Infrastructure,INFRA-14192,T1 PHY Card Assembly (505163-001;SUPAA-17076;),Joby,505163-001,,SUPAA-17076,In Service,T1 PHY Card Assembly EPU4A,,
+Generic Infrastructure,INFRA-14195,T1 PHY Card Assembly (505163-001;SUPAA-17079;),Joby,505163-001,,SUPAA-17079,In Service,T1 PHY Card Assembly VSC2,,
+Generic Infrastructure,INFRA-14194,T1 PHY Card Assembly (505163-001;SUPAA-17082;),Joby,505163-001,,SUPAA-17082,In Service,T1 PHY Card Assembly EPU5A,,
+Generic Infrastructure,INFRA-14196,T1 PHY Card Assembly (505163-001;SUPAA-17083;),Joby,505163-001,,SUPAA-17083,In Service,T1 PHY Card Assembly EPU6A,,
+Generic Infrastructure,INFRA-14190,T1 PHY Card Assembly (505163-001;SUPAA-17084;),Joby,505163-001,,SUPAA-17084,In Service,T1 PHY Card Assembly CVR2,,
+Generic Infrastructure,INFRA-14197,T1 PHY Card Assembly (505163-001;SUPAA-17087;),Joby,505163-001,,SUPAA-17087,In Service,T1 PHY Card Assembly VSC3,,
+Generic Infrastructure,INFRA-14198,T1 PHY Card Assembly (505163-001;SUPAA-17088;),Joby,505163-001,,SUPAA-17088,In Service,T1 PHY Card Assembly CVR3,,
+Generic Infrastructure,INFRA-14200,T1 PHY Card Assembly (505163-001;SUPAA-17089;),Joby,505163-001,,SUPAA-17089,In Service,T1 PHY Card Assembly CVR4,,
+Generic Infrastructure,INFRA-14199,T1 PHY Card Assembly (505163-001;SUPAA-17090;),Joby,505163-001,,SUPAA-17090,In Service,T1 PHY Card Assembly CVR6,,
+Generic Infrastructure,INFRA-14203,T1 PHY Card Assembly (505163-001;SUPAA-17091;),Joby,505163-001,,SUPAA-17091,In Service,T1 PHY Card Assembly EPU4B,,
+Generic Infrastructure,INFRA-14201,T1 PHY Card Assembly (505163-001;SUPAA-17093;),Joby,505163-001,,SUPAA-17093,In Service,T1 PHY Card Assembly CVA1,,
+Generic Infrastructure,INFRA-14209,T1 PHY Card Assembly (505163-001;SUPAA-17094;),Joby,505163-001,,SUPAA-17094,In Service,T1 PHY Card Assembly EPU2A,,
+Generic Infrastructure,INFRA-14204,T1 PHY Card Assembly (505163-001;SUPAA-17097;),Joby,505163-001,,SUPAA-17097,In Service,T1 PHY Card Assembly VNC3,,
+Generic Infrastructure,INFRA-14207,T1 PHY Card Assembly (505163-001;SUPAA-17099;),Joby,505163-001,,SUPAA-17099,In Service,T1 PHY Card Assembly VNC1,,
+Generic Infrastructure,INFRA-14202,T1 PHY Card Assembly (505163-001;SUPAA-17100;),Joby,505163-001,,SUPAA-17100,In Service,T1 PHY Card Assembly CVA2,,
+Generic Infrastructure,INFRA-14205,T1 PHY Card Assembly (505163-001;SUPAA-17101;),Joby,505163-001,,SUPAA-17101,In Service,T1 PHY Card Assembly VNC2,,
+Generic Infrastructure,INFRA-14206,T1 PHY Card Assembly (505163-001;SUPAA-17102;),Joby,505163-001,,SUPAA-17102,In Service,T1 PHY Card Assembly EPU5B,,
+Generic Infrastructure,INFRA-14536,Unico Dyno (942154;66212820080;),,942154,,66212820080,In Service,STA3 ITL Dyno,,
+Generic Infrastructure,INFRA-44679,VP Fault Injection Interface (549183-001;VPFIPCB-01;),Joby,549183-001,,VPFIPCB-01,In Service,VP Fault Injection Board,,
+Generic Infrastructure,INFRA-44674,VP Fault Injection Interface (549183-001;VPFIPCB-02;),Joby,549183-001,,VPFIPCB-02,In Service,VP Fault Injection Board,,
+Generic Infrastructure,INFRA-44682,VP Fault Injection Interface (549183-001;VPFIPCB-03;),Joby,549183-001,,VPFIPCB-03,Out of Service,VP Fault Injection Board,,
+Generic Infrastructure,INFRA-44684,VP Fault Injection Interface (549183-001;VPFIPCB-04;),Joby,549183-001,,VPFIPCB-04,Out of Service,VP Fault Injection Board,,
+Generic Infrastructure,INFRA-44686,VP Fault Injection Interface (549183-001;VPFIPCB-05;),Joby,549183-001,,VPFIPCB-05,In Service,VP Fault Injection Board,,
+Generic Infrastructure,INFRA-44688,VP Fault Injection Interface (549183-001;VPFIPCB-06;),Joby,549183-001,,VPFIPCB-06,In Service,VP Fault Injection Board,,
+HE LRU,LRU-45463,Emulated CVA1 (504818-003;SUPAA-17796;),,,504818-003,SUPAA-17796,Serviceable,CVA1 Emulator Board,,
+HE LRU,LRU-45462,Emulated CVA2 (504818-003;SUPAA-17781;),,,504818-003,SUPAA-17781,Serviceable,CVA2 Emulator Board,,
+HE LRU,LRU-45477,Emulated CVA3 (504818-003;SUPAA-17777;),,,504818-003,SUPAA-17777,Serviceable,CVA3 Emulator Board,,
+HE LRU,LRU-45472,Emulated CVA4 (504818-003;SUPAA-17804;),,,504818-003,SUPAA-17804,Serviceable,CVA4 Emulator Board,,
+HE LRU,LRU-45467,Emulated CVR1 (504818-003;SUPAA-17745;),,,504818-003,SUPAA-17745,Serviceable,CVR1 Emulator Board,,
+HE LRU,LRU-45475,Emulated CVR2 (504818-003;SUPAA-17748;),,,504818-003,SUPAA-17748,Serviceable,CVR2 Emulator Board,,
+HE LRU,LRU-45471,Emulated CVR3 (504818-003;SUPAA-17742;),,,504818-003,SUPAA-17742,Serviceable,CVR3 Emulator Board,,
+HE LRU,LRU-45476,Emulated CVR4 (504818-003;SUPAA-17752;),,,504818-003,SUPAA-17752,Serviceable,CVR4 Emulator Board,,
+HE LRU,LRU-45469,Emulated CVR5 (504818-003;SUPAA-17762;),,,504818-003,SUPAA-17762,Serviceable,CVR5 Emulator Board,,
+HE LRU,LRU-45468,Emulated CVR6 (504818-003;SUPAA-17793;),,,504818-003,SUPAA-17793,Serviceable,CVR6 Emulator Board,,
+HE LRU,LRU-45465,Emulated EPU1A (504818-003;SUPAA-17743;),,,504818-003,SUPAA-17743,Serviceable,EPU1A Emulator Board,,
+HE LRU,LRU-45466,Emulated EPU1B (504818-003;SUPAA-17774;),,,504818-003,SUPAA-17774,Serviceable,EPU1B Emulator Board,,
+HE LRU,LRU-45470,Emulated EPU2A (504818-003;SUPAA-17808;),,,504818-003,SUPAA-17808,Serviceable,EPU2A Emulator Board,,
+HE LRU,LRU-45464,Emulated EPU2B (504818-003;SUPAA-17792;),,,504818-003,SUPAA-17792,Serviceable,EPU2B Emulator Board,,
+HE LRU,LRU-45484,Emulated EPU3A (504818-003;SUPAA-17766;),,,504818-003,SUPAA-17766,Serviceable,EPU3A Emulator Board,,
+HE LRU,LRU-45474,Emulated EPU3B (504818-003;SUPAA-17785;),,,504818-003,SUPAA-17785,Serviceable,EPU3B Emulator Board,,
+HE LRU,LRU-45488,Emulated EPU4A (504818-003;SUPAA-17779;),,,504818-003,SUPAA-17779,Serviceable,EPU4A Emulator Board,,
+HE LRU,LRU-45487,Emulated EPU4B (504818-003;SUPAA-17758;),,,504818-003,SUPAA-17758,Serviceable,EPU4B Emulator Board,,
+HE LRU,LRU-45483,Emulated EPU5A (504818-003;SUPAA-17761;),,,504818-003,SUPAA-17761,Serviceable,EPU5A Emulator Board,,
+HE LRU,LRU-45481,Emulated EPU5B (504818-003;SUPAA-17753;),,,504818-003,SUPAA-17753,Serviceable,EPU5B Emulator Board,,
+HE LRU,LRU-45473,Emulated EPU6A (504818-003;SUPAA-17786;),,,504818-003,SUPAA-17786,Serviceable,EPU6A Emulator Board,,
+HE LRU,LRU-45485,Emulated EPU6B (504818-003;SUPAA-17795;),,,504818-003,SUPAA-17795,Serviceable,EPU6B Emulator Board,,
+HE LRU,LRU-45482,Emulated VNC1 (504818-003;SUPAA-17764;),,,504818-003,SUPAA-17764,Serviceable,VNC1 Emulator Board,,
+HE LRU,LRU-45480,Emulated VNC2 (504818-003;SUPAA-17740;),,,504818-003,SUPAA-17740,Serviceable,VNC2 Emulator Board,,
+HE LRU,LRU-45489,Emulated VNC3 (504818-003;SUPAA-17797;),,,504818-003,SUPAA-17797,Serviceable,VNC3 Emulator Board,,
+HE LRU,LRU-45486,Emulated VSC1 (504818-003;SUPAA-17770;),,,504818-003,SUPAA-17770,Serviceable,VSC1 Emulator Board,,
+HE LRU,LRU-45479,Emulated VSC2 (504818-003;SUPAA-17778;),,,504818-003,SUPAA-17778,Serviceable,VSC2 Emulator Board,,
+HE LRU,LRU-45478,Emulated VSC3 (504818-003;SUPAA-17780;),,,504818-003,SUPAA-17780,Serviceable,VSC2 Emulator Board,,
+PDU,INFRA-13242,Meanwell 24V Power Supply (RCP-1UI;DAQ24V;),,RCP-1UI,,DAQ24V,,DAQ power source,,
+PDU,INFRA-13243,Meanwell 24V Power Supply (RCP-1UI;PODL24V;),,RCP-1UI,,PODL24V,,PoDL breaker box power source,,
+PDU,INFRA-13239,Power Supply (SM1500-CP-30;10280372;),Delta Elektronika,SM1500-CP-30,,10280372,,BCDM 2 Power Source,,
+PDU,INFRA-13237,Power Supply (SM1500-CP-30;10369594;),Delta Elektronika,SM1500-CP-30,,10369594,,Alternative BCDM4 Power Source,,
+PDU,INFRA-13240,Power Supply (SM1500-CP-30;10369596;),Delta Elektronika,SM1500-CP-30,,10369596,,BCDM3 Power Source,,
+PDU,INFRA-13233,Power Supply (SM1500-CP-30;10372575;),Delta Elektronika,SM1500-CP-30,,10372575,,Alternative BCDM 1 Power Source,,
+PDU,INFRA-13231,Power Supply (SM400-AR-4;BMB1;),Delta Elektronika,SM400-AR-4,,BMB1,,Battery 1 BMB voltage,,
+PDU,INFRA-13225,Power Supply (SM400-AR-4;BMB2;),Delta Elektronika,SM400-AR-4,,BMB2,,Battery 2 BMB voltage,,
+PDU,INFRA-13227,Power Supply (SM400-AR-4;BMB3;),Delta Elektronika,SM400-AR-4,,BMB3,,Battery 3 BMB voltage,,
+PDU,INFRA-13226,Power Supply (SM400-AR-4;BMB4;),Delta Elektronika,SM400-AR-4,,BMB4,,Battery 4 BMB voltage,,
+PDU,INFRA-86407,Power Supply (SM70-CP-450;10314347;),,SM70-CP-450,,10314347,In Service,Power Supply,,
+PDU,INFRA-13232,Power Supply (SM70-CP-450;10341524;),Delta Elektronika,SM70-CP-450,,10341524,,BCDM3 CC on branch B,,
+PDU,INFRA-86409,Power Supply (SM70-CP-450;10341556;),,SM70-CP-450,,10341556,In Service,Power Supply,,
+PDU,INFRA-13234,Power Supply (SM70-CP-450;10344793;),Delta Elektronika,SM70-CP-450,,10344793,,BCDM3 CV on negative,,
+PDU,INFRA-13224,Power Supply (SM70-CP-450;10348027;),Delta Elektronika,SM70-CP-450,,10348027,,BCDM3 CC on branch C,,
+PDU,INFRA-13245,Power Supply (SM70-CP-450;10348030;),Delta Elektronika,SM70-CP-450,,10348030,,BCDM3 CC on negative,,
+PDU,INFRA-13230,Power Supply (SM70-CP-450;10374675;),Delta Elektronika,SM70-CP-450,,10374675,,BCDM1 CC on branch A,,
+PDU,INFRA-13238,Power Supply (SM70-CP-450;10374683;),Delta Elektronika,SM70-CP-450,,10374683,,BCDM3 CV on positive,,
+PDU,INFRA-13241,Power Supply (SM70-CP-450;10374688;),Delta Elektronika,SM70-CP-450,,10374688,,BCDM1 CC on negative,,
+PDU,INFRA-13228,Power Supply (SM70-CP-450;10374689;),Delta Elektronika,SM70-CP-450,,10374689,,BCDM3 CC on branch A,,
+PDU,INFRA-13235,Power Supply (SM70-CP-450;10374694;),Delta Elektronika,SM70-CP-450,,10374694,,BCDM1 CC on branch B,,
+PDU,INFRA-13229,Power Supply (SM70-CP-450;10374701;),Delta Elektronika,SM70-CP-450,,10374701,,BCDM1 CV on positive,,
+PDU,INFRA-13246,Unico Regen Dyno and Battery Simulator (414997;778973;),,414997,,778973,,BCDM2 Power Source,,
+PDU,INFRA-13244,Unico Regen Dyno and Battery Simulator (414999;778974;),,414999,,778974,,BCDM4 Power Source,,
+Part,LRU-12518,Air Data Module (204079-006;400000843;),,,204079-006,400000843,Not For Flight,2.1B,,
+Part,LRU-12519,Air Data Module (204079-006;400000845;),,,204079-006,400000845,Not For Flight,2.1B,,
+Part,LRU-12520,Air Data Module (204079-006;400000857;),,,204079-006,400000857,Not For Flight,2.1B,,
+Part,LRU-13212,Battery Control and Distribution Module (202346-006;JBY10000002;),,,202346-006,JBY10000002,Not For Flight,2.1B,,
+Part,LRU-13213,Battery Control and Distribution Module (202346-006;JBY10000006;),,,202346-006,JBY10000006,Not For Flight,2.1B,,
+Part,LRU-13191,Battery Control and Distribution Module (202346-006;JBY10000008;),,,202346-006,JBY10000008,Not For Flight,2.1B,,
+Part,LRU-14774,Battery Control and Distribution Module (202346-007;AAAAC-01964;),,,202346-007,AAAAC-01964,Not For Flight,2.1B,,
+Part,LRU-13279,Battery Module Board (201704-012;500000001;),,,201704-012,500000001,Not For Flight,2.1B,,
+Part,LRU-13280,Battery Module Board (201704-012;500000005;),,,201704-012,500000005,Not For Flight,Hold for ITL upgrade to 2.1b configuration,,
+Part,LRU-13281,Battery Module Board (201704-012;500000006;),,,201704-012,500000006,Not For Flight,2.1B,,
+Part,LRU-13282,Battery Module Board (201704-012;500000016;),,,201704-012,500000016,Not For Flight,2.1B,,
+Part,LRU-13283,Battery Module Board (201704-012;500000017;),,,201704-012,500000017,Not For Flight,2.1B,,
+Part,LRU-13284,Battery Module Board (201704-012;500000021;),,,201704-012,500000021,Not For Flight,2.1B,,
+Part,LRU-13285,Battery Module Board (201704-012;500000022;),,,201704-012,500000022,Not For Flight,2.1B,,
+Part,LRU-13286,Battery Module Board (201704-012;500000027;),,,201704-012,500000027,Not For Flight,2.1B,,
+Part,LRU-13287,Battery Module Board (201704-012;500000032;),,,201704-012,500000032,Not For Flight,2.1B,,
+Part,LRU-13288,Battery Module Board (201704-012;500000050;),,,201704-012,500000050,Not For Flight,2.1B,,
+Part,LRU-13305,Battery Module Board (201704-012;500000063;),,,201704-012,500000063,Not For Flight,2.1B,,
+Part,LRU-13310,Battery Module Board (201704-012;500000065;),,,201704-012,500000065,Not For Flight,2.1B,,
+Part,LRU-13311,Battery Module Board (201704-012;500000075;),,,201704-012,500000075,Not For Flight,2.1B,,
+Part,LRU-13312,Battery Module Board (201704-012;500000079;),,,201704-012,500000079,Not For Flight,2.1B,,
+Part,LRU-13313,Battery Module Board (201704-012;500000081;),,,201704-012,500000081,Not For Flight,2.1B,,
+Part,LRU-13314,Battery Module Board (201704-012;500000083;),,,201704-012,500000083,Not For Flight,2.1b,,
+Part,LRU-13315,Battery Module Board (201704-012;500000087;),,,201704-012,500000087,Not For Flight,2.1b,,
+Part,LRU-13316,Battery Module Board (201704-012;500000089;),,,201704-012,500000089,Not For Flight,2.1b,,
+Part,LRU-13317,Battery Module Board (201704-012;500000097;),,,201704-012,500000097,Not For Flight,2.1b,,
+Part,LRU-13318,Battery Module Board (201704-012;500000110;),,,201704-012,500000110,Not For Flight,2.1b,,
+Part,LRU-13319,Battery Module Board (201704-012;500000114;),,,201704-012,500000114,Not For Flight,2.1b,,
+Part,LRU-13320,Battery Module Board (201704-012;500000117;),,,201704-012,500000117,Not For Flight,2.1b,,
+Part,LRU-13321,Battery Module Board (201704-012;500000122;),,,201704-012,500000122,Not For Flight,2.1b,,
+Part,LRU-13322,Battery Module Board (201704-012;500000129;),,,201704-012,500000129,Not For Flight,2.1b,,
+Part,LRU-13323,Battery Module Board (201704-012;500000141;),,,201704-012,500000141,Not For Flight,2.1b,,
+Part,LRU-13324,Battery Module Board (201704-012;500000146;),,,201704-012,500000146,Not For Flight,2.1b,,
+Part,LRU-13325,Battery Module Board (201704-012;500000157;),,,201704-012,500000157,Not For Flight,2.1b,,
+Part,LRU-13326,Battery Module Board (201704-012;500000159;),,,201704-012,500000159,Not For Flight,2.1b,,
+Part,LRU-12575,Cabin Air Blower (206012-002;AAAAA-24830;),,,206012-002,AAAAA-24830,Not For Flight,2.1B,,
+Part,LRU-14351,"Cabin Air Blower, Motor Mounting Plate (206758-002;AAAAA-25112-MOUNT;)",,,206758-002,AAAAA-25112-MOUNT,Not For Flight,"Cabin Air Blower, Motor Mounting Plate",,
+Part,LRU-12147,Cabin Air Distribution Module (203839-004;AAAAA-30731;),,,203839-004,AAAAA-30731,Not For Flight,2.1B,,
+Part,LRU-12146,Cabin Air Distribution Module (203839-004;AAAAA-37906;),,,203839-004,AAAAA-37906,Not For Flight,2.1B,,
+Part,LRU-12148,Cabin Air Distribution Module (203839-004;AAAAA-37908;),,,203839-004,AAAAA-37908,Not For Flight,2.1B,,
+Part,LRU-11525,Cabin Blower (206758-002;AAAAA-25112;),,,206758-002,AAAAA-25112,Not For Flight,2.1B,,
+Part,LRU-13215,"Charge Port, LH (202229-017;JBY10000001;)",,,202229-017,JBY10000001,Not For Flight,2.1B,,
+Part,LRU-9259,"Charge Port, RH (202229-010;AAAAA-42683;)",,,202229-010,AAAAA-42683,Not For Flight,,,
+Part,LRU-13054,"Control Surface Actuator, Aileron, LHS (211023-001;JBY10000006;)",,,211023-001,JBY10000006,Not For Flight,2.1B,,
+Part,LRU-13491,"Control Surface Actuator, Aileron, RHS (211023-002-X01;JBY10000001;)",,,211023-002-X01,JBY10000001,Not For Flight,,,
+Part,LRU-13370,"Control Surface Actuator, Ruddervator, LHS (211024-001;JBY10000001;)",,,211024-001,JBY10000001,Not For Flight,,,
+Part,LRU-13494,"Control Surface Actuator, Ruddervator, LHS (211024-001;JBY10000002;)",,,211024-001,JBY10000002,Not For Flight,,,
+Part,LRU-13493,"Control Surface Actuator, Ruddervator, RHS (211024-002 -X01;JBY10000001;)",,,211024-002 -X01,JBY10000001,Not For Flight,,,
+Part,LRU-13375,"Control Surface Actuator, Ruddervator, RHS (211024-002;JBY10000001;)",,,211024-002,JBY10000001,Not For Flight,,,
+Part,LRU-12440,Control Surface Inverter (200643-011;JBY10000009;),,,200643-011,JBY10000009,Not For Flight,2.1B,,
+Part,LRU-12441,Control Surface Inverter (200643-011;JBY10000022;),,,200643-011,JBY10000022,Not For Flight,2.1B,,
+Part,LRU-12442,Control Surface Inverter (200643-011;JBY10000023;),,,200643-011,JBY10000023,Not For Flight,2.1B,,
+Part,LRU-12443,Control Surface Inverter (200643-011;JBY10000024;),,,200643-011,JBY10000024,Not For Flight,2.1B,,
+Part,LRU-12444,Control Surface Inverter (200643-011;JBY10000025;),,,200643-011,JBY10000025,Not For Flight,2.1B,,
+Part,LRU-12445,Control Surface Inverter (200643-011;JBY10000027;),,,200643-011,JBY10000027,Not For Flight,2.1B,,
+Part,LRU-15186,Display Units (GDU 1250WH) (011-04186-00;4VD003810;),,,011-04186-00,4VD003810,Not For Flight,Garmin Display Unit 2,,
+Part,LRU-12578,Display Units (GDU 1250WH) (011-04186-00;4VD003829;),,,011-04186-00,4VD003829,Not For Flight,2.1B,,
+Part,LRU-9609,Dual Radio (514202-003;AAAAA-33909;),,,514202-003,AAAAA-33909,Unserviceable,DRG1,,
+Part,LRU-12304,Dual Radio (514202-003;AAAAA-33910;),,,514202-003,AAAAA-33910,Not For Flight,DRA1,,
+Part,LRU-12303,Dual Radio (514202-003;AAAAA-37511;),,,514202-003,AAAAA-37511,Not For Flight,DRG2,,
+Part,LRU-12305,Dual Radio (514202-003;TRN-2451;),,,514202-003,TRN-2451,Not For Flight,DRA2,,
+Part,LRU-15035,Electric Propulsion Unit (202290-014;JBY00014027;),,,202290-014,JBY00014027,Not For Flight,,,
+Part,LRU-31246,Electric Propulsion Unit (202290-015;JBY00015034;),,,202290-015,JBY00015034,Not For Flight,,,
+Part,LRU-84539,Electronic Propulsion Unit (EPU) (202290-015;JBY00015037;),,,202290-015,JBY00015037,Not For Flight,,,
+Part,LRU-12572,Electronics Ventilation Controller (203607-009;AAAAC-03447;),,,203607-009,AAAAC-03447,Not For Flight,2.1B,,
+Part,LRU-12573,Electronics Ventilation Controller (203607-009;AAAAC-05143;),,,203607-009,AAAAC-05143,Not For Flight,2.1B,,
+Part,LRU-12574,Electronics Ventilation Controller (203607-009;AAAAC-05145;),,,203607-009,AAAAC-05145,Not For Flight,2.1B,,
+Part,LRU-11758,"Electronics Ventilation Fan, Three Fan Assembly (209322-002;AAAAA-52498;)",,,209322-002,AAAAA-52498,Not For Flight,,,
+Part,LRU-8214,Environmental Control Computer (209188-001;AAAAA-33878;),,,209188-001,AAAAA-33878,Not For Flight,,,
+Part,LRU-12298,Ethernet Radio (102258;TRN-0854;),,,102258,TRN-0854,Not For Flight,ETH G1,,
+Part,LRU-12300,Ethernet Radio (102258;TRN-0875;),,,102258,TRN-0875,Not For Flight,ETH A1,,
+Part,LRU-12301,Ethernet Radio (102258;TRN-1748;),,,102258,TRN-1748,Not For Flight,ETH A2,,
+Part,LRU-12299,Ethernet Radio (102258;TRN-2485;),,,102258,TRN-2485,Not For Flight,ETH G2,,
+Part,LRU-15376,Ethernet Switch Computer (203383-011;JBY00005044;),,,203383-011,JBY00005044,Not For Flight,,,
+Part,LRU-13206,Ethernet Switch Computer (203383-011;JBY10000005;),,,203383-011,JBY10000005,Not For Flight,2.1B,,
+Part,LRU-13207,Ethernet Switch Computer (203383-011;JBY10000010;),,,203383-011,JBY10000010,Not For Flight,2.1B,,
+Part,LRU-13209,Ethernet Switch Computer (203383-011;JBY10000013;),,,203383-011,JBY10000013,Not For Flight,2.1B,,
+Part,LRU-85706,Ethernet Switch Computer (203383-011;JBY10000033;),,,203383-011,JBY10000033,Not For Flight,ESC - B2,,
+Part,LRU-85704,Ethernet Switch Computer (203383-011;JBY10000036;),,,203383-011,JBY10000036,Not For Flight,ESC - B3,,
+Part,LRU-29896,Flight Control Computer (201559-007;JBY0000019;),,,201559-007,JBY0000019,Not For Flight,,,
+Part,LRU-29897,Flight Control Computer (201559-007;JBY0000020;),,,201559-007,JBY0000020,Not For Flight,,,
+Part,LRU-29895,Flight Control Computer (201559-007;JBY10000018;),,,201559-007,JBY10000018,Not For Flight,,,
+Part,LRU-13148,Flight Test Switch Panel (515136-003;JBY10000004;),,,515136-003,JBY10000004,Not For Flight,,,
+Part,LRU-12581,Garmin ADS-B Transponder (011-03303-01;3EH048831;),,,011-03303-01,3EH048831,Not For Flight,2.1B,,
+Part,LRU-15187,Garmin Audio Processor (GMA) (011-04093-10;5VR000147;),,,011-04093-10,5VR000147,Not For Flight,Garmin Audio Processor (GMA),,
+Part,LRU-12580,Garmin Control Unit (011-01983-20;1U7202448;),,,011-01983-20,1U7202448,Not For Flight,2.1B,,
+Part,LRU-12577,Garmin Integrated Avionics (011-03711-01;5RT010482;),,,011-03711-01,5RT010482,Not For Flight,2.1B,,
+Part,LRU-12576,Garmin Integrated Avionics (011-03711-01;5RT011290;),,,011-03711-01,5RT011290,Not For Flight,2.1B,,
+Part,LRU-12579,Garmin Touch Controller (011-03759-01;4MT106424;),,,011-03759-01,4MT106424,Not For Flight,2.1B,,
+Part,LRU-12437,High Resolution Recorder (203868-006;JBY10000010;),,,203868-006,JBY10000010,Not For Flight,Hold for ITL upgrade to 2.1b configuration,,
+Part,LRU-12438,High Resolution Recorder (203868-006;JBY10000011;),,,203868-006,JBY10000011,Not For Flight,2.1B,,
+Part,LRU-13458,High Voltage Manual Disconnect Switches (HVMDS) (204992-105;JBY0000011;),,,204992-105,JBY0000011,Not For Flight,,,
+Part,LRU-13161,Inboard Tilt Actuator (212001-002;JBY10000004;),,,212001-002,JBY10000004,Not For Flight,STA3,,
+Part,LRU-86134,Inboard Tilt Resolver (213479-001;JBY10000004;),,,213479-001,JBY10000004,Not For Flight,STA3,,
+Part,LRU-12522,Inceptor Switch Panel (203445-009;JBY10000004;),,,203445-009,JBY10000004,Not For Flight,2.1B,,
+Part,LRU-7710,Left Hand Inceptor (203669-004;AAAAA-44457;),,,203669-004,AAAAA-44457,Not For Flight,,,
+Part,LRU-12559,"Media Adapter, Single Channel (206595-001;AAAAA-24895;)",,,206595-001,AAAAA-24895,Not For Flight,,,
+Part,LRU-12558,"Media Adapter, Single Channel (206595-001;AAAAA-24896;)",,,206595-001,AAAAA-24896,Not For Flight,,,
+Part,LRU-12556,"Media Adapter, Single Channel (206595-001;AAAAA-24898;)",,,206595-001,AAAAA-24898,Not For Flight,,,
+Part,LRU-12555,"Media Adapter, Single Channel (206595-001;AAAAA-24899;)",,,206595-001,AAAAA-24899,Not For Flight,,,
+Part,LRU-12557,"Media Adapter, Single Channel (206595-002;AAAAA-25841;)",,,206595-002,AAAAA-25841,Not For Flight,,,
+Part,LRU-12560,"Media Adapter, Single Channel (206595-002;AAAAA-25842;)",,,206595-002,AAAAA-25842,Not For Flight,,,
+Part,LRU-12553,Mission Display Computer (202661-005;JBY0000029;),,,202661-005,JBY0000029,Not For Flight,2.1B,,
+Part,LRU-12554,Mission Display Computer (202661-005;JBY0000030;),,,202661-005,JBY0000030,Not For Flight,2.1B,,
+Part,LRU-86130,Outboard Tail Tilt Assembly STA6 (554257-001;TILTSTA6;),,,554257-001,TILTSTA6,Not For Flight,,,
+Part,LRU-86142,Outboard Tilt Actuator (212000-003;JBY00011624;),,,212000-003,JBY00011624,Not For Flight,,,
+Part,LRU-86136,Outboard Tilt Actuator (212000-003;JBY00015415;),,,212000-003,JBY00015415,Not For Flight,,,
+Part,LRU-86360,Outboard Tilt Resolver (213480-001;JBY10000004;),,,213480-001,JBY10000004,Not For Flight,,,
+Part,LRU-86132,Outboard Tilt Resolver (213480-001;JBY10000009;),,,213480-001,JBY10000009,Not For Flight,,,
+Part,LRU-86128,Outboard Wing Tilt Assembly STA1 (554254-001;TILTSTA1;),,,554254-001,TILTSTA1,Not For Flight,,,
+Part,LRU-14366,"Output Resolver, Tilt Mechanism (213444-001;JBY10000004;)",,,213444-001,JBY10000004,Not For Flight,,,
+Part,LRU-14367,"Output Resolver, Tilt Mechanism (213444-001;JBY10000008;)",,,213444-001,JBY10000008,Not For Flight,,,
+Part,LRU-14364,"Output Resolver, Tilt Mechanism (213444-001;JBY10000016;)",,,213444-001,JBY10000016,Not For Flight,,,
+Part,LRU-14352,Outside Air Temperature Probe (212058-001;140623;),,,212058-001,140623,Not For Flight,,,
+Part,LRU-14353,Outside Air Temperature Probe (212058-001;140723;),,,212058-001,140723,Not For Flight,,,
+Part,LRU-31449,Propulsion Assembly ITL STA6 (532308-001;ITLSTA6;),,,532308-001,ITLSTA6,Not For Flight,,,
+Part,LRU-30824,Propulsion Assembly STA1 (532308-002;ITLSTA1;),,,532308-002,ITLSTA1,Not For Flight,,,
+Part,LRU-31443,Propulsion Assembly STA3 (532308-002;ITLSTA3;),,,532308-002,ITLSTA3,Not For Flight,,,
+Part,LRU-10744,Right Hand Inceptor (203670-004;AAAAA-54763;),,,203670-004,AAAAA-54763,Not For Flight,,,
+Part,LRU-11190,Sensor Bridge (20B-SENS_BRIDGE;1238;),,,20B-SENS_BRIDGE,1238,Not For Flight,PN 104249 - SN 0202502331,,
+Part,LRU-15451,Variable Pitch Actuator CCW (208510-004-X01;JBY10000016;),,,208510-004-X01,JBY10000016,Not For Flight,"Prototype CCW VPA, Planned for ITL use",,
+Part,LRU-14602,Variable Pitch Actuator CCW (208510-004;JBY10000015;),,,208510-004,JBY10000015,Not For Flight,,,
+Part,LRU-14357,Variable Pitch Actuator CW (208510-003;JBY10000006;),,,208510-003,JBY10000006,Not For Flight,,,
+Part,LRU-12433,Vehicle Sensor Computer (203908-008;JBY10000009;),,,203908-008,JBY10000009,Not For Flight,2.1B,,
+Part,LRU-12429,Vehicle Sensor Computer (203908-008;JBY10000012;),,,203908-008,JBY10000012,Not For Flight,2.1B,,
+Part,LRU-14514,Vehicle Sensor Computer (203908-008;JBY10000024;),,,203908-008,JBY10000024,Not For Flight,,,
+Sensor,INFRA-15152,24 Bit PXI Temperature Input Module (PXI-4353;02040518;),National Instruments,PXI-4353,,02040518,,"PXI 32-Channel, 24 Bit PXI Temperature Input Module, Chassis 8 Slot 17",11/Oct/23,Not Calibrated
+Sensor,INFRA-15159,BASE-T PZXI Ethernet Interface Module (PXIe-8425;214B29A;),National Instruments,PXIe-8425,,214B29A,,"PXI 4 -Port 10/100/1000 BASE-T PZXI Ethernet Interface Module, Chassis 8 Slot 9",,
+Sensor,INFRA-93471,CSA Encoder PCB (999-0361-01;1002126105000170;),Renishaw,999-0361-01,,1002126105000170,In Service,CSA Encoder PCB,,Calibration Not Required
+Sensor,INFRA-84444,CSA Shear Force Sensor (LCB200;1105846;),Futek,LCB200,,1105846,In Service,,10/Dec/26,Calibrated
+Sensor,INFRA-84445,CSA Shear Force Sensor (LCB200;1105847;),Futek,LCB200,,1105847,In Service,ITL,10/Dec/26,Calibrated
+Sensor,INFRA-84446,CSA Shear Force Sensor (LCB200;1105848;),Futek,LCB200,,1105848,In Service,,10/Dec/26,Calibrated
+Sensor,INFRA-15129,CSA position sensor (MC115DCB20BDNP00;1002124171002966;),Renishaw,MC115DCB20BDNP00,,1002124171002966,,Measure ruddervator 1 actuator position,,Calibration Not Required
+Sensor,INFRA-15125,CSA position sensor (MC115DCB20BDNP00;1002124171002967;),Renishaw,MC115DCB20BDNP00,,1002124171002967,,Measure ruddervator 4 actuator position,,Calibration Not Required
+Sensor,INFRA-15130,CSA position sensor (MC115DCB20BDNP00;1002124171002970;),Renishaw,MC115DCB20BDNP00,,1002124171002970,,Measure ruddervator 3 actuator position,,Calibration Not Required
+Sensor,INFRA-15131,CSA position sensor (MC115DCB20BDNP00;1002124171002971;),Renishaw,MC115DCB20BDNP00,,1002124171002971,,Measure ruddervator 6 actuator position,,Calibration Not Required
+Sensor,INFRA-15118,CSA shear force sensor (LCB200;1105833;),Futek,LCB200,,1105833,In Service,Measure aileron 4 shear force,28/Jul/27,Calibrated
+Sensor,INFRA-15120,CSA shear force sensor (LCB200;1105835;),Futek,LCB200,,1105835,In Service,Measure ruddervator shear force,28/Jul/27,Calibrated
+Sensor,INFRA-15121,CSA shear force sensor (LCB200;1105837;),Futek,LCB200,,1105837,In Service,Measure ruddervator 6 vshear force,28/Jul/27,Calibrated
+Sensor,INFRA-15127,Dyno Position Encoder (MB049DCC19BDNT00;MRA049BC025DSE00;),Renishaw,MB049DCC19BDNT00,,MRA049BC025DSE00,,STA1 Dyno Position Encoder,,Calibration Not Required
+Sensor,INFRA-15126,Dyno Position Encoder (MB049DCC19BDNT00;MRA8D080AA55B00;),Renishaw,MB049DCC19BDNT00,,MRA8D080AA55B00,,STA3 Dyno Position Encoder,,Calibration Not Required
+Sensor,INFRA-94865,Encoder Interface Module (60000069;62080688;),,60000069,,62080688,In Service,SEA 9521 Module,,Calibration Not Required
+Sensor,INFRA-94870,Encoder Interface Module (60000069;62080689;),,60000069,,62080689,In Service,SEA-9521 Module,,Calibration Not Required
+Sensor,INFRA-94873,Encoder Interface Module (60000069;62080690;),,60000069,,62080690,In Service,SEA-9521 Module,,Calibration Not Required
+Sensor,INFRA-94878,Encoder Interface Module (60000069;62080691;),,60000069,,62080691,In Service,SEA-9521 Module,,Calibration Not Required
+Sensor,INFRA-94882,Encoder Interface Module (60000069;62080692;),,60000069,,62080692,In Service,SEA-9521 Module,,Calibration Not Required
+Sensor,INFRA-94887,Encoder Interface Module (60000069;62080693;),,60000069,,62080693,In Service,SEA-9521 Module,,Calibration Not Required
+Sensor,INFRA-15169,Encoder Interface Module (SEA-9521;62080482;),,SEA-9521,,62080482,In Service,,,Calibration Not Required
+Sensor,INFRA-93199,EtherCAT FPGA 9145 Chassis (NI 9145;206B558;),National Instruments,NI 9145,,206B558,In Service,NI 9145 Chassis,,Calibration Not Required
+Sensor,INFRA-15136,EtherCAT FPGA chassis (NI-9145;206B500;),National Instruments,NI-9145,,206B500,,FPGA controller for station 6 VP and tilt dyno,,Calibration Not Required
+Sensor,INFRA-15137,EtherCAT FPGA chassis (NI-9145;206B516;),National Instruments,NI-9145,,206B516,In Service,FPGA controller for aileron 2 dyno,,Calibration Not Required
+Sensor,INFRA-95979,NI 9145 Chassis (143035B-01L;1F33AB1;),National Instruments,143035B-01L,,1F33AB1,In Service,NI 9145 Chassis,,Calibration Not Required
+Sensor,INFRA-92985,NI 9205 (190315-01;173A8F1;),National Instruments,190315-01,,173A8F1,In Service,NI 9205 Analog Input Card,10/Sep/27,Calibrated
+Sensor,INFRA-92995,NI 9205 (199015C-01L;1CDC8A2;),National Instruments,199015C-01L,,1CDC8A2,In Service,NI Analog Input Card,17/Sep/27,Calibrated
+Sensor,INFRA-92979,NI 9205 (199015C-01L;1CEAB2B;),National Instruments,199015C-01L,,1CEAB2B,In Service,NI 9205 Analog Input Card,10/Sep/27,Calibrated
+Sensor,INFRA-92987,NI 9205 (199015D-03L;20EE795;),National Instruments,199015D-03L,,20EE795,In Service,NI 9205 Analog Input Card,10/Sep/27,Calibrated
+Sensor,INFRA-92977,NI 9205 (199015D-03L;20EE7BA;),National Instruments,199015D-03L,,20EE7BA,In Service,NI 9205 Analog Input Card,10/Sep/27,Calibrated
+Sensor,INFRA-92981,NI 9205 (199015D-03L;20EE7C1;),National Instruments,199015D-03L,,20EE7C1,In Service,NI 9205 Analog Input Card,10/Sep/27,Calibrated
+Sensor,INFRA-92983,NI 9205 (199015E-01L;21EA44B;),National Instruments,199015E-01L,,21EA44B,In Service,NI 9205 Analog Input Card,10/Sep/27,Calibrated
+Sensor,INFRA-93001,NI 9205 (199015E-01L;21ED4FA;),National Instruments,199015E-01L,,21ED4FA,In Service,NI 9205 Analog Input Card,16/Sep/27,Calibrated
+Sensor,INFRA-93015,NI 9205 (199015F-03L;259DAB9;),National Instruments,199015F-03L,,259DAB9,In Service,NI 9205 Analog Input Card,17/Sep/27,Calibrated
+Sensor,INFRA-93618,NI 9205 Module (199015E-01L;21F15D3;),National Instruments,199015E-01L,,21F15D3,In Service,NI 9205,16/Sep/27,Calibrated
+Sensor,INFRA-93857,NI 9219 Analog Input Module (198848H-04L;21355CF;),National Instruments,198848H-04L,,21355CF,In Service,NI 9219 Analog Input Module,10/Oct/27,Calibrated
+Sensor,INFRA-93861,NI 9219 Analog Input Module (198848H-04L;21355F0;),National Instruments,198848H-04L,,21355F0,In Service,NI 9219 Analog Input Module,10/Oct/27,Calibrated
+Sensor,INFRA-92999,NI 9237 (198855D-01L;1F42F86;),National Instruments,198855D-01L,,1F42F86,In Service,NI 9237 Analog Input Card,21/Sep/27,Calibrated
+Sensor,INFRA-92997,NI 9237 (198855D-03L;20EE802;),National Instruments,198855D-03L,,20EE802,In Service,NI 9237 Analog Input Card,21/Sep/27,Calibrated
+Sensor,INFRA-93023,NI 9237 (198855F-01L;256D9BD;),National Instruments,198855F-01L,,256D9BD,In Service,NI 9237 Analog Input Card,21/Sep/27,Calibrated
+Sensor,INFRA-93017,NI 9237 (198855F-01L;2584453;),National Instruments,198855F-01L,,2584453,In Service,NI 9237 Analog Input Card,21/Sep/27,Calibrated
+Sensor,INFRA-93009,NI 9237 (198855F-03L;2788353;),National Instruments,198855F-03L,,2788353,In Service,NI 9237 Analog Input Card,21/Sep/27,Calibrated
+Sensor,INFRA-93011,NI 9237 (198855F-03L;278835C;),National Instruments,198855F-03L,,278835C,In Service,NI 9237 Analog Input Card,21/Sep/27,Calibrated
+Sensor,INFRA-93166,NI 9237 (198855F-03L;2788361;),National Instruments,198855F-03L,,2788361,In Service,NI 9237 Analog Input Card,21/Sep/27,Calibrated
+Sensor,INFRA-92963,NI 9269 (198920E-01L;1F303A7;),National Instruments,198920E-01L,,1F303A7,In Service,NI 9269 Analog Output Card,11/Sep/27,Calibrated
+Sensor,INFRA-92965,NI 9269 (198920G-01L;25AB0B4;),National Instruments,198920G-01L,,25AB0B4,In Service,NI 9269 Analog Output Card,11/Sep/27,Calibrated
+Sensor,INFRA-92971,NI 9269 (198920G-01L;25CDF48;),National Instruments,198920G-01L,,25CDF48,In Service,NI 9269 Analog Output Card,11/Sep/27,Calibrated
+Sensor,INFRA-92975,NI 9269 (198920G-01L;25CDF4C;),National Instruments,198920G-01L,,25CDF4C,In Service,NI 9269 Analog Output Card,11/Sep/27,Calibrated
+Sensor,INFRA-92973,NI 9269 (198920G-01L;271AA0E;),National Instruments,198920G-01L,,271AA0E,In Service,NI 9269 Analog Output Card,11/Sep/27,Calibrated
+Sensor,INFRA-92969,NI 9269 (198920G-01L;271AA1D;),National Instruments,198920G-01L,,271AA1D,In Service,NI 9269 Analog Output Card,11/Sep/27,Calibrated
+Sensor,INFRA-94342,NI 9375 Module (199270D-01L;2014103;),National Instruments,199270D-01L,,2014103,In Service,NI 9375 Module,07/Oct/27,Calibrated
+Sensor,INFRA-94338,NI 9375 Module (199270D-01L;2590D8E;),National Instruments,199270D-01L,,2590D8E,In Service,NI 9375 Module,07/Oct/27,Calibrated
+Sensor,INFRA-94340,NI 9375 Module (199270D-01L;25A9249;),National Instruments,199270D-01L,,25A9249,In Service,NI 9375 Module,07/Oct/27,Calibrated
+Sensor,INFRA-94336,NI 9375 Module (199270D-01L;25A924B;),National Instruments,199270D-01L,,25A924B,In Service,NI 9375 Module,07/Oct/27,Calibrated
+Sensor,INFRA-93005,NI 9482 (155304C-01L;2143772;),National Instruments,155304C-01L,,2143772,In Service,NI 9482 Relay Card,17/Sep/27,Calibrated
+Sensor,INFRA-93003,NI 9482 (155304C-01L;2143774;),National Instruments,155304C-01L,,2143774,In Service,NI 9482 Card,17/Sep/27,Calibrated
+Sensor,INFRA-93266,NI 9482 (155304C-01L;214380F;),National Instruments,155304C-01L,,214380F,In Service,NI 9482 Module,23/Nov/27,Calibrated
+Sensor,INFRA-93019,NI 9482 (155304C-06L;25963BE;),National Instruments,155304C-06L,,25963BE,In Service,NI 9482 Relay Card,17/Sep/27,Calibrated
+Sensor,INFRA-93025,NI 9482 (155304C-06L;25963C9;),National Instruments,155304C-06L,,25963C9,In Service,NI 9482 Relay Card,17/Sep/27,Calibrated
+Sensor,INFRA-93521,NI 9482 Module (155304C-01L;214376E;),National Instruments,155304C-01L,,214376E,In Service,NI 9482 Module,23/Nov/27,Calibrated
+Sensor,INFRA-15158,PXI 10 Gigabit ethernet SFP+ Interface (PXIe-8238;326AF9B;),National Instruments,PXIe-8238,,326AF9B,,"PXI 10 Gigabit ethernet SFP+ Interface, Chassis 8 Slot 2",,
+Sensor,INFRA-15151,PXI 80 Channel SPST relay Card (PXI-2520;020962EC;),National Instruments,PXI-2520,,020962EC,,"PXI 80 Channel SPST relay Card, Chassis 8 Slot 12",,
+Sensor,INFRA-15154,PXI Digital IO Module (PXIe-6509;020D24BC;),National Instruments,PXIe-6509,,020D24BC,,"PXI Digital IO Module, Chassis 8 Slot 3",,
+Sensor,INFRA-15153,PXI Digital IO Module (PXIe-6509;020D24BE;),National Instruments,PXIe-6509,,020D24BE,,"PXI Digital IO Module, Chassis 8 Slot 4",,
+Sensor,INFRA-15150,"PXI GPS, IRIG-B, IEEE 1588 PXI Synchronization Module (PXI-6683H;020DDA32;)",National Instruments,PXI-6683H,,020DDA32,,"PXI GPS, IRIG-B, IEEE 1588 PXI Synchronization Module, Chassis 8 Slot 8",31/Oct/23,Not Calibrated
+Sensor,INFRA-15157,PXI Multifunction Module (PXIe-6365;02057595;),National Instruments,PXIe-6365,,02057595,,"PXI Multifunction Module, Chassis 8 Slot 6",06/Oct/23,Not Calibrated
+Sensor,INFRA-15156,PXI Multifunction Module (PXIe-6365;020BA033;),National Instruments,PXIe-6365,,020BA033,,"PXI Multifunction Module, Chassis 8 Slot 5",10/Oct/23,Not Calibrated
+Sensor,INFRA-15155,PXI chassis (PXIe-1095;32653BD;),National Instruments,PXIe-1095,,32653BD,,Chassis 8,,
+Sensor,INFRA-15165,Propulsion torque sensor (RF-2000-164;103820;),,RF-2000-164,,103820,In Service,"Measure station 3 propulsion torque, previously installed on ITL",08/Apr/27,Calibrated
+Sensor,INFRA-15164,Propulsion torque sensor (RF-2000-164;125869;),,RF-2000-164,,125869,In Service,Measure station 6 propulsion torque,18/Dec/26,Calibrated
+Sensor,INFRA-84432,Propulsion torque sensor (RF-2000-164;126044;),,RF-2000-164,,126044,In Service,Dyno Torque Transducer Sta. 1,17/Apr/27,Calibrated
+Sensor,INFRA-84463,Tilt Torque Sensor (WMC-10K-1395;1610551;),,WMC-10K-1395,,1610551,In Service,Sta. 3 Tilt Torque Sensor,02/Oct/26,Calibrated
+Sensor,INFRA-15161,Tilt torque sensor (REC-1K;1156030A;),"Interface, Inc.",REC-1K,,1156030A,In Service,Measure station 6 tilt y-axis force sensor,13/Oct/26,Calibrated
+Sensor,INFRA-15162,Tilt torque sensor (REC-1K;1156031A;),"Interface, Inc.",REC-1K,,1156031A,In Service,Measure station 1 tilt y-axis force sensor,16/Oct/26,Calibrated
+Sensor,INFRA-86929,Verivolt Current Sensor (ISOBLOCK (I-ZF) (20A 10V);IB262233928;),,ISOBLOCK (I-ZF) (20A 10V),,IB262233928,In Service,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V),03/Aug/27,Calibrated
+Sensor,INFRA-29766,Verivolt Current Sensor (ISOBLOCK I-ZF (300A:10V);IB224714335;),,ISOBLOCK I-ZF (300A:10V),,IB224714335,In Service,QI3B Current,26/Feb/27,Calibrated
+Sensor,INFRA-29763,Verivolt Current Sensor (ISOBLOCK I-ZF (300A:10V);IB224714336;),,ISOBLOCK I-ZF (300A:10V),,IB224714336,In Service,QI6A Current,26/Feb/27,Calibrated
+Sensor,INFRA-29755,Verivolt Current Sensor (ISOBLOCK I-ZF (300A:10V);IB224714339;),,ISOBLOCK I-ZF (300A:10V),,IB224714339,In Service,QI6B Current,26/Feb/27,Calibrated
+Sensor,INFRA-29762,Verivolt Current Sensor (ISOBLOCK I-ZF (300A:10V);IB224714342;),,ISOBLOCK I-ZF (300A:10V),,IB224714342,In Service,QI3A Current,26/Feb/27,Calibrated
+Sensor,INFRA-29761,Verivolt Current Sensor (ISOBLOCK I-ZF (300A:10V);IB224714345;),,ISOBLOCK I-ZF (300A:10V),,IB224714345,In Service,QI1B Current,26/Feb/27,Calibrated
+Sensor,INFRA-29760,Verivolt Current Sensor (ISOBLOCK I-ZF (300A:10V);IB224714346;),,ISOBLOCK I-ZF (300A:10V),,IB224714346,In Service,QI1A Current,26/Feb/27,Calibrated
+Sensor,INFRA-86941,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) (ISOBLOCK (I-ZF) (20A 10V);IB224714355;),,ISOBLOCK (I-ZF) (20A 10V),,IB224714355,In Service,Left Contactor Cabinet - M,03/Aug/27,Calibrated
+Sensor,INFRA-86937,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) (ISOBLOCK (I-ZF) (20A 10V);IB254729843;),,ISOBLOCK (I-ZF) (20A 10V),,IB254729843,In Service,Right Contactor Cabinet (K),03/Aug/27,Calibrated
+Sensor,INFRA-86939,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) (ISOBLOCK (I-ZF) (20A 10V);IB254729844;),,ISOBLOCK (I-ZF) (20A 10V),,IB254729844,In Service,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V),03/Aug/27,Calibrated
+Sensor,INFRA-86931,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) (ISOBLOCK (I-ZF) (20A 10V);IB260530720;),,ISOBLOCK (I-ZF) (20A 10V),,IB260530720,In Service,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V),03/Aug/27,Calibrated
+Sensor,INFRA-86935,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) (ISOBLOCK (I-ZF) (20A 10V);IB260530722;),,ISOBLOCK (I-ZF) (20A 10V),,IB260530722,In Service,Right Contactor Cabinet - J,03/Aug/27,Calibrated
+Sensor,INFRA-86933,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) (ISOBLOCK (I-ZF) (20A 10V);IB260530725;),,ISOBLOCK (I-ZF) (20A 10V),,IB260530725,In Service,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V),03/Aug/27,Calibrated
+Sensor,INFRA-86893,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) (ISOBLOCK (I-ZF) (20A 10V);IB262233922;),,ISOBLOCK (I-ZF) (20A 10V),,IB262233922,In Service,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V),03/Aug/27,Calibrated
+Sensor,INFRA-86967,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) (ISOBLOCK (I-ZF) (20A 10V);IB262233923;),,ISOBLOCK (I-ZF) (20A 10V),,IB262233923,In Service,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V),03/Aug/27,Calibrated
+Sensor,INFRA-87180,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) (ISOBLOCK (I-ZF) (20A 10V);IB262233924;),,ISOBLOCK (I-ZF) (20A 10V),,IB262233924,In Service,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V),03/Aug/27,Calibrated
+Sensor,INFRA-86971,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) (ISOBLOCK (I-ZF) (20A 10V);IB262233925;),,ISOBLOCK (I-ZF) (20A 10V),,IB262233925,In Service,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V),03/Aug/27,Calibrated
+Sensor,INFRA-87182,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) (ISOBLOCK (I-ZF) (20A 10V);IB262233926;),,ISOBLOCK (I-ZF) (20A 10V),,IB262233926,In Service,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) M,03/Aug/27,Calibrated
+Sensor,INFRA-86969,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V) (ISOBLOCK (I-ZF) (20A 10V);IB262233927;),,ISOBLOCK (I-ZF) (20A 10V),,IB262233927,In Service,Verivolt Current Sensor - ISOBLOCK (I-ZF) (20A 10V),03/Aug/27,Calibrated
+Sensor,INFRA-29816,Verivolt Voltage Sensor (ISOBLOCK V-1C (1000V 10V );IB240320719;),,ISOBLOCK V-1C (1000V 10V ),,IB240320719,In Service,Battery 3 Voltage (before BCDM),23/Feb/27,Calibrated
+Sensor,INFRA-29870,Verivolt Voltage Sensor (ISOBLOCK V-1C (1000V 10V);IB224714310;),,ISOBLOCK V-1C (1000V 10V),,IB224714310,In Service,QI1A Voltage (BCDM2),23/Feb/27,Calibrated
+Sensor,INFRA-29868,Verivolt Voltage Sensor (ISOBLOCK V-1C (1000V 10V);IB224714313;),,ISOBLOCK V-1C (1000V 10V),,IB224714313,In Service,QI6A Voltage (BCDM4),23/Feb/27,Calibrated
+Sensor,INFRA-29869,Verivolt Voltage Sensor (ISOBLOCK V-1C (1000V 10V);IB224714317;),,ISOBLOCK V-1C (1000V 10V),,IB224714317,In Service,BCDM1 Voltage (STA4 Branch),23/Feb/27,Calibrated
+Sensor,INFRA-29873,Verivolt Voltage Sensor (ISOBLOCK V-1C (1000V 10V);IB224714320;),,ISOBLOCK V-1C (1000V 10V),,IB224714320,In Service,BCDM3 Voltage (STA4 Branch),23/Feb/27,Calibrated
+Sensor,INFRA-29867,Verivolt Voltage Sensor (ISOBLOCK V-1C (1000V 10V);IB224714328;),,ISOBLOCK V-1C (1000V 10V),,IB224714328,In Service,QI6B Voltage (BCDM2),23/Feb/27,Calibrated
+Sensor,INFRA-29871,Verivolt Voltage Sensor (ISOBLOCK V-1C (1000V 10V);IB240120661;),,ISOBLOCK V-1C (1000V 10V),,IB240120661,In Service,QI1B Voltage (BCDM4),23/Feb/27,Calibrated
+Sensor,INFRA-29866,Verivolt Voltage Sensor (ISOBLOCK V-1C (1000V 10V);IB240320713;),,ISOBLOCK V-1C (1000V 10V),,IB240320713,In Service,QI3B Voltage (BCDM4),23/Feb/27,Calibrated
+Sensor,INFRA-29812,Verivolt Voltage Sensor (ISOBLOCK V-1C (1000V 10V);IB240320714;),,ISOBLOCK V-1C (1000V 10V),,IB240320714,In Service,Battery 1 Voltage (before BCDM),23/Feb/27,Calibrated
+Sensor,INFRA-29814,Verivolt Voltage Sensor (ISOBLOCK V-1C (1000V 10V);IB240320716;),,ISOBLOCK V-1C (1000V 10V),,IB240320716,In Service,Battery 2 Voltage (before BCDM),23/Feb/27,Calibrated
+Sensor,INFRA-29872,Verivolt Voltage Sensor (ISOBLOCK V-1C (1000V 10V);IB240320718;),,ISOBLOCK V-1C (1000V 10V),,IB240320718,In Service,QI3A Voltage (BCDM2),23/Feb/27,Calibrated
+Sensor,INFRA-29818,Verivolt Voltage Sensor (ISOBLOCK V-1C (1000V 10V);IB240320721;),,ISOBLOCK V-1C (1000V 10V),,IB240320721,In Service,Battery 4 Voltage (before BCDM),23/Feb/27,Calibrated
+Sensor,INFRA-87544,Verivolt Voltage Sensor - ISOBLOCK V-1c (1000V:10V) (ISOBLOCK V-1c (1000V:10V);IB224714309;),,ISOBLOCK V-1c (1000V:10V),,IB224714309,In Service,EE,,Not Calibrated
+Sensor,INFRA-87540,Verivolt Voltage Sensor - ISOBLOCK V-1c (1000V:10V) (ISOBLOCK V-1c (1000V:10V);IB224714329;),,ISOBLOCK V-1c (1000V:10V),,IB224714329,In Service,Verivolt Voltage Sensor - CC,,Not Calibrated
+Sensor,INFRA-87546,Verivolt Voltage Sensor - ISOBLOCK V-1c (1000V:10V) (ISOBLOCK V-1c;IB224714308;),,ISOBLOCK V-1c,,IB224714308,In Service,Verivolt Voltage Sensor - FF,,Not Calibrated
+Sensor,INFRA-87534,Verivolt Voltage Sensor - ISOBLOCK V-1c (1000V:10V) (ISOBLOCK V-1c;IB224714332;),,ISOBLOCK V-1c,,IB224714332,In Service,Verivolt Voltage Sensor - ISOBLOCK V-1c (1000V:10V) (AA),,Not Calibrated
+Sensor,INFRA-87549,Verivolt Voltage Sensor - ISOBLOCK V-1c (1000V:10V) (ISOBLOCK V-1c;IB263034926;),,ISOBLOCK V-1c,,IB263034926,In Service,Verivolt Voltage Sensor - DD,,Not Calibrated
+Sensor,INFRA-87536,Verivolt Voltage Sensor - ISOBLOCK V1-c (1000V:10V) (IsoBlock V-1c;IB224714331;),,IsoBlock V-1c,,IB224714331,In Service,Verivolt Current Sensor - BB,,Not Calibrated

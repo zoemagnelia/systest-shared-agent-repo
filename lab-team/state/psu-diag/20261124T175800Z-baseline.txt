@@ -1,0 +1,167 @@
+### WEBSERVICE
+{"Deployed":"true","Voltage1":"8.800","Voltage2":"3.100","Voltage3":"6.100","Voltage4":"0.000","batterySwitch_state":"true","Errors":"  0","Time Stamp":"2026-11-24T17:57:49.710Z"}
+### REACH
+10.1.187.128 up 502open
+10.1.187.129 up 502open
+10.1.187.130 up 502open
+10.1.187.131 up 502open
+### SWITCH
+Warning: Permanently added '10.1.187.2' (RSA) to the list of known hosts.
+We'd like to keep you up to date about:
+  * Software feature updates
+  * New product announcements
+  * Special events
+Please register your products now at:  www.hpe.com/networking/register
+
+
+Aruba JL076A 3810M-40G-8SR-PoE+-1-slot Switch
+Software revision KB.16.11.0027
+
+ (C) Copyright 2025 Hewlett Packard Enterprise Development LP
+
+                      RESTRICTED RIGHTS LEGEND
+ Confidential computer software. Valid license from Hewlett Packard Enterprise
+ Development LP required for possession, use or copying. Consistent with FAR
+ 12.211 and 12.212, Commercial Computer Software, Computer Software
+ Documentation, and Technical Data for Commercial Items are licensed to the
+ U.S. Government under vendor's standard commercial license.
+
+Press any key to continueYour previous successful login (as manager) was on 2026-11-24 09:51:54     
+ from 10.1.187.64
+swnet01-scitl2# no pageswnet01-scitl2#  show interfaces 2/10
+ Status and Counters - Port Counters for port 2/10                    
+
+  Name  :                                                                 
+  MAC Address      : b88303-2cfb76    
+  Link Status      : Up  
+  Port Enabled     : Yes    
+  Totals (Since boot or last clear) :                                    
+   Bytes Rx        : 2,855,793,954        Bytes Tx        : 3,628,548,829       
+   Unicast Rx      : 675,872,388          Unicast Tx      : 2,454,518,029       
+   Bcast/Mcast Rx  : 986,216              Bcast/Mcast Tx  : 62,008,742          
+  Errors (Since boot or last clear) :                                    
+   FCS Rx          : 0                    Drops Tx        : 0                   
+   Alignment Rx    : 0                    Collisions Tx   : 0                   
+   Runts Rx        : 0                    Late Colln Tx   : 0                   
+   Giants Rx       : 0                    Excessive Colln : 0                   
+   Total Rx Errors : 0                    Deferred Tx     : 0                   
+  Others (Since boot or last clear) :                                    
+   Discard Rx      : 0                    Out Queue Len   : 0                   
+   Unknown Protos  : 0                    
+  Rates (5 minute weighted average) :
+   Total Rx (bps) : 4,130,912             Total Tx (bps) : 683,496             
+   Unicast Rx (Pkts/sec) : 1,179          Unicast Tx (Pkts/sec) : 661          
+   B/Mcast Rx (Pkts/sec) : 0              B/Mcast Tx (Pkts/sec) : 1            
+   Utilization Rx  : 00.41 %		  Utilization Tx  : 00.06 %
+
+
+swnet01-scitl2#  show interfaces 1/5
+ Status and Counters - Port Counters for port 1/5                     
+
+  Name  :                                                                 
+  MAC Address      : 9020c2-6e147b    
+  Link Status      : Up  
+  Port Enabled     : Yes    
+  Totals (Since boot or last clear) :                                    
+   Bytes Rx        : 1,463,898,124        Bytes Tx        : 1,005,976,357       
+   Unicast Rx      : 488,303,354          Unicast Tx      : 491,703,020         
+   Bcast/Mcast Rx  : 11,303               Bcast/Mcast Tx  : 62,072,213          
+  Errors (Since boot or last clear) :                                    
+   FCS Rx          : 3                    Drops Tx        : 1748                
+   Alignment Rx    : 0                    Collisions Tx   : 0                   
+   Runts Rx        : 0                    Late Colln Tx   : 0                   
+   Giants Rx       : 0                    Excessive Colln : 0                   
+   Total Rx Errors : 3                    Deferred Tx     : 0                   
+  Others (Since boot or last clear) :                                    
+   Discard Rx      : 0                    Out Queue Len   : 0                   
+   Unknown Protos  : 0                    
+  Rates (5 minute weighted average) :
+   Total Rx (bps) : 12,848                Total Tx (bps) : 15,144              
+   Unicast Rx (Pkts/sec) : 20             Unicast Tx (Pkts/sec) : 20           
+   B/Mcast Rx (Pkts/sec) : 0              B/Mcast Tx (Pkts/sec) : 0            
+   Utilization Rx  : 00.01 %		  Utilization Tx  : 00.01 %
+
+
+swnet01-scitl2#  show interfaces 1/6
+ Status and Counters - Port Counters for port 1/6                     
+
+  Name  :                                                                 
+  MAC Address      : 9020c2-6e147a    
+  Link Status      : Up  
+  Port Enabled     : Yes    
+  Totals (Since boot or last clear) :                                    
+   Bytes Rx        : 1,462,942,092        Bytes Tx        : 1,004,793,395       
+   Unicast Rx      : 488,260,320          Unicast Tx      : 491,695,843         
+   Bcast/Mcast Rx  : 8,956                Bcast/Mcast Tx  : 62,074,368          
+  Errors (Since boot or last clear) :                                    
+   FCS Rx          : 18                   Drops Tx        : 1749                
+   Alignment Rx    : 0                    Collisions Tx   : 0                   
+   Runts Rx        : 0                    Late Colln Tx   : 0                   
+   Giants Rx       : 0                    Excessive Colln : 0                   
+   Total Rx Errors : 18                   Deferred Tx     : 0                   
+  Others (Since boot or last clear) :                                    
+   Discard Rx      : 0                    Out Queue Len   : 0                   
+   Unknown Protos  : 0                    
+  Rates (5 minute weighted average) :
+   Total Rx (bps) : 12,840                Total Tx (bps) : 15,136              
+   Unicast Rx (Pkts/sec) : 20             Unicast Tx (Pkts/sec) : 20           
+   B/Mcast Rx (Pkts/sec) : 0              B/Mcast Tx (Pkts/sec) : 1            
+   Utilization Rx  : 00.01 %		  Utilization Tx  : 00.01 %
+
+
+swnet01-scitl2#  show interfaces 1/7
+ Status and Counters - Port Counters for port 1/7                     
+
+  Name  :                                                                 
+  MAC Address      : 9020c2-6e1479    
+  Link Status      : Up  
+  Port Enabled     : Yes    
+  Totals (Since boot or last clear) :                                    
+   Bytes Rx        : 1,453,893,662        Bytes Tx        : 995,503,685         
+   Unicast Rx      : 488,136,927          Unicast Tx      : 491,552,041         
+   Bcast/Mcast Rx  : 13,432               Bcast/Mcast Tx  : 62,070,453          
+  Errors (Since boot or last clear) :                                    
+   FCS Rx          : 1                    Drops Tx        : 1748                
+   Alignment Rx    : 0                    Collisions Tx   : 0                   
+   Runts Rx        : 0                    Late Colln Tx   : 0                   
+   Giants Rx       : 0                    Excessive Colln : 0                   
+   Total Rx Errors : 1                    Deferred Tx     : 0                   
+  Others (Since boot or last clear) :                                    
+   Discard Rx      : 0                    Out Queue Len   : 0                   
+   Unknown Protos  : 0                    
+  Rates (5 minute weighted average) :
+   Total Rx (bps) : 12,880                Total Tx (bps) : 15,136              
+   Unicast Rx (Pkts/sec) : 19             Unicast Tx (Pkts/sec) : 19           
+   B/Mcast Rx (Pkts/sec) : 0              B/Mcast Tx (Pkts/sec) : 1            
+   Utilization Rx  : 00.01 %		  Utilization Tx  : 00.01 %
+
+
+swnet01-scitl2#  show interfaces 1/8
+ Status and Counters - Port Counters for port 1/8                     
+
+  Name  :                                                                 
+  MAC Address      : 9020c2-6e1478    
+  Link Status      : Up  
+  Port Enabled     : Yes    
+  Totals (Since boot or last clear) :                                    
+   Bytes Rx        : 1,390,883,974        Bytes Tx        : 934,224,364         
+   Unicast Rx      : 487,191,073          Unicast Tx      : 490,531,108         
+   Bcast/Mcast Rx  : 5,494                Bcast/Mcast Tx  : 62,078,390          
+  Errors (Since boot or last clear) :                                    
+   FCS Rx          : 12                   Drops Tx        : 1748                
+   Alignment Rx    : 0                    Collisions Tx   : 0                   
+   Runts Rx        : 0                    Late Colln Tx   : 0                   
+   Giants Rx       : 0                    Excessive Colln : 0                   
+   Total Rx Errors : 12                   Deferred Tx     : 0                   
+  Others (Since boot or last clear) :                                    
+   Discard Rx      : 0                    Out Queue Len   : 0                   
+   Unknown Protos  : 0                    
+  Rates (5 minute weighted average) :
+   Total Rx (bps) : 6,400                 Total Tx (bps) : 8,464               
+   Unicast Rx (Pkts/sec) : 9              Unicast Tx (Pkts/sec) : 9            
+   B/Mcast Rx (Pkts/sec) : 0              B/Mcast Tx (Pkts/sec) : 1            
+   Utilization Rx  :     0 %		  Utilization Tx  :     0 %
+
+
+swnet01-scitl2#  exitswnet01-scitl2> Connection to 10.1.187.2 closed by remote host.
+Connection to 10.1.187.2 closed.

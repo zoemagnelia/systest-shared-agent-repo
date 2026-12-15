@@ -1,0 +1,4268 @@
+{
+  "generated": "2026-10-20 13:17 PDT",
+  "lab": "scitl2",
+  "source": "/home/rashad.ajward/lab-team/analytics/results.db",
+  "total_failure_modes": 143,
+  "total_occurrences": 2440,
+  "catalogue_labs": [
+    "critl",
+    "scitl1",
+    "scitl2"
+  ],
+  "categories": [
+    {
+      "category": "TEST_FAILURE",
+      "fm_count": 99,
+      "occurrences": 2073
+    },
+    {
+      "category": "INFRA_SETUP",
+      "fm_count": 44,
+      "occurrences": 367
+    }
+  ],
+  "class_totals": {
+    "critical": 938,
+    "review": 83,
+    "scaffolding": 702,
+    "excluded": 377,
+    "unclassified": 340
+  },
+  "total_feature_fails": 1021,
+  "failure_modes": [
+    {
+      "fm_id": "FM-021",
+      "label": "waitforreadyexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.interfaceexceptions.waitforreadyexception: []",
+      "occurrences": 271,
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "sim_automation.exceptions.InterfaceExceptions.WaitForReadyException: ['AutomaticAntennaTracker_1', 'DualRadioAir_1', 'DualRadioAir_2', 'DualRadioGround_1', 'DualRadioGround_2', 'EnvironmentalControlComputer_1', 'MissionDisplayAircraft_1', 'MissionDisplayAircraft_2', 'MissionDisplayGround_1', 'Missio...",
+      "first_example": {
+        "run_date": "2026-09-11",
+        "build_number": "22.run_001",
+        "run_id": "run_001",
+        "test": "full_system_ci.no_reposition",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL2Nightly_FsciNightly_FSCI_BDD/36516003"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 226,
+        "excluded": 0,
+        "unclassified": 45
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-032",
+      "label": "toolqualifiedconditioncheckerverificationfailed",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:condition_checkers.tool_qualified_checkers.exceptions.toolqualifiedconditioncheckerverificationfailed: bdd verify was unable to verify the following condition: ",
+      "occurrences": 237,
+      "first_seen": "2026-09-10",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "condition_checkers.tool_qualified_checkers.exceptions.ToolQualifiedConditionCheckerVerificationFailed: BDD Verify was unable to verify the following condition: [Check value] False (type=bool) == True [Target value]. Checker configuration: tolerance=0.0, element wise comparison = False. Additional co...",
+      "first_example": {
+        "run_date": "2026-09-10",
+        "build_number": "21.run_001",
+        "run_id": "run_001",
+        "test": "full_system_ci.no_reposition",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL2Nightly_FsciNightly_FSCI_BDD/36486872"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 37,
+        "review": 0,
+        "scaffolding": 3,
+        "excluded": 0,
+        "unclassified": 197
+      },
+      "feature_fails": 37,
+      "feature_tests": 19
+    },
+    {
+      "fm_id": "FM-030",
+      "label": "assert false",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:assert false",
+      "occurrences": 165,
+      "first_seen": "2026-09-19",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "assert False",
+      "first_example": {
+        "run_date": "2026-09-19",
+        "build_number": "5.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8656_erroneous_dynamic_pressure_noise_vsc1_35_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_8656_ErroneousDynamicPressure_Noise/36685043"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 165,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 165,
+      "feature_tests": 118
+    },
+    {
+      "fm_id": "FM-031",
+      "label": "controlmodetimeouterror",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.controlmodetimeouterror: control mode trc was not reached after # seconds.",
+      "occurrences": 126,
+      "first_seen": "2026-09-13",
+      "last_seen": "2026-10-12",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.ControlModeTimeoutError: Control mode TRC was not reached after 10.0 seconds.",
+      "first_example": {
+        "run_date": "2026-09-13",
+        "build_number": "1.run_001",
+        "run_id": "run_001",
+        "test": "short_test",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Sandbox_LauraFirta_JobyDsl_SimulatorAsAService_SCITL1_BDD/36548467"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 77,
+        "review": 7,
+        "scaffolding": 41,
+        "excluded": 0,
+        "unclassified": 1
+      },
+      "feature_fails": 84,
+      "feature_tests": 58
+    },
+    {
+      "fm_id": "FM-022",
+      "label": "waituntilfailedexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.waitexceptions.waituntilfailedexception: wait_until: timed out trying to wait for value == #!",
+      "occurrences": 115,
+      "first_seen": "2026-09-19",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "sim_automation.exceptions.WaitExceptions.WaitUntilFailedException: wait_until: Timed out trying to wait for value == 120.0!",
+      "first_example": {
+        "run_date": "2026-09-19",
+        "build_number": "3.run_003",
+        "run_id": "run_003",
+        "test": "s4sysv_8659_erroneous_static_pressure_noise_vsc3_realistic_case_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_8659_ErroneousStaticPressure_Noise/36685023"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 95,
+        "review": 10,
+        "scaffolding": 10,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 105,
+      "feature_tests": 64
+    },
+    {
+      "fm_id": "FM-102",
+      "label": "arubaconfigmismatchexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:itl_launcher.core.exceptions.arubaconfigmismatchexception: aruba switch config matches none of # known-good baseline():",
+      "occurrences": 112,
+      "first_seen": "2026-10-08",
+      "last_seen": "2026-10-14",
+      "root_cause_sample": "itl_launcher.core.exceptions.ArubaConfigMismatchException: Aruba switch config matches none of 2 known-good baseline(s):",
+      "first_example": {
+        "run_date": "2026-10-08",
+        "build_number": "266.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_3114_lhi_position_sensor_freeze_60_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL1_BDD/37085503"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 106,
+        "excluded": 0,
+        "unclassified": 6
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-037",
+      "label": "verifymultiplecmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.interfaceexceptions.verifymultiplecmessageexception: failed to verify cmessage within specified time",
+      "occurrences": 98,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "sim_automation.exceptions.InterfaceExceptions.VerifyMultipleCmessageException: Failed to verify cmessage within specified time",
+      "first_example": {
+        "run_date": "2026-09-21",
+        "build_number": "9.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_12419_claw_sensor_and_actuator_availability_in_charge",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyClawRbv_S4SYSV_12419_CLAWSensorandActuatorAvailabilityinCHARGE/36696343"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 91,
+        "review": 6,
+        "scaffolding": 1,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 97,
+      "feature_tests": 39
+    },
+    {
+      "fm_id": "FM-033",
+      "label": "waituntilfailedexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.waitexceptions.waituntilfailedexception: wait_until: timed out trying to wait for value == true!",
+      "occurrences": 77,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "sim_automation.exceptions.WaitExceptions.WaitUntilFailedException: wait_until: Timed out trying to wait for value == True!",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "12.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_2898_erroneous_dynamic_pressure_drift_vsc1_35_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyFlightSensors_S4SYSV_2898erroneous_dynamic_pressure_drift_vsc1_35_knots/36696267"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 11,
+        "review": 0,
+        "scaffolding": 63,
+        "excluded": 3,
+        "unclassified": 0
+      },
+      "feature_fails": 11,
+      "feature_tests": 8
+    },
+    {
+      "fm_id": "FM-025",
+      "label": "error: [] for request api='', data=none",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:error: [] for request api='', data=none",
+      "occurrences": 75,
+      "first_seen": "2026-09-17",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "ERROR: [\"MDC_2@10.1.186.68: simulation configuration failed with message: Network assignment errors should be corrected prior to configuring: ['Network FlightCriticalNetworkBlue is connected to interface enp3s0f0 which is DOWN!']\"] for request api='/simulation/configure-async', data=None",
+      "first_example": {
+        "run_date": "2026-09-17",
+        "build_number": "4",
+        "run_id": "build",
+        "test": "FSCI - BDD",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Sandbox_LauraFirta_TestAutomation_SCITL1Nightly_FsciNightly_FSCI_BDD/36649863"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 75,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-079",
+      "label": "timeouterror",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:timeouterror",
+      "occurrences": 74,
+      "first_seen": "2026-09-29",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "TimeoutError",
+      "first_example": {
+        "run_date": "2026-09-29",
+        "build_number": "7.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8672_60knots_erroneous_imu_noise",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL1_BDD/36887759"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 66,
+        "review": 2,
+        "scaffolding": 6,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 68,
+      "feature_tests": 31
+    },
+    {
+      "fm_id": "FM-011",
+      "label": "adjustspeedexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.interfaceexceptions.adjustspeedexception: _adjust_speed_common: timed out trying to get to target speed #!",
+      "occurrences": 64,
+      "first_seen": "2026-09-19",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "sim_automation.exceptions.InterfaceExceptions.AdjustSpeedException: _adjust_speed_common: Timed out trying to get to target speed 120.0!",
+      "first_example": {
+        "run_date": "2026-09-19",
+        "build_number": "3.run_003",
+        "run_id": "run_003",
+        "test": "s4sysv_8658_erroneous_static_pressure_bias_vsc3_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_8658ErroneousStaticPressure_Bias/36685033"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 35,
+        "review": 4,
+        "scaffolding": 25,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 39,
+      "feature_tests": 27
+    },
+    {
+      "fm_id": "FM-038",
+      "label": "tuningparameternotindatabaseexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:tuning_parameters.tuning_exceptions.tuningparameternotindatabaseexception: no tuning value was found with name: ef_weightonwheelsuseresolverinput and group: gem",
+      "occurrences": 64,
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-09-24",
+      "root_cause_sample": "tuning_parameters.tuning_exceptions.TuningParameterNotInDatabaseException: No tuning value was found with name: EF_WeightOnWheelsUseResolverInput and group: GeminiFlightControlAlgorithmS4_2p1TuningDatabase",
+      "first_example": {
+        "run_date": "2026-09-23",
+        "build_number": "24.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6251_iteration_3_loss_of_power_and_data_on_an_esc_uplink",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36756875"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 59,
+        "excluded": 0,
+        "unclassified": 5
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-045",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify emissiondisplayactivecrewalertsmessage.crewalertids contains #!",
+      "occurrences": 46,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eMissionDisplayActiveCrewAlertsMessage.CrewAlertIds contains 67!",
+      "first_example": {
+        "run_date": "2026-09-21",
+        "build_number": "1240.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6251_iteration_2_loss_of_power_and_data_on_an_esc_uplink",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36710468"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 46,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 46,
+      "feature_tests": 16
+    },
+    {
+      "fm_id": "FM-017",
+      "label": "crewalertsystemmessagedoesnotexist",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_common.exceptions.crewalertsystemmessagedoesnotexist: the following crew alert system message was not found: gpsfault",
+      "occurrences": 44,
+      "first_seen": "2026-09-19",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "bdd_common.exceptions.CrewAlertSystemMessageDoesNotExist: The following Crew Alert System message was not found: GpsFault",
+      "first_example": {
+        "run_date": "2026-09-19",
+        "build_number": "4.run_002",
+        "run_id": "run_002",
+        "test": "s4sysv_8661_erroneous_magnetometer_with_failed_gps_vnc2_60_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_8661_ErroneousMagnetometerwithFailedGPS/36685011"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 44,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 44,
+      "feature_tests": 16
+    },
+    {
+      "fm_id": "FM-065",
+      "label": "setup-abort: no junit_results artifact () -- success",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:setup-abort: no junit_results artifact () -- success",
+      "occurrences": 40,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-10-15",
+      "root_cause_sample": "SETUP-ABORT: no junit_results artifact (build aborted before test execution) -- Success",
+      "first_example": {
+        "run_date": "2026-09-15",
+        "build_number": "7",
+        "run_id": "build",
+        "test": "Provision SCITL 1 with custom tag",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Sandbox_LauraFirta_TestAutomation_ProvisionSCITL1withcustomtag/36585468"
+      },
+      "labs": [
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 40,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-006",
+      "label": "setup-abort: no junit_results artifact () -- canceled ()) ()",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:setup-abort: no junit_results artifact () -- canceled ()) ())",
+      "occurrences": 37,
+      "first_seen": "2026-09-08",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "SETUP-ABORT: no junit_results artifact (build aborted before test execution) -- Canceled (Exit code 143 (Step: Run Flight Script with Joby Maestro (Command Line)) (new))",
+      "first_example": {
+        "run_date": "2026-09-08",
+        "build_number": "4",
+        "run_id": "build",
+        "test": "Provision SCITL 1 with custom tag",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Sandbox_LauraFirta_TestAutomation_ProvisionSCITL1withcustomtag/36441081"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 37,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-016",
+      "label": "crewalertsystemmessagedoesnotexist",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_common.exceptions.crewalertsystemmessagedoesnotexist: the following crew alert system message was not found: gpsfail",
+      "occurrences": 36,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "bdd_common.exceptions.CrewAlertSystemMessageDoesNotExist: The following Crew Alert System message was not found: GpsFail",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "9.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8664_vsc_loses_single_adm_with_failed_gps_0_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyFlightSensors_S4SYSV_8664vsc_loses_single_adm_with_failed_gps_0_knots/36696211"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 36,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 36,
+      "feature_tests": 9
+    },
+    {
+      "fm_id": "FM-106",
+      "label": "softkeylabelnotmatchedexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:mission_display_decoder.softkey_exceptions.softkeylabelnotmatchedexception: after #, unable to press the mfw back softkey to reset mfw softkeys so key # label i",
+      "occurrences": 36,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-10-16",
+      "root_cause_sample": "mission_display_decoder.softkey_exceptions.SoftkeyLabelNotMatchedException: After 7, unable to Press the MFW back softkey to reset MFW softkeys so key 1 label is Apps",
+      "first_example": {
+        "run_date": "2026-09-21",
+        "build_number": "1243.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6251_iteration_2_loss_of_power_and_data_on_an_esc_uplink",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36711277"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 31,
+        "excluded": 0,
+        "unclassified": 5
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-007",
+      "label": "setup-abort: no junit_results artifact () -- canceled",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:setup-abort: no junit_results artifact () -- canceled",
+      "occurrences": 34,
+      "first_seen": "2026-09-18",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "SETUP-ABORT: no junit_results artifact (build aborted before test execution) -- Canceled",
+      "first_example": {
+        "run_date": "2026-09-18",
+        "build_number": "5",
+        "run_id": "build",
+        "test": "Simulator As A Service - SCITL 2 - BDD",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36683897"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 34,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-026",
+      "label": "failed to achieve alarm voltage voltage range #-#.0v after #",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:failed to achieve alarm voltage voltage range #-#.0v after # retries. last voltages: {}",
+      "occurrences": 34,
+      "first_seen": "2026-09-19",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "Failed to achieve Alarm Voltage voltage range 24.0-27.0V after 5 retries. Last voltages: {1: 0.0, 2: 25.0, 3: 25.0, 4: 25.0}",
+      "first_example": {
+        "run_date": "2026-09-19",
+        "build_number": "3.run_003",
+        "run_id": "run_003",
+        "test": "s4sysv_8660_erroneous_static_pressure_freeze_vsc3_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_8660_ErroneousStaticPressure_Freeze/36685016"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 34,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-124",
+      "label": "invertertelemetryunavailableexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:itl_launcher.core.exceptions.invertertelemetryunavailableexception: no drive-state telemetry received for # inverter(): []. cannot verify drive-state faults.",
+      "occurrences": 28,
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-09-16",
+      "root_cause_sample": "itl_launcher.core.exceptions.InverterTelemetryUnavailableException: No drive-state telemetry received for 22 inverter(s): ['1A', '1B', '2A', '2B', '3A', '3B', '4A', '4B', '5A', '5B', '6A', '6B', 'A1', 'A2', 'A3', 'A4', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6']. Cannot verify drive-state faults.",
+      "first_example": {
+        "run_date": "2026-09-11",
+        "build_number": "31.run_001",
+        "run_id": "run_001",
+        "test": "full_system_ci.no_reposition",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL1Nightly_FsciNightly_FSCI_BDD/36515915"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 28
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-002",
+      "label": "assertionerror",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:assertionerror",
+      "occurrences": 27,
+      "first_seen": "2026-09-10",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "AssertionError",
+      "first_example": {
+        "run_date": "2026-09-10",
+        "build_number": "21.run_005",
+        "run_id": "run_005",
+        "test": "full_system_ci.no_reposition",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL2Nightly_FsciNightly_FSCI_BDD/36486872"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 3,
+        "review": 4,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 20
+      },
+      "feature_fails": 7,
+      "feature_tests": 3
+    },
+    {
+      "fm_id": "FM-023",
+      "label": "settuningparameterexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:tuning_parameters.tuning_exceptions.settuningparameterexception: after # retries, unable to set [] tuning parameters",
+      "occurrences": 27,
+      "first_seen": "2026-09-19",
+      "last_seen": "2026-10-19",
+      "root_cause_sample": "tuning_parameters.tuning_exceptions.SetTuningParameterException: After 30 retries, unable to set [1095039444] tuning parameters",
+      "first_example": {
+        "run_date": "2026-09-19",
+        "build_number": "4.run_003",
+        "run_id": "run_003",
+        "test": "s4sysv_8661_erroneous_magnetometer_with_failed_gps_vnc3_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_8661_ErroneousMagnetometerwithFailedGPS/36685011"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 27,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-012",
+      "label": "aircraftmodefailedtoset",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.interfaceexceptions.aircraftmodefailedtoset: failed to set aircraft mode efly. current aircraft mode: {}",
+      "occurrences": 19,
+      "first_seen": "2026-09-19",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "sim_automation.exceptions.InterfaceExceptions.AircraftModeFailedToSet: Failed to set aircraft mode eFly. Current aircraft mode: {0: 'ePreFly', 1: 'ePreFly', 2: 'ePreFly'}",
+      "first_example": {
+        "run_date": "2026-09-19",
+        "build_number": "4.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_3039_erroneous_imu_drift_vnc1_0_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_3039_ErroneousIMU_Drift/36685096"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 7,
+        "scaffolding": 12,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 7,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-041",
+      "label": "operationnotsupportedbychecker",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:condition_checkers.tool_qualified_checkers.exceptions.operationnotsupportedbychecker: operation false >= # is not supported by the tool qualified condition chec",
+      "occurrences": 18,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-09-29",
+      "root_cause_sample": "condition_checkers.tool_qualified_checkers.exceptions.OperationNotSupportedByChecker: Operation False >= 0.0 is not supported by the Tool Qualified Condition Checker",
+      "first_example": {
+        "run_date": "2026-09-21",
+        "build_number": "1255.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_2893_iteration_2_dark_vsc_air_due_to_loss_of_redundant_podl_power_and_data_inputs",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36722558"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 16,
+        "review": 0,
+        "scaffolding": 2,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 16,
+      "feature_tests": 11
+    },
+    {
+      "fm_id": "FM-043",
+      "label": "unable to access rest api at request_url = ''",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:unable to access rest api at request_url = ''",
+      "occurrences": 18,
+      "first_seen": "2026-09-25",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "Unable to access REST API at request_url = 'https://schema.az.joby.aero/api/Schema/builds/9ae660364ff3d9ed/node_id_map?project_type=s4_2p1'",
+      "first_example": {
+        "run_date": "2026-09-25",
+        "build_number": "1378.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_2898_erroneous_dynamic_pressure_drift_vsc2_60_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36831432"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 18,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-090",
+      "label": "vsc schema() still mismatched after retry: []",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:vsc schema() still mismatched after retry: []",
+      "occurrences": 18,
+      "first_seen": "2026-09-30",
+      "last_seen": "2026-10-08",
+      "root_cause_sample": "VSC schema(s) still mismatched after retry: [('192.168.144.73', '9bfcc81bed027628'), ('192.168.200.72', '9bfcc81bed027628'), ('192.168.200.73', '9bfcc81bed027628'), ('192.168.200.71', '9bfcc81bed027628'), ('192.168.144.71', '9bfcc81bed027628'), ('192.168.144.72', '9bfcc81bed027628')]",
+      "first_example": {
+        "run_date": "2026-09-30",
+        "build_number": "1485.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8671_erroneous_imu_bias_0_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36916689"
+      },
+      "labs": [
+        "critl",
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 18,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-121",
+      "label": "stepdefinitionnotfounderror",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:pytest_bdd.exceptions.stepdefinitionnotfounderror: step definition is not found: given ''. line # in scenario '' in the feature ''",
+      "occurrences": 16,
+      "first_seen": "2026-09-27",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "pytest_bdd.exceptions.StepDefinitionNotFoundError: Step definition is not found: Given \"Testing Environment for VSC is initialized\". Line 20 in scenario \"Setup\" in the feature \"/opt/teamcity_agent/work/3acbd5d8ce56617e/bdd_hardware_emulation/features/releases/S4TC-3/vsc/vsc_s4sysv_4570_air_data_cbit...",
+      "first_example": {
+        "run_date": "2026-09-27",
+        "build_number": "9.run_001",
+        "run_id": "run_001",
+        "test": "vsc_s4sysv_4570_air_data_cbits",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyFlightSensorsRbv_S4SYSV_4570_AirDataCBITs/36855177"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 16
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-009",
+      "label": "failedasynctasks",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.failedasynctasks: expected at least # successful tasks, but only got # succesful taks.",
+      "occurrences": 14,
+      "first_seen": "2026-09-19",
+      "last_seen": "2026-10-06",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.FailedAsyncTasks: Expected at least 1 successful tasks, but only got 0 succesful taks.",
+      "first_example": {
+        "run_date": "2026-09-19",
+        "build_number": "3.run_002",
+        "run_id": "run_002",
+        "test": "s4sysv_8659_erroneous_static_pressure_noise_vsc2_realistic_case_60_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_8659_ErroneousStaticPressure_Noise/36685023"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 14,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 14,
+      "feature_tests": 7
+    },
+    {
+      "fm_id": "FM-046",
+      "label": "vehiclemonitorexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.simpositionmonitorexceptions.vehiclemonitorexception: linearaccelerationbodyz value -# outside of bounds []",
+      "occurrences": 14,
+      "first_seen": "2026-09-27",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "sim_automation.exceptions.SimPositionMonitorExceptions.VehicleMonitorException: LinearAccelerationBodyZ value -22.42771339416504 outside of bounds [-17.0, 17.0]",
+      "first_example": {
+        "run_date": "2026-09-27",
+        "build_number": "3.run_002",
+        "run_id": "run_002",
+        "test": "s4sysv_6329_iteration_2_loss_of_data_through_quadphy_2",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2PoweredNetworkFmet_S4SYSV_6329_LossofdatathroughQuadPhy2/36846829"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 10,
+        "review": 2,
+        "scaffolding": 0,
+        "excluded": 2,
+        "unclassified": 0
+      },
+      "feature_fails": 12,
+      "feature_tests": 8
+    },
+    {
+      "fm_id": "FM-052",
+      "label": "vehiclemonitorexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.simpositionmonitorexceptions.vehiclemonitorexception: angularvelocitybodyy value # outside of bounds []",
+      "occurrences": 14,
+      "first_seen": "2026-10-01",
+      "last_seen": "2026-10-15",
+      "root_cause_sample": "sim_automation.exceptions.SimPositionMonitorExceptions.VehicleMonitorException: AngularVelocityBodyY value 1.839382529258728 outside of bounds [-0.6108652381980153, 0.6108652381980153]",
+      "first_example": {
+        "run_date": "2026-10-01",
+        "build_number": "85.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_3672_iteration_3_dark_fcc_due_to_loss_of_redundant_podl_power_and_data_inputs",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36950253"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 7,
+        "review": 2,
+        "scaffolding": 5,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 9,
+      "feature_tests": 7
+    },
+    {
+      "fm_id": "FM-029",
+      "label": "one or more tests failed.",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:one or more tests failed.",
+      "occurrences": 13,
+      "first_seen": "2026-09-10",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "One or more tests failed.",
+      "first_example": {
+        "run_date": "2026-09-10",
+        "build_number": "21.run_004",
+        "run_id": "run_004",
+        "test": "full_system_ci.no_reposition",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL2Nightly_FsciNightly_FSCI_BDD/36486872"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 13,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-047",
+      "label": "timeouterror: false",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:timeouterror: false",
+      "occurrences": 13,
+      "first_seen": "2026-09-26",
+      "last_seen": "2026-10-09",
+      "root_cause_sample": "TimeoutError: False",
+      "first_example": {
+        "run_date": "2026-09-26",
+        "build_number": "1.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6259_iteration_1_loss_of_power_and_data_to_a_fcc",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyPoweredNetworkFmet_S4SYSV_6259_LossofpoweranddatatoaFCC/36854865"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 13,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 13,
+      "feature_tests": 7
+    },
+    {
+      "fm_id": "FM-058",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify eesclruportnetworkphystatusmessage.copperphysignalqualityindication == #!",
+      "occurrences": 13,
+      "first_seen": "2026-09-24",
+      "last_seen": "2026-10-16",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eEscLruPortNetworkPhyStatusMessage.CopperPhySignalQualityIndication == 55!",
+      "first_example": {
+        "run_date": "2026-09-24",
+        "build_number": "1369.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_3672_iteration_1_dark_fcc_due_to_loss_of_redundant_podl_power_and_data_inputs",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36816534"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 10,
+        "review": 0,
+        "scaffolding": 3,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 10,
+      "feature_tests": 9
+    },
+    {
+      "fm_id": "FM-072",
+      "label": "vehiclemonitorexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.simpositionmonitorexceptions.vehiclemonitorexception: pitch value # outside of bounds []",
+      "occurrences": 13,
+      "first_seen": "2026-09-29",
+      "last_seen": "2026-10-17",
+      "root_cause_sample": "sim_automation.exceptions.SimPositionMonitorExceptions.VehicleMonitorException: Pitch value 0.8045321106910706 outside of bounds [-0.6981317007977318, 0.6981317007977318]",
+      "first_example": {
+        "run_date": "2026-09-29",
+        "build_number": "1420.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_4151_claw_flight_path_limit",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36887389"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 3,
+        "scaffolding": 9,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 4,
+      "feature_tests": 4
+    },
+    {
+      "fm_id": "FM-081",
+      "label": "keyerror: ''",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:keyerror: ''",
+      "occurrences": 13,
+      "first_seen": "2026-09-29",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "KeyError: 'DifferentialPressureSensor3Pressure'",
+      "first_example": {
+        "run_date": "2026-09-29",
+        "build_number": "25.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8651_erroneous_angle_of_sideslip_freeze_vsc3_120_erroneous_angle_of_sideslip_freeze",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL1_BDD/36887779"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 4,
+        "review": 0,
+        "scaffolding": 9,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 4,
+      "feature_tests": 3
+    },
+    {
+      "fm_id": "FM-104",
+      "label": "setup-abort: no junit_results artifact () -- exit code # ())",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:setup-abort: no junit_results artifact () -- exit code # ())",
+      "occurrences": 13,
+      "first_seen": "2026-09-08",
+      "last_seen": "2026-10-15",
+      "root_cause_sample": "SETUP-ABORT: no junit_results artifact (build aborted before test execution) -- Exit code 1 (Step: Run Flight Script with Joby Maestro (Command Line))",
+      "first_example": {
+        "run_date": "2026-09-08",
+        "build_number": "3",
+        "run_id": "build",
+        "test": "Provision SCITL 1 with custom tag",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Sandbox_LauraFirta_TestAutomation_ProvisionSCITL1withcustomtag/36441061"
+      },
+      "labs": [
+        "critl",
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 13,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-019",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify einputsignalmanagementstatusmessage.echannel1signalhealthstatusstrings[] ==",
+      "occurrences": 12,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eInputSignalManagementStatusMessage.EChannel1SignalHealthStatusStrings[2] == eValidFailedNotOneOnOne!",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "4.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8675_50knots_vsc1_erroneous_adm_input_bias",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_8675_ErroneousADMInput_Bias/36697653"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 9,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 3,
+        "unclassified": 0
+      },
+      "feature_fails": 9,
+      "feature_tests": 5
+    },
+    {
+      "fm_id": "FM-036",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify einputsignalmanagementstatusmessage.echannel2signalhealthstatusstrings[] ==",
+      "occurrences": 12,
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-10-18",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eInputSignalManagementStatusMessage.EChannel2SignalHealthStatusStrings[0] == eValidNotFailedNotOneOnOne!",
+      "first_example": {
+        "run_date": "2026-09-23",
+        "build_number": "51.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8663_erroneous_imu_with_failed_gps_bias_vnc_1_60_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36760495"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 12,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 12,
+      "feature_tests": 10
+    },
+    {
+      "fm_id": "FM-048",
+      "label": "valueerror: max() arg is an empty sequence",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:valueerror: max() arg is an empty sequence",
+      "occurrences": 12,
+      "first_seen": "2026-09-26",
+      "last_seen": "2026-10-10",
+      "root_cause_sample": "ValueError: max() arg is an empty sequence",
+      "first_example": {
+        "run_date": "2026-09-26",
+        "build_number": "6.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6249_iteration_1_loss_of_power_and_data_to_a_vnc",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyPoweredNetworkFmet_S4SYSV_6249_LossofpoweranddatatoaVNC/36854862"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 12,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 12,
+      "feature_tests": 7
+    },
+    {
+      "fm_id": "FM-020",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify euserinterfacemissiondisplayairdatamessage.trueairspeed == #!",
+      "occurrences": 11,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-09-29",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eUserInterfaceMissionDisplayAirDataMessage.TrueAirspeed == 51.44!",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "3.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6168_0knots_erroneous_remote_1b_rhi",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2PilotInceptors_S4SYSV_6168_ErroneousRemote1bRHI/36685261"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 8,
+        "review": 3,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 11,
+      "feature_tests": 7
+    },
+    {
+      "fm_id": "FM-055",
+      "label": "maintenancehostapierror",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:itl_maintenance_host_client.exceptions.maintenancehostapierror: maintenance api error #: {}",
+      "occurrences": 11,
+      "first_seen": "2026-09-24",
+      "last_seen": "2026-10-16",
+      "root_cause_sample": "itl_maintenance_host_client.exceptions.MaintenanceHostApiError: Maintenance API error 500: {\"detail\":\"Device 192.168.145.62 is not reachable; refusing to reset a disconnected node\"}",
+      "first_example": {
+        "run_date": "2026-09-24",
+        "build_number": "1338.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_2901_angle_of_attack_drift_vsc3_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36782401"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 10,
+        "excluded": 0,
+        "unclassified": 1
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-069",
+      "label": "assertionerror: average derivative rate of change out of exp",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:assertionerror: average derivative rate of change out of expected bounds.",
+      "occurrences": 11,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-10-17",
+      "root_cause_sample": "AssertionError: Average derivative rate of change out of expected bounds.",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "9.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_2904_50knots_vsc1_erroneous_angle_of_sideslip_drift",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyFlightSensors_S4SYSV_290450knots_vsc1_erroneous_angle_of_sideslip_drift/36696224"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 9,
+        "review": 2,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 11,
+      "feature_tests": 5
+    },
+    {
+      "fm_id": "FM-008",
+      "label": "assertionerror: derivative rate of change out of expected bo",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:assertionerror: derivative rate of change out of expected bounds.",
+      "occurrences": 10,
+      "first_seen": "2026-09-19",
+      "last_seen": "2026-10-18",
+      "root_cause_sample": "AssertionError: Derivative rate of change out of expected bounds.",
+      "first_example": {
+        "run_date": "2026-09-19",
+        "build_number": "6.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_2898_erroneous_dynamic_pressure_drift_vsc1_35_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_2898ErroneousDynamicPressure_Drift/36685195"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 10,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 10,
+      "feature_tests": 7
+    },
+    {
+      "fm_id": "FM-082",
+      "label": "stepdefinitionnotfounderror",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:pytest_bdd.exceptions.stepdefinitionnotfounderror: step definition is not found: then ''. line # in scenario '' in the feature ''",
+      "occurrences": 10,
+      "first_seen": "2026-09-24",
+      "last_seen": "2026-10-19",
+      "root_cause_sample": "pytest_bdd.exceptions.StepDefinitionNotFoundError: Step definition is not found: Then \"Airplane airspeed is within 5.0 of 15 knots in 10 seconds\". Line 31 in scenario \"Set and verify airspeed\" in the feature \"/opt/teamcity_agent/work/376e02fe825d5b4c/s4sysv_3672_iteration_1_dark_fcc_due_to_loss_of_r...",
+      "first_example": {
+        "run_date": "2026-09-24",
+        "build_number": "1345.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_3672_iteration_1_dark_fcc_due_to_loss_of_redundant_podl_power_and_data_inputs",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36794390"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 5,
+        "review": 1,
+        "scaffolding": 4,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 6,
+      "feature_tests": 6
+    },
+    {
+      "fm_id": "FM-103",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify evehiclesensoroutputselectedmessage.proportionalchannellefthandlongitudinal",
+      "occurrences": 10,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-10-14",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eVehicleSensorOutputSelectedMessage.ProportionalChannelLeftHandLongitudinalAxis == 1.0!",
+      "first_example": {
+        "run_date": "2026-09-21",
+        "build_number": "9.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_12414_claw_sensor_and_actuator_availability_in_ibit",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyClawRbv_S4SYSV_12414_CLAWSensorandActuatorAvailabilityinIBIT/36696351"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 2,
+        "review": 2,
+        "scaffolding": 6,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 4,
+      "feature_tests": 2
+    },
+    {
+      "fm_id": "FM-040",
+      "label": "error bit failure test name = hotcontrolsurfacemotorhighseve",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:error bit failure test name = hotcontrolsurfacemotorhighseveritychecknominal, status = etestreportingfailure, sender_node_id = ruddervator.#",
+      "occurrences": 9,
+      "first_seen": "2026-09-25",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "Error BIT failure test name = HotControlSurfaceMotorHighSeverityCheckNominal, status = eTestReportingFailure, sender_node_id = Ruddervator.1",
+      "first_example": {
+        "run_date": "2026-09-25",
+        "build_number": "2.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6275_iteration_1_loss_of_data_to_a_csi",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2PoweredNetworkFmet_S4SYSV_6275_LossofdatatoaCSI/36823985"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 9,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-077",
+      "label": "aircraftmodefailedtoset",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.interfaceexceptions.aircraftmodefailedtoset: failed to set aircraft mode eload. current aircraft mode: {}",
+      "occurrences": 9,
+      "first_seen": "2026-09-29",
+      "last_seen": "2026-10-17",
+      "root_cause_sample": "sim_automation.exceptions.InterfaceExceptions.AircraftModeFailedToSet: Failed to set aircraft mode eLoad. Current aircraft mode: {0: 'eFly', 1: 'eFly', 2: 'eFly'}",
+      "first_example": {
+        "run_date": "2026-09-29",
+        "build_number": "50.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6169_120knots_erroneous_remote_2c_lhi",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL1_BDD/36887922"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 4,
+        "review": 5,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 9,
+      "feature_tests": 3
+    },
+    {
+      "fm_id": "FM-051",
+      "label": "vehiclemonitorexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.simpositionmonitorexceptions.vehiclemonitorexception: angularvelocitybodyx value -# outside of bounds []",
+      "occurrences": 8,
+      "first_seen": "2026-10-01",
+      "last_seen": "2026-10-19",
+      "root_cause_sample": "sim_automation.exceptions.SimPositionMonitorExceptions.VehicleMonitorException: AngularVelocityBodyX value -0.8805346488952637 outside of bounds [-0.6108652381980153, 0.6108652381980153]",
+      "first_example": {
+        "run_date": "2026-10-01",
+        "build_number": "96.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6329_iteration_2_loss_of_data_through_quadphy_2",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36950264"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 6,
+        "review": 0,
+        "scaffolding": 2,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 6,
+      "feature_tests": 5
+    },
+    {
+      "fm_id": "FM-059",
+      "label": "vehiclemonitorexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.simpositionmonitorexceptions.vehiclemonitorexception: angularvelocitybodyx value # outside of bounds []",
+      "occurrences": 8,
+      "first_seen": "2026-10-01",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "sim_automation.exceptions.SimPositionMonitorExceptions.VehicleMonitorException: AngularVelocityBodyX value 0.6496691107749939 outside of bounds [-0.6108652381980153, 0.6108652381980153]",
+      "first_example": {
+        "run_date": "2026-10-01",
+        "build_number": "1500.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8673_erroneous_vnc_gps_and_imu_data_bias_vnc1_0_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36949208"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 3,
+        "review": 0,
+        "scaffolding": 5,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 3,
+      "feature_tests": 3
+    },
+    {
+      "fm_id": "FM-068",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition vehiclesensorcalibratedairspeedchannel3faultisolationnominal active was not met for verific",
+      "occurrences": 8,
+      "first_seen": "2026-09-30",
+      "last_seen": "2026-10-17",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition VehicleSensorCalibratedAirspeedChannel3FaultIsolationNominal active was not met for verification",
+      "first_example": {
+        "run_date": "2026-09-30",
+        "build_number": "1474.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8656_erroneous_dynamic_pressure_noise_vsc3_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36913873"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 8,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 8,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-039",
+      "label": "esctelemetryunrecoverableexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:itl_launcher.core.exceptions.esctelemetryunrecoverableexception: esc position() # still not sending eprojectmonitorinformationmessage after rebooting the green ",
+      "occurrences": 7,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-10-17",
+      "root_cause_sample": "itl_launcher.core.exceptions.EscTelemetryUnrecoverableException: ESC position(s) 5 still not sending eProjectMonitorInformationMessage after rebooting the green HRR(s); the reboot succeeded, so this points to an ESC or network fault. The lab has been shut down.",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "9.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8659_erroneous_static_pressure_noise_vsc1_realistic_case_0_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyFlightSensors_S4SYSV_8659erroneous_static_pressure_noise_vsc1_realistic_case_0_knots/36696222"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 5,
+        "excluded": 0,
+        "unclassified": 2
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-062",
+      "label": "inverterdrivestatefaultexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:itl_launcher.core.exceptions.inverterdrivestatefaultexception: stations still faulted after # bounce attempts: qi=[], csi=[], act node ids=[]",
+      "occurrences": 7,
+      "first_seen": "2026-09-26",
+      "last_seen": "2026-10-18",
+      "root_cause_sample": "itl_launcher.core.exceptions.InverterDriveStateFaultException: Stations still faulted after 7 bounce attempts: QI=['3A'], CSI=[], ACT node IDs=[]",
+      "first_example": {
+        "run_date": "2026-09-26",
+        "build_number": "6.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_5437_iteration_3_dark_bcdm_due_to_loss_of_redundant_podl_power_and_data_inputs",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyPoweredNetworkFmet_S4SYSV_5437_DarkBCDMduetolossofredundantPODLPowerandDatainputs/36854864"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 6,
+        "excluded": 0,
+        "unclassified": 1
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-014",
+      "label": "error bit failure test name = synchronizedtimeinitialized, s",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:error bit failure test name = synchronizedtimeinitialized, status = etestreportingfailure, sender_node_id = dualradioair.#",
+      "occurrences": 6,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-10-18",
+      "root_cause_sample": "Error BIT failure test name = SynchronizedTimeInitialized, status = eTestReportingFailure, sender_node_id = DualRadioAir.1",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "4.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8664_vsc_loses_single_adm_with_failed_gps_0_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_8664_VSClosessingleADMwithFailedGPS/36697658"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 6,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-024",
+      "label": "error bit failure test name = hotcontrolsurfacemotorhighseve",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:error bit failure test name = hotcontrolsurfacemotorhighseveritychecknominal, status = etestreportingfailure, sender_node_id = aileron.#",
+      "occurrences": 6,
+      "first_seen": "2026-09-19",
+      "last_seen": "2026-10-16",
+      "root_cause_sample": "Error BIT failure test name = HotControlSurfaceMotorHighSeverityCheckNominal, status = eTestReportingFailure, sender_node_id = Aileron.4",
+      "first_example": {
+        "run_date": "2026-09-19",
+        "build_number": "3.run_002",
+        "run_id": "run_002",
+        "test": "s4sysv_6453_40knots_rhi_directional_position_sensor_noise",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2PilotInceptors_S4SYSV_6453_RHIDirectionalPositionSensorNoise/36685255"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 6,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-056",
+      "label": "takeoffexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.interfaceexceptions.takeoffexception: take_off: timed out attempting to reach altitude: # meters!",
+      "occurrences": 6,
+      "first_seen": "2026-09-24",
+      "last_seen": "2026-10-02",
+      "root_cause_sample": "sim_automation.exceptions.InterfaceExceptions.TakeOffException: take_off: Timed out attempting to reach altitude: 10.0 meters!",
+      "first_example": {
+        "run_date": "2026-09-24",
+        "build_number": "1362.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6271_iteration_2_loss_of_data_to_a_vsc_air",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36804453"
+      },
+      "labs": [
+        "critl",
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 5,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-063",
+      "label": "notfoundbit",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.bitmonitorexceptions.notfoundbit: bit navigationoutputprimaryfilterchannel1communicationvalid from test set cnavigationoutputcontinuou",
+      "occurrences": 6,
+      "first_seen": "2026-10-06",
+      "last_seen": "2026-10-07",
+      "root_cause_sample": "sim_automation.exceptions.BitMonitorExceptions.NotFoundBIT: BIT NavigationOutputPrimaryFilterChannel1CommunicationValid from test set CNavigationOutputContinuousIsmAlgorithm was not found in master test set",
+      "first_example": {
+        "run_date": "2026-10-06",
+        "build_number": "1634.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8667_erroneous_static_pressure_drift_gps_failed_vsc1_0_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37072967"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 6,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 6,
+      "feature_tests": 3
+    },
+    {
+      "fm_id": "FM-092",
+      "label": "[] sim_update - failed to stop the simulations: simulation s",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:[] sim_update - failed to stop the simulations: simulation stop failed!",
+      "occurrences": 6,
+      "first_seen": "2026-10-07",
+      "last_seen": "2026-10-11",
+      "root_cause_sample": "[FAIL] sim_update - Failed to stop the simulations: Simulation STOP FAILED!",
+      "first_example": {
+        "run_date": "2026-10-07",
+        "build_number": "14",
+        "run_id": "build",
+        "test": "Provision SCITL 1 nightly candidate",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_ProvisionSCITL1nightlycandidate/37082459"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 6,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-099",
+      "label": "[] ethernet_switch_computer:esc_scitl_alpha10_6_switch_targe",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:[] ethernet_switch_computer:esc_scitl_alpha10_6_switch_targets_inhabited_flighttest - compiled load env file not found ()",
+      "occurrences": 6,
+      "first_seen": "2026-10-11",
+      "last_seen": "2026-10-14",
+      "root_cause_sample": "[FAIL] ethernet_switch_computer:esc_scitl_alpha10_6_switch_targets_inhabited_flighttest - Compiled load env file not found (no LRU filter, attempt 3 of 3)",
+      "first_example": {
+        "run_date": "2026-10-11",
+        "build_number": "18",
+        "run_id": "build",
+        "test": "Provision SCITL 1 nightly candidate",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_ProvisionSCITL1nightlycandidate/37174155"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 6,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-109",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify eflighttestflightinformationmessage.inceptorroll different from #!",
+      "occurrences": 6,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-10-18",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eFlightTestFlightInformationMessage.InceptorRoll different from 0!",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "9.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6171_vsc1_0knots_erroneous_remote_3a_isp",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyPilotInceptors_S4SYSV_6171vsc1_0knots_erroneous_remote_3a_isp/36696236"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 6,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 6,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-114",
+      "label": "unknownflightsoftwareversionerror",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:itl_launcher.core.exceptions.unknownflightsoftwareversionerror: build tag '' matches no known flight software version (), (), (), ()).",
+      "occurrences": 6,
+      "first_seen": "2026-10-06",
+      "last_seen": "2026-10-19",
+      "root_cause_sample": "itl_launcher.core.exceptions.UnknownFlightSoftwareVersionError: Build tag 's4tc-v5-b019' matches no known flight software version (('s4tc-1', 's4tc-v1'), ('s4tc-2', 's4tc-v2'), ('s4tc-3', 's4tc-v3'), ('s4tc-4', 's4tc-v4')).",
+      "first_example": {
+        "run_date": "2026-10-06",
+        "build_number": "36.run_001",
+        "run_id": "run_001",
+        "test": "full_system_ci.no_reposition",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL1Nightly_FsciNightly_FSCI_BDD/37051289"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 1,
+        "excluded": 0,
+        "unclassified": 5
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-004",
+      "label": "setup-abort: no junit_results artifact () -- exit code # ())",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:setup-abort: no junit_results artifact () -- exit code # ()) ()",
+      "occurrences": 5,
+      "first_seen": "2026-09-16",
+      "last_seen": "2026-10-04",
+      "root_cause_sample": "SETUP-ABORT: no junit_results artifact (build aborted before test execution) -- Exit code 1 (Step: Run Flight Script with Joby Maestro (Command Line)) (new)",
+      "first_example": {
+        "run_date": "2026-09-16",
+        "build_number": "1",
+        "run_id": "build",
+        "test": "Simulator As A Service - SCITL 2 - BDD",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Sandbox_LauraFirta_JobyDsl_SimulatorAsAService_SCITL2_BDD/36616574"
+      },
+      "labs": [
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 5,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-049",
+      "label": "esctelemetryunrecoverableexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:itl_launcher.core.exceptions.esctelemetryunrecoverableexception: esc position() # still not sending eprojectmonitorinformationmessage after rebooting the blue h",
+      "occurrences": 5,
+      "first_seen": "2026-09-28",
+      "last_seen": "2026-10-19",
+      "root_cause_sample": "itl_launcher.core.exceptions.EscTelemetryUnrecoverableException: ESC position(s) 3 still not sending eProjectMonitorInformationMessage after rebooting the blue HRR(s); the reboot succeeded, so this points to an ESC or network fault. The lab has been shut down.",
+      "first_example": {
+        "run_date": "2026-09-28",
+        "build_number": "37.run_005",
+        "run_id": "run_005",
+        "test": "full_system_ci.no_reposition",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL2Nightly_FsciNightly_FSCI_BDD/36863238"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 4,
+        "excluded": 0,
+        "unclassified": 1
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-050",
+      "label": "setairspeedsetpointtimeout",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.interfaceexceptions.setairspeedsetpointtimeout: timed out attempting to reach airspeed setpoint of # knots! actual: #",
+      "occurrences": 5,
+      "first_seen": "2026-10-01",
+      "last_seen": "2026-10-01",
+      "root_cause_sample": "sim_automation.exceptions.InterfaceExceptions.SetAirspeedSetpointTimeout: Timed out attempting to reach airspeed setpoint of 35.0 knots! Actual: 49.99988279663086",
+      "first_example": {
+        "run_date": "2026-10-01",
+        "build_number": "77.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_5437_iteration_2_dark_bcdm_due_to_loss_of_redundant_podl_power_and_data_inputs",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36950245"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 5,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 5,
+      "feature_tests": 5
+    },
+    {
+      "fm_id": "FM-057",
+      "label": "vehiclemonitorexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.simpositionmonitorexceptions.vehiclemonitorexception: angularvelocitybodyy value -# outside of bounds []",
+      "occurrences": 5,
+      "first_seen": "2026-09-29",
+      "last_seen": "2026-10-15",
+      "root_cause_sample": "sim_automation.exceptions.SimPositionMonitorExceptions.VehicleMonitorException: AngularVelocityBodyY value -0.6286913156509399 outside of bounds [-0.6108652381980153, 0.6108652381980153]",
+      "first_example": {
+        "run_date": "2026-09-29",
+        "build_number": "1433.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_4153_claw_bank_angle_hold",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36890412"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 3,
+        "review": 1,
+        "scaffolding": 1,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 4,
+      "feature_tests": 4
+    },
+    {
+      "fm_id": "FM-083",
+      "label": "attributeerror: '' object has no attribute ''",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:attributeerror: '' object has no attribute ''",
+      "occurrences": 5,
+      "first_seen": "2026-10-01",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "AttributeError: 'CFlightControllerTelemetryDataXyzMessage_struct' object has no attribute 'WeightOnWheelsUsePrediction'",
+      "first_example": {
+        "run_date": "2026-10-01",
+        "build_number": "1527.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6934_common_mode_magnetometer_failure",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36949338"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 4,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 5,
+      "feature_tests": 4
+    },
+    {
+      "fm_id": "FM-088",
+      "label": "setup-abort: no junit_results artifact () -- canceled ()",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:setup-abort: no junit_results artifact () -- canceled ()",
+      "occurrences": 5,
+      "first_seen": "2026-09-24",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "SETUP-ABORT: no junit_results artifact (build aborted before test execution) -- Canceled (Retry attempt 1/3)",
+      "first_example": {
+        "run_date": "2026-09-24",
+        "build_number": "1329",
+        "run_id": "build",
+        "test": "Simulator As A Service - CRITL 1 - BDD",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36792955"
+      },
+      "labs": [
+        "critl",
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 5,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-098",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition avro_value == enotactiveabnormaltermination at least once () was not met for verification",
+      "occurrences": 5,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-10-13",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition avro_value == eNotActiveAbnormalTermination at least once (found in 0 records) was not met for verification",
+      "first_example": {
+        "run_date": "2026-09-21",
+        "build_number": "9.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_9935_claw_airspeed_based_measurements_upon_pilot_request",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyClawRbv_S4SYSV_9935_CLAWAirspeedBasedMeasurementsUponPilotRequest/36696352"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 5,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 5,
+      "feature_tests": 2
+    },
+    {
+      "fm_id": "FM-113",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition bluenetworklinkupnominal active was not met for verification",
+      "occurrences": 5,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-10-19",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition BlueNetworkLinkUpNominal active was not met for verification",
+      "first_example": {
+        "run_date": "2026-09-21",
+        "build_number": "6.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6972_vsc_jpodl_failures",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyFlightSensorsRbv_S4SYSV_6972_VSCJPoDLFailures/36696282"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 5,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 5,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-122",
+      "label": "vsc emulator load failed after retry: load job failed: could",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:vsc emulator load failed after retry: load job failed: couldn't find any builds for locator tag=tc-buildid-# for all_zynq_2p1",
+      "occurrences": 5,
+      "first_seen": "2026-09-10",
+      "last_seen": "2026-09-10",
+      "root_cause_sample": "VSC emulator load failed after retry: Load job failed: Couldn't find any builds for Locator tag=tc-buildid-36343450 for all_zynq_2p1",
+      "first_example": {
+        "run_date": "2026-09-10",
+        "build_number": "30.run_001",
+        "run_id": "run_001",
+        "test": "full_system_ci.no_reposition",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL1Nightly_FsciNightly_FSCI_BDD/36486759"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 5,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-001",
+      "label": "# validation error for model",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:# validation error for model",
+      "occurrences": 4,
+      "first_seen": "2026-09-08",
+      "last_seen": "2026-09-09",
+      "root_cause_sample": "1 validation error for Model",
+      "first_example": {
+        "run_date": "2026-09-08",
+        "build_number": "28",
+        "run_id": "build",
+        "test": "FSCI - BDD",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL1Nightly_FsciNightly_FSCI_BDD/36427499"
+      },
+      "labs": [
+        "scitl1",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 4,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-010",
+      "label": "networknodecreationfailedexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:joby_network_nodes.core.exceptions.networknodecreationfailedexception: failed: sudo ip link add <veth> type veth peer name <veth>, stderr: rtnetlink answers: fi",
+      "occurrences": 4,
+      "first_seen": "2026-09-16",
+      "last_seen": "2026-09-19",
+      "root_cause_sample": "joby_network_nodes.core.exceptions.NetworkNodeCreationFailedException: FAILED: sudo ip link add v3b7_net-srl0 type veth peer name v3b7_net-srl1, stderr: RTNETLINK answers: File exists",
+      "first_example": {
+        "run_date": "2026-09-16",
+        "build_number": "27.run_005",
+        "run_id": "run_005",
+        "test": "full_system_ci.no_reposition",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL2Nightly_FsciNightly_FSCI_BDD/36598487"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 3,
+        "excluded": 0,
+        "unclassified": 1
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-053",
+      "label": "vehiclemonitorexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.simpositionmonitorexceptions.vehiclemonitorexception: linearaccelerationbodyx value -# outside of bounds []",
+      "occurrences": 4,
+      "first_seen": "2026-10-01",
+      "last_seen": "2026-10-11",
+      "root_cause_sample": "sim_automation.exceptions.SimPositionMonitorExceptions.VehicleMonitorException: LinearAccelerationBodyX value -12.860631942749023 outside of bounds [-9.8066, 9.8066]",
+      "first_example": {
+        "run_date": "2026-10-01",
+        "build_number": "92.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_2893_iteration_2_dark_vsc_air_due_to_loss_of_redundant_podl_power_and_data_inputs",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36950260"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 2,
+        "review": 0,
+        "scaffolding": 2,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 2,
+      "feature_tests": 2
+    },
+    {
+      "fm_id": "FM-064",
+      "label": "feature file not found: ''",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:feature file not found: ''",
+      "occurrences": 4,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-10-14",
+      "root_cause_sample": "Feature file not found: '/opt/teamcity_agent/work/3acbd5d8ce56617e/bdd_scripted_flight/feature_injections/releases/s4tc_3/ifpcs/flight_sensors/erroneous_angle_of_attack_freeze/s4sysv_8654_vsc1_60_knots_erroneous_angle_of_attack_freeze.feature'",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "9",
+        "run_id": "build",
+        "test": "S4SYSV-8654 vsc1_65_knots_erroneous_angle_of_attack_freeze",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyFlightSensors_S4SYSV_8654vsc1_65_knots_erroneous_angle_of_attack_freeze/36693410"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 4,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-089",
+      "label": "controlmodetimeouterror",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.controlmodetimeouterror: control mode trc armed was not reached after # seconds.",
+      "occurrences": 4,
+      "first_seen": "2026-09-27",
+      "last_seen": "2026-10-04",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.ControlModeTimeoutError: Control mode TRC armed was not reached after 5.0 seconds.",
+      "first_example": {
+        "run_date": "2026-09-27",
+        "build_number": "10.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6166_60knots_erroneous_remote_1a_rhi",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyPilotInceptors_S4SYSV_616660knots_erroneous_remote_1a_rhi/36855086"
+      },
+      "labs": [
+        "critl",
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 3,
+        "review": 1,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 4,
+      "feature_tests": 2
+    },
+    {
+      "fm_id": "FM-105",
+      "label": "file line #",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:file line #",
+      "occurrences": 4,
+      "first_seen": "2026-10-03",
+      "last_seen": "2026-10-15",
+      "root_cause_sample": "file /etc/skel/.pyenv/versions/3.11.9/envs/test_env/lib/python3.11/site-packages/pytest_bdd/scenario.py, line 171",
+      "first_example": {
+        "run_date": "2026-10-03",
+        "build_number": "7.run_001",
+        "run_id": "run_001",
+        "test": "top_hat_inceptor_cbit_health",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Sandbox_LauraFirta_TestAutomation_SCITL1TopHatHealth_TopHatHealth_TopHatInceptorCBITHealth/37002934"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 4
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-139",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition angularvelocitygroupchannel3faultisolationnominal active was not met for verification",
+      "occurrences": 4,
+      "first_seen": "2026-10-01",
+      "last_seen": "2026-10-08",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition AngularVelocityGroupChannel3FaultIsolationNominal active was not met for verification",
+      "first_example": {
+        "run_date": "2026-10-01",
+        "build_number": "1502.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8671_erroneous_imu_bias_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36949210"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 4,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 4,
+      "feature_tests": 2
+    },
+    {
+      "fm_id": "FM-054",
+      "label": "error bit failure test name = dualradiomodule900mhzdataraten",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:error bit failure test name = dualradiomodule900mhzdataratenominal, status = etestreportingfailure, sender_node_id = dualradioground.#",
+      "occurrences": 3,
+      "first_seen": "2026-10-02",
+      "last_seen": "2026-10-15",
+      "root_cause_sample": "Error BIT failure test name = DualRadioModule900MhzDataRateNominal, status = eTestReportingFailure, sender_node_id = DualRadioGround.2",
+      "first_example": {
+        "run_date": "2026-10-02",
+        "build_number": "143.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6251_iteration_2_loss_of_power_and_data_on_an_esc_uplink",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36965252"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 3,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-080",
+      "label": "unexpectedcrewalertactive",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.unexpectedcrewalertactive: cas alert '' () was active but expected inactive",
+      "occurrences": 3,
+      "first_seen": "2026-10-01",
+      "last_seen": "2026-10-18",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.UnexpectedCrewAlertActive: CAS alert 'AirDataFault' (id=243) was active but expected inactive",
+      "first_example": {
+        "run_date": "2026-10-01",
+        "build_number": "1517.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8653_erroneous_angle_of_attack_noise_vsc3_160_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36949316"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 3,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 3,
+      "feature_tests": 2
+    },
+    {
+      "fm_id": "FM-084",
+      "label": "movementexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.interfaceexceptions.movementexception: land: error e_exception =",
+      "occurrences": 3,
+      "first_seen": "2026-10-15",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "sim_automation.exceptions.InterfaceExceptions.MovementException: Land: error e_exception =",
+      "first_example": {
+        "run_date": "2026-10-15",
+        "build_number": "1804.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6169_120knots_erroneous_remote_2c_lhi",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37257230"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 2,
+        "review": 1,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 3,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-087",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition vehiclesensorpressurealtitudechannel2faultisolationnominal active was not met for verificat",
+      "occurrences": 3,
+      "first_seen": "2026-09-29",
+      "last_seen": "2026-10-01",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition VehicleSensorPressureAltitudeChannel2FaultIsolationNominal active was not met for verification",
+      "first_example": {
+        "run_date": "2026-09-29",
+        "build_number": "27.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8649_60knots_vsc2_erroneous_angle_of_sideslip_bias",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL1_BDD/36887801"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 3,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 3,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-093",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition difference less than -# for # seconds was not met for verification",
+      "occurrences": 3,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-10-11",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition difference less than -0.2 for 2.0 seconds was not met for verification",
+      "first_example": {
+        "run_date": "2026-09-21",
+        "build_number": "9.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_38_claw_vertical_axis_command_blend_region",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyClawRbv_S4SYSV_38_CLAWVerticalAxisCommandBlendRegion/36696344"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 3,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 3,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-120",
+      "label": "signalsteadinessverificationerror",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.signalsteadinessverificationerror: failed to verify steadiness of the signal during time windows of #",
+      "occurrences": 3,
+      "first_seen": "2026-10-18",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.SignalSteadinessVerificationError: Failed to verify steadiness of the signal during time windows of 10.0",
+      "first_example": {
+        "run_date": "2026-10-18",
+        "build_number": "1961.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6328_iteration_1_loss_of_data_through_quadphy_3",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37310070"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 3,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 3,
+      "feature_tests": 3
+    },
+    {
+      "fm_id": "FM-133",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify eflightcontrollertelemetrydataxyzmessage.thrust1 less than or equal to #!",
+      "occurrences": 3,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-10-04",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eFlightControllerTelemetryDataXyzMessage.Thrust1 less than or equal to 2500!",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "6.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_12553_pfef_and_lift_effector_thrust_limiting",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyClawRbv_S4SYSV_12553_PFEFAndLift_EffectorThrustLimiting/36696207"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 3,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-143",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify einputsignalmanagementstatusmessage.echannel3signalhealthstatusstrings[] ==",
+      "occurrences": 3,
+      "first_seen": "2026-09-26",
+      "last_seen": "2026-10-11",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eInputSignalManagementStatusMessage.EChannel3SignalHealthStatusStrings[12] == eInvalidNotFailedNotOneOnOne!",
+      "first_example": {
+        "run_date": "2026-09-26",
+        "build_number": "1397.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8663_erroneous_imu_with_failed_gps_bias_vnc_3_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36840287"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 2,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-066",
+      "label": "retryerror[]",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:retryerror[]",
+      "occurrences": 2,
+      "first_seen": "2026-10-10",
+      "last_seen": "2026-10-10",
+      "root_cause_sample": "RetryError[<Future at 0x78a90f892ad0 state=finished raised ConnectionRefusedError>]",
+      "first_example": {
+        "run_date": "2026-10-10",
+        "build_number": "238.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6191_powered_network_uplink_configuration_verification",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/37143211"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 2,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-067",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition vehiclesensorcalibratedairspeedchannel2faultisolationnominal active was not met for verific",
+      "occurrences": 2,
+      "first_seen": "2026-10-10",
+      "last_seen": "2026-10-17",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition VehicleSensorCalibratedAirspeedChannel2FaultIsolationNominal active was not met for verification",
+      "first_example": {
+        "run_date": "2026-10-10",
+        "build_number": "236.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8656_erroneous_dynamic_pressure_noise_vsc2_60_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/37136871"
+      },
+      "labs": [
+        "critl",
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 2,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 2,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-096",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify eaircraftmodemessage.ecurrentaircraftmodestring equal to efly!",
+      "occurrences": 2,
+      "first_seen": "2026-10-04",
+      "last_seen": "2026-10-12",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eAircraftModeMessage.ECurrentAircraftModeString equal to eFly!",
+      "first_example": {
+        "run_date": "2026-10-04",
+        "build_number": "12.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_11791_aircraft_mode_availability",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyClawRbv_S4SYSV_11791AircraftModeAvailability/37006864"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 2,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 2,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-097",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify eprimaryflightinformationmessage.indicatedairspeed == #!",
+      "occurrences": 2,
+      "first_seen": "2026-10-04",
+      "last_seen": "2026-10-12",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify ePrimaryFlightInformationMessage.IndicatedAirspeed == 41.1556!",
+      "first_example": {
+        "run_date": "2026-10-04",
+        "build_number": "12.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_12508_propulsion_effector_position_limiting",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyClawRbv_S4SYSV_12508_PropulsionEffectorPositionLimiting/37006861"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 1,
+        "scaffolding": 1,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-127",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition primaryfilterrunning active was not met for verification",
+      "occurrences": 2,
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-09-23",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition PrimaryFilterRunning active was not met for verification",
+      "first_example": {
+        "run_date": "2026-09-23",
+        "build_number": "1286.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8667_erroneous_static_pressure_drift_gps_failed_vsc2_60_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36756579"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 1,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 2,
+      "feature_tests": 2
+    },
+    {
+      "fm_id": "FM-142",
+      "label": "setup-abort: no junit_results artifact () -- execution timeo",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:setup-abort: no junit_results artifact () -- execution timeout ()",
+      "occurrences": 2,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-10-10",
+      "root_cause_sample": "SETUP-ABORT: no junit_results artifact (build aborted before test execution) -- Execution timeout (new)",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "9",
+        "run_id": "build",
+        "test": "S4SYSV-8213 vnc2_0knots_erroneous_altitude_bias",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyFlightSensors_S4SYSV_8213vnc2_0knots_erroneous_altitude_bias/36696217"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 2,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-003",
+      "label": "esctelemetryunrecoverableexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:itl_launcher.core.exceptions.esctelemetryunrecoverableexception: esc position() # still not sending eprojectmonitorinformationmessage after rebooting the blue, ",
+      "occurrences": 1,
+      "first_seen": "2026-09-13",
+      "last_seen": "2026-09-13",
+      "root_cause_sample": "itl_launcher.core.exceptions.EscTelemetryUnrecoverableException: ESC position(s) 3 still not sending eProjectMonitorInformationMessage after rebooting the blue, green HRR(s); the reboot succeeded, so this points to an ESC or network fault. The lab has been shut down.",
+      "first_example": {
+        "run_date": "2026-09-13",
+        "build_number": "24.run_003",
+        "run_id": "run_003",
+        "test": "full_system_ci.no_reposition",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL2Nightly_FsciNightly_FSCI_BDD/36546545"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 1
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-005",
+      "label": "softkeylabelnotfoundkey1exception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:mission_display_decoder.softkey_exceptions.softkeylabelnotfoundkey1exception: computer-vision reports an empty label after retries",
+      "occurrences": 1,
+      "first_seen": "2026-09-16",
+      "last_seen": "2026-09-16",
+      "root_cause_sample": "mission_display_decoder.softkey_exceptions.SoftkeyLabelNotFoundKey1Exception: Computer-vision reports an empty label after retries",
+      "first_example": {
+        "run_date": "2026-09-16",
+        "build_number": "27.run_002",
+        "run_id": "run_002",
+        "test": "full_system_ci.no_reposition",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL2Nightly_FsciNightly_FSCI_BDD/36598487"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 1
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-013",
+      "label": "error bit failure test name = evcfanairtemperaturesensorchan",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:error bit failure test name = evcfanairtemperaturesensorchannel1communicationvalid, status = etestreportingfailure, sender_node_id = vehiclesensorcomputer.#",
+      "occurrences": 1,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-09-20",
+      "root_cause_sample": "Error BIT failure test name = EvcFanAirTemperatureSensorChannel1CommunicationValid, status = eTestReportingFailure, sender_node_id = VehicleSensorComputer.1",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "4.run_003",
+        "run_id": "run_003",
+        "test": "s4sysv_6443_120knots_rhi_directional_position_sensor_drift",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2PilotInceptors_S4SYSV_6443RHIDirectionalPositionSensorDrift/36703734"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-015",
+      "label": "hrr teardown failed: failed to set upload priority for hrr30",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:hrr teardown failed: failed to set upload priority for hrr307a: http # from https: - {}",
+      "occurrences": 1,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-09-20",
+      "root_cause_sample": "HRR teardown failed: Failed to set upload priority for hrr307a: HTTP 500 from https://highres-recorder-admin-basic-auth.labs.di.joby.aero/api/v1/configuration/priority?hn=hrr307a&sid=hrr-0000307a - {\"code\":500,\"description\":\"HTTPConnectionPool(host='api-tunnel.data-transfer', port=50307): Max retrie...",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "4.run_003",
+        "run_id": "run_003",
+        "test": "s4sysv_8664_vsc_loses_single_adm_with_failed_gps_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_8664_VSClosessingleADMwithFailedGPS/36697658"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-018",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition vehiclesensorstaticpressurechannel2faultisolationnominal active was not met for verificatio",
+      "occurrences": 1,
+      "first_seen": "2026-09-20",
+      "last_seen": "2026-09-20",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition VehicleSensorStaticPressureChannel2FaultIsolationNominal active was not met for verification",
+      "first_example": {
+        "run_date": "2026-09-20",
+        "build_number": "7.run_002",
+        "run_id": "run_002",
+        "test": "s4sysv_2898_erroneous_dynamic_pressure_drift_vsc2_60_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_2898ErroneousDynamicPressure_Drift/36703736"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-027",
+      "label": "failed to discover simulation usid: failed to extract usid f",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:failed to discover simulation usid: failed to extract usid from any packet",
+      "occurrences": 1,
+      "first_seen": "2026-09-22",
+      "last_seen": "2026-09-22",
+      "root_cause_sample": "Failed to discover simulation USID: Failed to extract USID from any packet",
+      "first_example": {
+        "run_date": "2026-09-22",
+        "build_number": "9.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8670_erroneous_magnetometer_noise_mag_a_vnc3_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36733401"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-028",
+      "label": "lab shutdown completed with errors (): stop simulations: err",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:lab shutdown completed with errors (): stop simulations: error: [] for request api='', data=none; clean simulations: error: received request, but the launcher i",
+      "occurrences": 1,
+      "first_seen": "2026-09-22",
+      "last_seen": "2026-09-22",
+      "root_cause_sample": "Lab shutdown completed with errors (all steps attempted): stop simulations: ERROR: ['MDC_1@10.1.187.67: sim application stop failed with message: Received /simulation/stop-async request, but the Launcher is currently changing configuration. Cancel the operation or wait for it to complete then resubm...",
+      "first_example": {
+        "run_date": "2026-09-22",
+        "build_number": "11.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8660_erroneous_static_pressure_freeze_vsc3_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36733439"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-034",
+      "label": "failed to refresh the containerized hrr priority: [] connect",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:failed to refresh the containerized hrr priority: [] connection refused",
+      "occurrences": 1,
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-09-23",
+      "root_cause_sample": "Failed to refresh the containerized HRR priority: [Errno 111] Connection refused",
+      "first_example": {
+        "run_date": "2026-09-23",
+        "build_number": "31",
+        "run_id": "build",
+        "test": "FSCI - BDD",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_SCITL2Nightly_FsciNightly_FSCI_BDD/36765731"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-035",
+      "label": "flightcomputer tuning parameters sent - failed after #.0s ()",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:flightcomputer tuning parameters sent - failed after #.0s ()",
+      "occurrences": 1,
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-09-23",
+      "root_cause_sample": "FlightComputer tuning parameters sent - FAILED after 0.0s (TuningParameterNotInDatabaseException: No tuning value was found with name: EF_WeightOnWheelsUseResolverInput and group: GeminiFlightControlAlgorithmS4_2p1TuningDatabase)",
+      "first_example": {
+        "run_date": "2026-09-23",
+        "build_number": "26",
+        "run_id": "build",
+        "test": "Simulator As A Service - SCITL 2 - BDD",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36758001"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-042",
+      "label": "error bit failure test name = batterythermalestimationnomina",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:error bit failure test name = batterythermalestimationnominal, status = etestreportingfailure, sender_node_id = batterymanagementsystem.#",
+      "occurrences": 1,
+      "first_seen": "2026-09-26",
+      "last_seen": "2026-09-26",
+      "root_cause_sample": "Error BIT failure test name = BatteryThermalEstimationNominal, status = eTestReportingFailure, sender_node_id = BatteryManagementSystem.3",
+      "first_example": {
+        "run_date": "2026-09-26",
+        "build_number": "3.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6253_iteration_1_loss_of_power_and_data_to_a_csi",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2PoweredNetworkFmet_S4SYSV_6253_LossofpoweranddatatoaCSI/36846810"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-044",
+      "label": "unloadpluginrequestfailedexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:fsdr_plugin_client.plugin_manager.exceptions.unloadpluginrequestfailedexception: failed to unload plugin: <_inactiverpcerror of rpc that terminated with:",
+      "occurrences": 1,
+      "first_seen": "2026-09-27",
+      "last_seen": "2026-09-27",
+      "root_cause_sample": "fsdr_plugin_client.plugin_manager.exceptions.UnloadPluginRequestFailedException: Failed to unload plugin: <_InactiveRpcError of RPC that terminated with:",
+      "first_example": {
+        "run_date": "2026-09-27",
+        "build_number": "3.run_002",
+        "run_id": "run_002",
+        "test": "s4sysv_6283_iteration_2_loss_of_power_on_an_esc_uplink",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2PoweredNetworkFmet_S4SYSV_6283_LossofpoweronanESCuplink/36846827"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 1,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-060",
+      "label": "vehiclemonitorexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.simpositionmonitorexceptions.vehiclemonitorexception: linearaccelerationbodyz value # outside of bounds []",
+      "occurrences": 1,
+      "first_seen": "2026-10-03",
+      "last_seen": "2026-10-03",
+      "root_cause_sample": "sim_automation.exceptions.SimPositionMonitorExceptions.VehicleMonitorException: LinearAccelerationBodyZ value 31.855422973632812 outside of bounds [-17.0, 17.0]",
+      "first_example": {
+        "run_date": "2026-10-03",
+        "build_number": "163.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6331_iteration_2_loss_of_data_through_quadphy_4",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36965295"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-061",
+      "label": "aircraftmodefailedtocue",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.interfaceexceptions.aircraftmodefailedtocue: failed to cue aircraft mode efly. current cued aircraft mode: {}",
+      "occurrences": 1,
+      "first_seen": "2026-10-03",
+      "last_seen": "2026-10-03",
+      "root_cause_sample": "sim_automation.exceptions.InterfaceExceptions.AircraftModeFailedToCue: Failed to cue aircraft mode eFly. Current cued aircraft mode: {0: 'eNone', 2: 'eNone', 1: 'eNone'}",
+      "first_example": {
+        "run_date": "2026-10-03",
+        "build_number": "191.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6921_esc_network_configuration",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/36995501"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 1,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-070",
+      "label": "failed to set upload priority for hrr298a: http # from https",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:failed to set upload priority for hrr298a: http # from https: - {}; failed to set upload priority for hrr306a: http # from https: - {}; failed to set upload pri",
+      "occurrences": 1,
+      "first_seen": "2026-10-11",
+      "last_seen": "2026-10-11",
+      "root_cause_sample": "Failed to set upload priority for hrr298a: HTTP 500 from https://highres-recorder-admin-basic-auth.labs.di.joby.aero/api/v1/configuration/priority?hn=hrr298a&sid=hrr-0000298a - {\"code\":500,\"description\":\"HTTPConnectionPool(host='api-tunnel.data-transfer', port=50298): Max retries exceeded with url: ...",
+      "first_example": {
+        "run_date": "2026-10-11",
+        "build_number": "4.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6455_0knots_rhi_lateral_position_sensor_bias",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2PilotInceptors_S4SYSV_6455RHILateralPositionSensorBias/37163535"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-071",
+      "label": "error bit failure test name = vscposition1communicationnomin",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:error bit failure test name = vscposition1communicationnominal, status = etestreportingfailure, sender_node_id = environmentalcontrolcomputer.#",
+      "occurrences": 1,
+      "first_seen": "2026-10-11",
+      "last_seen": "2026-10-11",
+      "root_cause_sample": "Error BIT failure test name = VscPosition1CommunicationNominal, status = eTestReportingFailure, sender_node_id = EnvironmentalControlComputer.1",
+      "first_example": {
+        "run_date": "2026-10-11",
+        "build_number": "5.run_003",
+        "run_id": "run_003",
+        "test": "s4sysv_8659_erroneous_static_pressure_noise_vsc3_realistic_case_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2FlightSensors_S4SYSV_8659_ErroneousStaticPressure_Noise/37163583"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-073",
+      "label": "notfoundbit",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.bitmonitorexceptions.notfoundbit: bit vehiclesensorangleofsideslip1comparisonnominal from test set cvehiclesensorcontinuousismcommonal",
+      "occurrences": 1,
+      "first_seen": "2026-10-15",
+      "last_seen": "2026-10-15",
+      "root_cause_sample": "sim_automation.exceptions.BitMonitorExceptions.NotFoundBIT: BIT VehicleSensorAngleOfSideSlip1ComparisonNominal from test set CVehicleSensorContinuousIsmCommonAlgorithm was not found in master test set",
+      "first_example": {
+        "run_date": "2026-10-15",
+        "build_number": "289.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8651_erroneous_angle_of_sideslip_freeze_vsc1_50_erroneous_angle_of_sideslip_freeze",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/37244718"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-074",
+      "label": "notfoundbit",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.bitmonitorexceptions.notfoundbit: bit vehiclesensorangleofsideslip2comparisonnominal from test set cvehiclesensorcontinuousismcommonal",
+      "occurrences": 1,
+      "first_seen": "2026-10-15",
+      "last_seen": "2026-10-15",
+      "root_cause_sample": "sim_automation.exceptions.BitMonitorExceptions.NotFoundBIT: BIT VehicleSensorAngleOfSideSlip2ComparisonNominal from test set CVehicleSensorContinuousIsmCommonAlgorithm was not found in master test set",
+      "first_example": {
+        "run_date": "2026-10-15",
+        "build_number": "290.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8651_erroneous_angle_of_sideslip_freeze_vsc2_60_erroneous_angle_of_sideslip_freeze",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/37244772"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-075",
+      "label": "notfoundbit",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.bitmonitorexceptions.notfoundbit: bit vehiclesensorangleofsideslip3comparisonnominal from test set cvehiclesensorcontinuousismcommonal",
+      "occurrences": 1,
+      "first_seen": "2026-10-15",
+      "last_seen": "2026-10-15",
+      "root_cause_sample": "sim_automation.exceptions.BitMonitorExceptions.NotFoundBIT: BIT VehicleSensorAngleOfSideSlip3ComparisonNominal from test set CVehicleSensorContinuousIsmCommonAlgorithm was not found in master test set",
+      "first_example": {
+        "run_date": "2026-10-15",
+        "build_number": "291.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8651_erroneous_angle_of_sideslip_freeze_vsc3_120_erroneous_angle_of_sideslip_freeze",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/37244786"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-076",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify eesclruportnetworkphystatusmessage.copperphyhaslink == true!",
+      "occurrences": 1,
+      "first_seen": "2026-10-15",
+      "last_seen": "2026-10-15",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eEscLruPortNetworkPhyStatusMessage.CopperPhyHasLink == True!",
+      "first_example": {
+        "run_date": "2026-10-15",
+        "build_number": "281.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_5437_iteration_3_dark_bcdm_due_to_loss_of_redundant_podl_power_and_data_inputs",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/37243100"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 1,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-078",
+      "label": "attitudevaluenotreached",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.attitudevaluenotreached: attitude true heading did not reach the expected value -# degrees after # seconds. current value is",
+      "occurrences": 1,
+      "first_seen": "2026-10-16",
+      "last_seen": "2026-10-16",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.AttitudeValueNotReached: Attitude true heading did not reach the expected value -90.0 degrees after 100.0 seconds. Current value is -0.007499638944864273.",
+      "first_example": {
+        "run_date": "2026-10-16",
+        "build_number": "331.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6276_iteration_3_loss_of_data_to_a_quad_inverter",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL2_BDD/37274326"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 1,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-085",
+      "label": "notfoundbit",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.bitmonitorexceptions.notfoundbit: bit vehiclesensorstaticpressurechannel3communicationvalid from test set cvehiclesensorcontinuousismc",
+      "occurrences": 1,
+      "first_seen": "2026-10-20",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "sim_automation.exceptions.BitMonitorExceptions.NotFoundBIT: BIT VehicleSensorStaticPressureChannel3CommunicationValid from test set CVehicleSensorContinuousIsmCommonAlgorithm was not found in master test set",
+      "first_example": {
+        "run_date": "2026-10-20",
+        "build_number": "449.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_3003_vsc3_120knots_vsc_loses_adm_input",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL1_BDD/37348303"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-086",
+      "label": "notfoundbit",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.bitmonitorexceptions.notfoundbit: bit vehiclesensorstaticpressurechannel2communicationvalid from test set cvehiclesensorcontinuousismc",
+      "occurrences": 1,
+      "first_seen": "2026-09-30",
+      "last_seen": "2026-09-30",
+      "root_cause_sample": "sim_automation.exceptions.BitMonitorExceptions.NotFoundBIT: BIT VehicleSensorStaticPressureChannel2CommunicationValid from test set CVehicleSensorContinuousIsmCommonAlgorithm was not found in master test set",
+      "first_example": {
+        "run_date": "2026-09-30",
+        "build_number": "64.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_3003_vsc2_60knots_vsc_loses_adm_input",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL1_BDD/36916338"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-091",
+      "label": "[] hrr:#.# - command '' failed:",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:[] hrr:#.# - command '' failed:",
+      "occurrences": 1,
+      "first_seen": "2026-10-09",
+      "last_seen": "2026-10-09",
+      "root_cause_sample": "[FAIL] hrr:192.168.145.160 - Command \"sshpass -e ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no -o StrictHostKeyChecking=accept-new hrr@192.168.145.160 kubectl -n joby-data-relay rollout status Deployment/data-relay\" failed:",
+      "first_example": {
+        "run_date": "2026-10-09",
+        "build_number": "16",
+        "run_id": "build",
+        "test": "Provision SCITL 1 nightly candidate",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_ProvisionSCITL1nightlycandidate/37143620"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-094",
+      "label": "httpsconnectionpool(): max retries exceeded with url: ()))",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:httpsconnectionpool(): max retries exceeded with url: ()))",
+      "occurrences": 1,
+      "first_seen": "2026-10-12",
+      "last_seen": "2026-10-12",
+      "root_cause_sample": "HTTPSConnectionPool(host='10.29.96.3', port=443): Max retries exceeded with url: /rest/v5/cli (Caused by SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:1006)')))",
+      "first_example": {
+        "run_date": "2026-10-12",
+        "build_number": "13.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6452_120knots_rhi_lateral_position_sensor_noise",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyPilotInceptors_S4SYSV_6452120knots_rhi_lateral_position_sensor_noise/37169427"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-095",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition lowvoltageuplinkpowersupplynominal active was not met for verification",
+      "occurrences": 1,
+      "first_seen": "2026-10-12",
+      "last_seen": "2026-10-12",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition LowVoltageUplinkPowerSupplyNominal active was not met for verification",
+      "first_example": {
+        "run_date": "2026-10-12",
+        "build_number": "1717.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6191_powered_network_uplink_configuration_verification",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37183377"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-100",
+      "label": "simulations configured - failed after #.4s ()",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:simulations configured - failed after #.4s ()",
+      "occurrences": 1,
+      "first_seen": "2026-10-14",
+      "last_seen": "2026-10-14",
+      "root_cause_sample": "Simulations configured - FAILED after 0.4s (LauncherApiError: ERROR: [\"MDC_2@10.1.186.68: simulation configuration failed with message: Network assignment errors should be corrected prior to configuring: ['Network FlightCriticalNetworkBlue is connected to interface enp3s0f0 which is DOWN!']\"] for re...",
+      "first_example": {
+        "run_date": "2026-10-14",
+        "build_number": "10",
+        "run_id": "build",
+        "test": "Provision SCITL 1 nightly candidate",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Sandbox_LauraFirta_TestAutomation_ProvisionSCITL1nightlycandidate/37240940"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-101",
+      "label": "devicepositionnotfounderror",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:itl_launcher.configs.exceptions.devicepositionnotfounderror: device '' found in podlswitch_1, but no match for position ''.",
+      "occurrences": 1,
+      "first_seen": "2026-10-14",
+      "last_seen": "2026-10-14",
+      "root_cause_sample": "itl_launcher.configs.exceptions.DevicePositionNotFoundError: Device 'VehicleSensorComputer' found in PodlSwitch_1, but no match for position '3'.",
+      "first_example": {
+        "run_date": "2026-10-14",
+        "build_number": "1772.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6256_iteration_1_loss_of_power_and_data_to_a_vsc",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37219904"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-107",
+      "label": "setup-abort: no junit_results artifact () -- canceled ()) ()",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:setup-abort: no junit_results artifact () -- canceled ()) (); retry attempt #",
+      "occurrences": 1,
+      "first_seen": "2026-10-17",
+      "last_seen": "2026-10-17",
+      "root_cause_sample": "SETUP-ABORT: no junit_results artifact (build aborted before test execution) -- Canceled (Exit code 143 (Step: Run Flight Script with Joby Maestro (Command Line)) (new); retry attempt 1/3)",
+      "first_example": {
+        "run_date": "2026-10-17",
+        "build_number": "1877",
+        "run_id": "build",
+        "test": "Simulator As A Service - CRITL 1 - BDD",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37304684"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-108",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition avro_value == true for at least # seconds () was not met for verification",
+      "occurrences": 1,
+      "first_seen": "2026-10-17",
+      "last_seen": "2026-10-17",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition avro_value == True for at least 10.0 seconds (actual duration: 0 seconds) was not met for verification",
+      "first_example": {
+        "run_date": "2026-10-17",
+        "build_number": "1884.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6330_iteration_2_loss_of_data_through_quadphy_5",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37301482"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-110",
+      "label": "podl controller remote request 0c2edd621acf468eb38d27edab420",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:podl controller remote request 0c2edd621acf468eb38d27edab420c45 failed (): [] request=0c2edd621acf468eb38d27edab420c45 pid=# utc=#-#-19t22:#:#.2315046z phase=st",
+      "occurrences": 1,
+      "first_seen": "2026-10-19",
+      "last_seen": "2026-10-19",
+      "root_cause_sample": "PoDL controller REMOTE request 0c2edd621acf468eb38d27edab420c45 failed (exit 1): [PoDL phase] request=0c2edd621acf468eb38d27edab420c45 pid=3160 utc=2026-10-19T22:54:36.2315046Z phase=stdin.read.begin",
+      "first_example": {
+        "run_date": "2026-10-19",
+        "build_number": "1974.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6283_iteration_1_loss_of_power_on_an_esc_uplink",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37312488"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-111",
+      "label": "podl controller remote request c682f4f75c674d148070a2f4486d5",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:podl controller remote request c682f4f75c674d148070a2f4486d5659 failed (): [] request=c682f4f75c674d148070a2f4486d5659 pid=# utc=#-#-19t22:#:#.7659821z phase=st",
+      "occurrences": 1,
+      "first_seen": "2026-10-19",
+      "last_seen": "2026-10-19",
+      "root_cause_sample": "PoDL controller REMOTE request c682f4f75c674d148070a2f4486d5659 failed (exit 1): [PoDL phase] request=c682f4f75c674d148070a2f4486d5659 pid=3264 utc=2026-10-19T22:51:09.7659821Z phase=stdin.read.begin",
+      "first_example": {
+        "run_date": "2026-10-19",
+        "build_number": "1972.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6283_iteration_3_loss_of_power_on_an_esc_uplink",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37312490"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-112",
+      "label": "podl controller remote request db1bb565a60f4db8bb37fde1d467b",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:podl controller remote request db1bb565a60f4db8bb37fde1d467ba3d failed (): [] request=db1bb565a60f4db8bb37fde1d467ba3d pid=# utc=#-#-19t22:#:#.8045488z phase=st",
+      "occurrences": 1,
+      "first_seen": "2026-10-19",
+      "last_seen": "2026-10-19",
+      "root_cause_sample": "PoDL controller REMOTE request db1bb565a60f4db8bb37fde1d467ba3d failed (exit 1): [PoDL phase] request=db1bb565a60f4db8bb37fde1d467ba3d pid=68084 utc=2026-10-19T22:52:50.8045488Z phase=stdin.read.begin",
+      "first_example": {
+        "run_date": "2026-10-19",
+        "build_number": "1973.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6283_iteration_2_loss_of_power_on_an_esc_uplink",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37312489"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-115",
+      "label": "readtimeout",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:requests.exceptions.readtimeout: httpsconnectionpool(): read timed out. ()",
+      "occurrences": 1,
+      "first_seen": "2026-10-19",
+      "last_seen": "2026-10-19",
+      "root_cause_sample": "requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='schema.az.joby.aero', port=443): Read timed out. (read timeout=10)",
+      "first_example": {
+        "run_date": "2026-10-19",
+        "build_number": "3.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6251_iteration_3_loss_of_power_and_data_on_an_esc_uplink",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyPoweredNetworkFmet_S4SYSV_6251_LossofpoweranddataonanESCuplink/37312384"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-116",
+      "label": "failed to set upload priority for hrr298a: http # from https",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:failed to set upload priority for hrr298a: http # from https: - {",
+      "occurrences": 1,
+      "first_seen": "2026-10-20",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "Failed to set upload priority for hrr298a: HTTP 500 from https://highres-recorder-admin-basic-auth.labs.di.joby.aero/api/v1/configuration/priority?hn=hrr298a&sid=hrr-0000298a - {",
+      "first_example": {
+        "run_date": "2026-10-20",
+        "build_number": "5.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6281_iteration_1_loss_of_power_to_a_csi",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_SCITL2_Scitl2PoweredNetworkFmet_S4SYSV_6281_LossofpowertoaCSI/37346696"
+      },
+      "labs": [
+        "scitl2"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-117",
+      "label": "podl controller remote request 7028f975f368476cb9d7e363d3b5a",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:podl controller remote request 7028f975f368476cb9d7e363d3b5a1a7 was not confirmed: could not read current state; pixel () matches neither color. aborting rather",
+      "occurrences": 1,
+      "first_seen": "2026-10-20",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "PoDL controller REMOTE request 7028f975f368476cb9d7e363d3b5a1a7 was not confirmed: could not read current state; pixel (255, 255, 255) matches neither color. Aborting rather than clicking blindly.; state_after=None. Bring-up stopped.",
+      "first_example": {
+        "run_date": "2026-10-20",
+        "build_number": "1981.run_001",
+        "run_id": "run_001",
+        "test": "v4_short_test",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37347760"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-118",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition primaryfiltermagneticmeasurementnominal active was not met for verification",
+      "occurrences": 1,
+      "first_seen": "2026-10-20",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition PrimaryFilterMagneticMeasurementNominal active was not met for verification",
+      "first_example": {
+        "run_date": "2026-10-20",
+        "build_number": "12.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6934_common_mode_magnetometer_failure",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyFlightSensorsRbv_S4SYSV_6934CommonModeMagnetometerFailure/37312461"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-119",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition vehiclesensorpressurealtitudechannel1faultisolationnominal active was not met for verificat",
+      "occurrences": 1,
+      "first_seen": "2026-10-20",
+      "last_seen": "2026-10-20",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition VehicleSensorPressureAltitudeChannel1FaultIsolationNominal active was not met for verification",
+      "first_example": {
+        "run_date": "2026-10-20",
+        "build_number": "430.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8649_160knots_vsc1_erroneous_angle_of_sideslip_bias",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL1_BDD/37333130"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-123",
+      "label": "simulations configured - failed after #.3s ()",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:simulations configured - failed after #.3s ()",
+      "occurrences": 1,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "root_cause_sample": "Simulations configured - FAILED after 0.3s (LauncherApiError: ERROR: [\"MDC_2@10.1.186.68: simulation configuration failed with message: Network assignment errors should be corrected prior to configuring: ['Network FlightCriticalNetworkBlue is connected to interface enp3s0f0 which is DOWN!']\"] for re...",
+      "first_example": {
+        "run_date": "2026-09-15",
+        "build_number": "6",
+        "run_id": "build",
+        "test": "Provision SCITL 1 with custom tag",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Sandbox_LauraFirta_TestAutomation_ProvisionSCITL1withcustomtag/36584824"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-125",
+      "label": "invalidcollectionname",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.invalidcollectionname: message combination not found: eesclruportnetworkphystatusmessage.all.podlswitch.#",
+      "occurrences": 1,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-09-21",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.InvalidCollectionName: Message/field combination not found: eEscLruPortNetworkPhyStatusMessage.All.PodlSwitch.6",
+      "first_example": {
+        "run_date": "2026-09-21",
+        "build_number": "1256.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_9744_iteration_1_loss_of_data_on_esc_uplink",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36722613"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 1,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-126",
+      "label": "runtimeerror: failed to send esc control cmessages via maint",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:runtimeerror: failed to send esc control cmessages via maintenance container: maintenance api call to http: did not complete (): httpconnectionpool(): read time",
+      "occurrences": 1,
+      "first_seen": "2026-09-22",
+      "last_seen": "2026-09-22",
+      "root_cause_sample": "RuntimeError: Failed to send ESC control CMessages via maintenance container: Maintenance API call to http://10.29.96.202:8202/send_esc_control_cmessage did not complete (not retried, it may still be running): HTTPConnectionPool(host='10.29.96.202', port=8202): Read timed out. (read timeout=30)",
+      "first_example": {
+        "run_date": "2026-09-22",
+        "build_number": "1264.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_9744_iteration_2_loss_of_data_on_esc_uplink",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36734714"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 1,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-128",
+      "label": "not all emulated components are online. missing components:",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:not all emulated components are online. missing components: []",
+      "occurrences": 1,
+      "first_seen": "2026-09-24",
+      "last_seen": "2026-09-24",
+      "root_cause_sample": "Not all emulated components are online. Missing components: ['192.168.200.10', '192.168.200.11', '192.168.200.12', '192.168.200.13', '192.168.200.35', '192.168.200.36', '192.168.200.37', '192.168.200.38', '192.168.200.39', '192.168.200.40', '192.168.200.41', '192.168.200.42', '192.168.200.43', '192....",
+      "first_example": {
+        "run_date": "2026-09-24",
+        "build_number": "1349.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_3672_iteration_1_dark_fcc_due_to_loss_of_redundant_podl_power_and_data_inputs",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36797799"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-129",
+      "label": "setup-abort: no junit_results artifact () -- execution timeo",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:setup-abort: no junit_results artifact () -- execution timeout",
+      "occurrences": 1,
+      "first_seen": "2026-09-26",
+      "last_seen": "2026-09-26",
+      "root_cause_sample": "SETUP-ABORT: no junit_results artifact (build aborted before test execution) -- Execution timeout",
+      "first_example": {
+        "run_date": "2026-09-26",
+        "build_number": "10",
+        "run_id": "build",
+        "test": "S4SYSV-8213 vnc2_0knots_erroneous_altitude_bias",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyFlightSensors_S4SYSV_8213vnc2_0knots_erroneous_altitude_bias/36854879"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-130",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition vehiclesensorstaticpressurechannel1faultisolationnominal active was not met for verificatio",
+      "occurrences": 1,
+      "first_seen": "2026-09-29",
+      "last_seen": "2026-09-29",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition VehicleSensorStaticPressureChannel1FaultIsolationNominal active was not met for verification",
+      "first_example": {
+        "run_date": "2026-09-29",
+        "build_number": "1.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_2898_erroneous_dynamic_pressure_drift_vsc1_35_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_SCITL1_BDD/36883416"
+      },
+      "labs": [
+        "scitl1"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-131",
+      "label": "vehiclemonitorexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.simpositionmonitorexceptions.vehiclemonitorexception: linearaccelerationbodyy value # outside of bounds []",
+      "occurrences": 1,
+      "first_seen": "2026-09-29",
+      "last_seen": "2026-09-29",
+      "root_cause_sample": "sim_automation.exceptions.SimPositionMonitorExceptions.VehicleMonitorException: LinearAccelerationBodyY value 15.582558631896973 outside of bounds [-9.8066, 9.8066]",
+      "first_example": {
+        "run_date": "2026-09-29",
+        "build_number": "1421.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_4153_claw_bank_angle_hold",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/36887514"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 1,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-132",
+      "label": "cannotverifycondition",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.cannotverifycondition: condition avro_value == evalidnotfailednotoneonone at least once () was not met for verification",
+      "occurrences": 1,
+      "first_seen": "2026-10-03",
+      "last_seen": "2026-10-03",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.CannotVerifyCondition: Condition avro_value == eValidNotFailedNotOneOnOne at least once (found in 0 records) was not met for verification",
+      "first_example": {
+        "run_date": "2026-10-03",
+        "build_number": "11.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6173_vsc3_120knots_erroneous_inceptor_inputs_to_vsc",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyPilotInceptors_S4SYSV_6173vsc3_120knots_erroneous_inceptor_inputs_to_vsc/37006692"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-134",
+      "label": "attitudevaluenotreached",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:bdd_scripted_flight.core.exceptions.attitudevaluenotreached: attitude roll did not reach the expected value # degrees after # seconds. current value is #.",
+      "occurrences": 1,
+      "first_seen": "2026-10-05",
+      "last_seen": "2026-10-05",
+      "root_cause_sample": "bdd_scripted_flight.core.exceptions.AttitudeValueNotReached: Attitude roll did not reach the expected value 0.0 degrees after 60.0 seconds. Current value is 0.3273002803325653.",
+      "first_example": {
+        "run_date": "2026-10-05",
+        "build_number": "9.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_4152_claw_bank_angle_limit",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyClawRbv_S4SYSV_4152_CLAWBankAngleLimit/37006900"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 1,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-135",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify eselectedaileronfeedbackmessage.actuatorcontrolpositionsensor == #!",
+      "occurrences": 1,
+      "first_seen": "2026-10-05",
+      "last_seen": "2026-10-05",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eSelectedAileronFeedbackMessage.ActuatorControlPositionSensor == 0.524!",
+      "first_example": {
+        "run_date": "2026-10-05",
+        "build_number": "12.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_12531_automatic_speed_limiting",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyClawRbv_S4SYSV_12531_AutomaticSpeedLimiting/37006890"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-136",
+      "label": "vehiclemonitorexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.simpositionmonitorexceptions.vehiclemonitorexception: roll value # outside of bounds []",
+      "occurrences": 1,
+      "first_seen": "2026-10-05",
+      "last_seen": "2026-10-05",
+      "root_cause_sample": "sim_automation.exceptions.SimPositionMonitorExceptions.VehicleMonitorException: Roll value 1.7900315523147583 outside of bounds [-1.0471975511965976, 1.0471975511965976]",
+      "first_example": {
+        "run_date": "2026-10-05",
+        "build_number": "1599.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_8673_erroneous_vnc_gps_and_imu_data_bias_vnc1_0_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37021062"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 1,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-137",
+      "label": "vehiclemonitorexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.simpositionmonitorexceptions.vehiclemonitorexception: pitch value -# outside of bounds []",
+      "occurrences": 1,
+      "first_seen": "2026-10-06",
+      "last_seen": "2026-10-06",
+      "root_cause_sample": "sim_automation.exceptions.SimPositionMonitorExceptions.VehicleMonitorException: Pitch value -0.7217512130737305 outside of bounds [-0.6981317007977318, 0.6981317007977318]",
+      "first_example": {
+        "run_date": "2026-10-06",
+        "build_number": "1604.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_7062_claw_effector_position_and_torque_limits",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37044844"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 1,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-138",
+      "label": "inverter faults checked and cleared - failed after #.7s ()",
+      "category": "INFRA_SETUP",
+      "signature": "INFRA_SETUP:inverter faults checked and cleared - failed after #.7s ()",
+      "occurrences": 1,
+      "first_seen": "2026-10-08",
+      "last_seen": "2026-10-08",
+      "root_cause_sample": "Inverter faults checked and cleared - FAILED after 344.7s (InverterDriveStateFaultException: Stations still faulted after 7 bounce attempts: QI=['3A'], CSI=[], ACT node IDs=[])",
+      "first_example": {
+        "run_date": "2026-10-08",
+        "build_number": "12",
+        "run_id": "build",
+        "test": "S4SYSV-8671 erroneous_imu_bias_120_knots",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_TestAutomation_IntegrationLabsNightlyTests_CRITL_WeeklyFlightSensors_S4SYSV_8671erroneous_imu_bias_120_knots/37108998"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 0,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 1,
+        "unclassified": 0
+      },
+      "feature_fails": 0,
+      "feature_tests": 0
+    },
+    {
+      "fm_id": "FM-140",
+      "label": "verifycmessageexception",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:sim_automation.exceptions.helperexceptions.verifycmessageexception: failed to verify eescequipmentportpowerstatusmessage.outputvoltage == #!",
+      "occurrences": 1,
+      "first_seen": "2026-10-08",
+      "last_seen": "2026-10-08",
+      "root_cause_sample": "sim_automation.exceptions.HelperExceptions.VerifyCmessageException: Failed to verify eEscEquipmentPortPowerStatusMessage.OutputVoltage == 60!",
+      "first_example": {
+        "run_date": "2026-10-08",
+        "build_number": "1681.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6191_powered_network_uplink_configuration_verification",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37117794"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    },
+    {
+      "fm_id": "FM-141",
+      "label": "valueerror: node with category '' and position '' not found",
+      "category": "TEST_FAILURE",
+      "signature": "TEST_FAILURE:valueerror: node with category '' and position '' not found for usi: e0d3a235d17ecbf2",
+      "occurrences": 1,
+      "first_seen": "2026-10-09",
+      "last_seen": "2026-10-09",
+      "root_cause_sample": "ValueError: Node with category 'PodlSwitch' and position '<controller_uplink>' not found for USI: e0d3a235d17ecbf2",
+      "first_example": {
+        "run_date": "2026-10-09",
+        "build_number": "1686.run_001",
+        "run_id": "run_001",
+        "test": "s4sysv_6191_powered_network_uplink_configuration_verification",
+        "build_url": "https://teamcity.na.joby.aero/buildConfiguration/Joby_Joby_SimulatorAsAService_CRITL1_BDD/37129172"
+      },
+      "labs": [
+        "critl"
+      ],
+      "class_breakdown": {
+        "critical": 1,
+        "review": 0,
+        "scaffolding": 0,
+        "excluded": 0,
+        "unclassified": 0
+      },
+      "feature_fails": 1,
+      "feature_tests": 1
+    }
+  ]
+}

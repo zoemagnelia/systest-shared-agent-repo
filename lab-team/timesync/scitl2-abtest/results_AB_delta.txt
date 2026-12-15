@@ -1,0 +1,15 @@
+SCITL2 timesync A/B delta (B post-build minus A pre-build), ref VNC1, 100 kHz / 500 pulses
+B build = TeamCity 36583728 (AllZynq2p1/purple_rain) to emulators; A baseline = tag s4tc-v4-b147
+
+LRU      A_mean   B_mean   d_mean    A_std  B_std
+VNC2     +15.00   +9.02    -5.98     21.79  20.83
+VNC3      -4.50   -6.94    -2.44     10.62  10.83
+BCDM1    -26.02  -29.86    -3.84      8.15   7.89
+BCDM2    -20.02  -29.28    -9.26      8.31   9.79
+BCDM3    -10.84  -10.70    +0.14      9.64  10.28
+BCDM4     -9.42  -10.66    -1.24     11.13  10.34
+(VNC1 = reference = 0)
+
+worst-case per-pulse spread:  A 44.5/100    B 44.5/100  (mean/max us) -- unchanged
+LRU-to-LRU mean-offset span:  A 41.0 us     B 38.9 us
+Movers of note: VNC2 -6 us (toward ref), BCDM2 -9.3 us (more leading). Jitter ~flat.

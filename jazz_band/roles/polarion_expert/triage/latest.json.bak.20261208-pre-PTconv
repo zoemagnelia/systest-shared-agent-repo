@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-12-08T20:17:01Z",
+  "generatedBy": "Duke Ellington (polarion_expert)",
+  "testRun": {
+    "id": "Test Run 19",
+    "project": "S4SYSV",
+    "name": "v3.13.02 Core Regression"
+  },
+  "agents": [
+    {
+      "agent": "motor_expert",
+      "alias": "Cory Wong",
+      "dispatched": 2,
+      "reviewed": 2,
+      "summary": "TR19 pre-verdict (times PT): 3103 consistent (e3; MAC unconfirmed; uncommanded HV collapse 16:43:08). 4005 partly consistent; recording ends 17:34:24.7 PT, tail to 17:41:52 never captured -- needs test team input.",
+      "findings": [
+        {
+          "case": "S4SYSV-3103",
+          "title": "Tilt Actuator Jam",
+          "verdict": "",
+          "consistent": true,
+          "issue": "PRE-VERDICT. Times PT (12-07). Jammed station e3; matches 11-24 e3 ref. Tilt CRM 2->94 in ~0.49 s; TiltCommandResponseMonitorFault3 16:41:36.374 on all 3 FCCs (~10 deg >6); e3A/B 200->227 at 16:41:36.375/.377; torque->0 e3+e5 within ~1 s; VP 200 all 12 lanes; Shutdown Inhibit TRUE e1/e2/e4/e6 from ~16:41:45; CAS Tilt3Fail 16:41:38.407. NOT confirmed: MAC 101-103 (MotorCondition1-6 NULL). UNEXPLAINED: 16:43:08-09 HV collapse on 11/12 QIs (1003, Batt1Fail, dark to ~16:50), not commanded (teardown 16:48:21). Source: Databricks main.hrr 155a/156a + main.system_test.command_log.",
+          "lab": "ITL",
+          "window": "2026-12-07 16:36:13 -> 16:43:41 PT"
+        },
+        {
+          "case": "S4SYSV-4005",
+          "title": "Loss of Battery 4",
+          "verdict": "",
+          "consistent": false,
+          "issue": "PRE-VERDICT, PARTIAL. Times PT (12-07). Matches 11-25 Batt4 ref. Precursor SwitchFailG2/G3 17:29:57.96, G1 17:30:01.96. Prop 1B/3B/6A 1003 at 17:30:42.92-.98 (~399 V); peers 200 until 17:34:18; Shutdown Inhibit on 9 QIs from ~17:31; CAS Batt4Fail 17:30:43.96, Batt4Fire 17:30:51.96. Surfaces R1/R4/A4 eIdle 17:32:03.151 (float, likely OK). DEVIATION: tilt/VP/pump-fan 1B/3B/6A -> 1004 at 17:32:03.19-.35 on 574-722 V spike (not UV). 5-min cruise NOT met (~3.6 min). UNEXPLAINED: 17:34:18 peer 1A/3A/6B 1003 (~386 V), Batt2Fail + FCS/nav/inceptor/air-data CAS cascade 17:34:22. DATA GAP: 155a/156a end 17:34:24.7; 93a CAS gap 17:34:24-17:45:15; 1125e/f no rows; no lab command 17:17:55-17:43:08 -> uncommanded, inferred ITL-wide recording loss. NOT checkable: MAC 17, torque err, SS error; pump-fan 366.7 units unconfirmed. NEEDS test team.",
+          "lab": "ITL",
+          "window": "2026-12-07 17:26:15 -> 17:41:52 PT (recorded data ends 17:34:24.7)"
+        }
+      ]
+    },
+    {
+      "agent": "power_network_expert",
+      "alias": "Herbie Hancock",
+      "dispatched": 0,
+      "reviewed": 0,
+      "summary": "TR19: no powered-network cases among the run's started records.",
+      "findings": []
+    }
+  ],
+  "unassigned": [
+    {
+      "case": "S4SYSV-6931",
+      "title": "ITL Nominal Flight 160 Knots",
+      "subsystem": "IFPCS SLR",
+      "suggestedOwner": "IFPCS/flight-controls SME (none mapped); Cory as partial cover for effector data"
+    }
+  ],
+  "timeZone": "Case times in PT (PST = UTC-8), 2026-12-07 PT; generatedAt is UTC"
+}

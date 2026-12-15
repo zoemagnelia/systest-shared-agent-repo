@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "gateway": {
+      "type": "http",
+      "url": "https://mcp-gateway.sw.az.joby.aero/mcp",
+      "headers": {
+        "Authorization": "Bearer <REDACTED>"
+      }
+    }
+  }
+}

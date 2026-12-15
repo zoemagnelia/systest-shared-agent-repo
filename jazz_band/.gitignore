@@ -1,0 +1,6 @@
+.mcp.json
+*.credentials*
+pat.txt
+__pycache__/
+*.pyc
+.git/

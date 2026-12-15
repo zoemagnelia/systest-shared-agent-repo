@@ -1,0 +1,1561 @@
+{
+  "id": "lab_itl",
+  "name": "ITL",
+  "subtitle": "ITL Operator Checklist",
+  "icon": "🔬",
+  "version": "1.1",
+  "date": "2026-07-13",
+  "changeNote": "Duplicated from SCITL 2 and adapted for ITL use.",
+  "warning": "⚠ DO NOT USE THIS CHECKLIST FOR ANY PURPOSES OTHER THAN POWERING ON ITL. DO NOT USE FOR SCITL 1, SCITL 2, OR ANY Joby S4 aircraft.",
+  "operators": [
+    {
+      "id": "op_director",
+      "name": "Test Director",
+      "icon": "🎯",
+      "checklists": {
+        "normal": [
+          {
+            "id": "id_wda5qzl",
+            "title": "Daily Lab Maintenance",
+            "steps": [
+              {
+                "id": "id_r5vdza6",
+                "label": "Check fastener torque stripes"
+              },
+              {
+                "id": "id_81fajlx",
+                "label": "Check for fluid leaks"
+              },
+              {
+                "id": "id_ktsqwha",
+                "label": "Check EPU freedom of rotation"
+              },
+              {
+                "id": "id_psebrs1",
+                "label": "Check connector engagement"
+              },
+              {
+                "id": "id_n62kpom",
+                "label": "Check wire harness routing and strain relief"
+              },
+              {
+                "id": "id_e8h1fuz",
+                "label": "Check lab grounding"
+              },
+              {
+                "id": "id_w21tzz1",
+                "label": "Check Flight Deck setup"
+              },
+              {
+                "id": "id_u73l0hm",
+                "label": "Check DC rack power supplies are ON"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-n1",
+            "title": "Lab Power On",
+            "steps": [
+              {
+                "id": "it-s1",
+                "label": "Press ON button for chiller"
+              },
+              {
+                "id": "it-s2",
+                "label": "Power on lab air conditioning"
+              },
+              {
+                "id": "id_rx9alat",
+                "label": "If On Generator Power",
+                "note": "Lock generator panel with ITL padlock\nFlip circuit breakers for ITL-Side A and ITL-Side B inside the lab"
+              },
+              {
+                "id": "it-s3",
+                "label": "Power on 24V cabinet on E-Stop cabinet MAIN switch",
+                "note": "Verify safety lights are all GREEN\nCAUTION: HIGH VOLTAGE WILL BE PRESENT IN THE LAB"
+              },
+              {
+                "id": "it-s4",
+                "label": "Power on Unico cabinets in sequence",
+                "note": "Power on 1st Unico - MAIN DISCONNECT ON\nPower on 2nd Unico - MAIN DISCONNECT ON"
+              },
+              {
+                "id": "it-s5",
+                "label": "Power on Combo Dyno cabinets: Release E-Stop, Main Switch ON",
+                "note": "EPU Station 1\nEPU Station 3\nEPU Station 6\nAileron Station 2\nAileron Station 4\nRuddervators"
+              },
+              {
+                "id": "id_edwypmo",
+                "label": "Control Room Power Up",
+                "note": "Release E-Stop\nOn/Reset button\n\nNote: If after releasing E-Stop and pressing the ON button does not result in the ON button turning green, try re-engaging and re-releasing the E-Stop again or re-engaging and re-releasing the E-Stop on all the dyno cabinets again."
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "id_s4lh3oj",
+            "title": "Control Room - Maintenance PC Prep",
+            "steps": [
+              {
+                "id": "id_j5674a0",
+                "label": "Log into Maintenance PC"
+              },
+              {
+                "id": "id_07srg9r",
+                "label": "Reset PC time server",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "(itl_venv) itl.service@maint-itl1:~$ sudo systmctl restart chronyd"
+                }
+              },
+              {
+                "id": "id_wlxxbq5",
+                "label": "Start ACT",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "(itl_venv) itl.service@maint-itl1:~$ act start"
+                }
+              },
+              {
+                "id": "id_n1tkbkh",
+                "label": "Put PC in Air Mode",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "(itl_venv) itl.service@maint-itl1:~$ cd ~/Documents/lab-automation/\n(itl_venv) itl.service@maint-itl1:~/Documents/lab-automation$ ./air_mode_interface_configuration.sh"
+                }
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "id_j690q91",
+            "title": "Control Room - Veristand Prep",
+            "steps": [
+              {
+                "id": "id_we7kdbd",
+                "label": "Run ITL Launch GUI",
+                "note": "Run \"ITL Launch.exe\""
+              },
+              {
+                "id": "id_lbwgmjj",
+                "label": "Run PoDL Fault Injection GUI",
+                "note": "Run \"Jewell PoDL UI.vi\"\n- Jewell PoDL should be in \"LOCAL\"\n- Load config (Configure > Load Config)\nRun Acromag Fault Injection GUI\n\nNote: If the PoDL goes all light green after hitting load config, quit PoDL GUI (File > Quit) and then re-open using run as administrator"
+              },
+              {
+                "id": "id_u113s2y",
+                "label": "Deploy ITL Launch GUI",
+                "note": "Press DEPLOY button\nWait for Veristand GUI to deploy"
+              },
+              {
+                "id": "id_yed8rs8",
+                "label": "Start data logging in Veristand"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "id_pnzvuoe",
+            "title": "Lab HVDC Power Supply Enable",
+            "steps": [
+              {
+                "id": "id_h3sec47",
+                "label": "Verify battery green status",
+                "note": " (Scroll over to the left in Veristand)"
+              },
+              {
+                "id": "id_h19tagc",
+                "label": "Verify Dyno green status",
+                "note": " (Scroll over to the left in Veristand)"
+              },
+              {
+                "id": "id_oba30ox",
+                "label": "Switch Battery 1 and Battery 3 Veristand GUI Enable buttons ON"
+              },
+              {
+                "id": "id_gq2utqr",
+                "label": "Switch Battery 2 and Battery 4 physical Enable switches ON"
+              },
+              {
+                "id": "id_3lgfko8",
+                "label": "Perform encoder reset",
+                "note": "Press EncoderReset button under ALS group"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-n2",
+            "title": "Control Room - Simulation Setup",
+            "steps": [
+              {
+                "id": "it-s6",
+                "label": "Run lab launcher (stage 1) script on Simulation PC",
+                "codeBox": {
+                  "title": "ITL launch command",
+                  "code": "llab --stage 1 --mode [mode number] -fc inhabited -o"
+                },
+                "note": "- Open new Terminal Window\n- Confirm and run the command below on the Sim PC.\n\nNote: You can usually press the up/down arrow keys to populate it from history (or CTRL + R to reverse search).\nNote: Stage 1 power-cycles the lab and Stage 4 turns it off. Stage 1 runs Stage 4 as its first step.\nNote: Lab startup is confirmed when the script is complete."
+              },
+              {
+                "id": "it-s7",
+                "label": "Issue warning",
+                "note": "Issue verbal warning and ring HV WARN bell"
+              },
+              {
+                "id": "id_sikpjsb",
+                "label": "Verify launcher script stage 1 completed"
+              }
+            ],
+            "links": [
+              {
+                "labId": "lab_id_jquhg51",
+                "operatorId": "op_director",
+                "type": "abnormal",
+                "procId": "it-a1",
+                "label": "LRU Reset"
+              }
+            ]
+          },
+          {
+            "id": "it-n3",
+            "title": "Control Room - Maintenance PC",
+            "steps": [
+              {
+                "id": "it-s8",
+                "label": "Open LRU Watch to verify expected LRUs are powered on",
+                "note": "`./lru_watch144` to launch Blue-side LRU watch\n`./lru_watch145` to launch Green-side LRU watch"
+              },
+              {
+                "id": "it-s9",
+                "label": "Verify all LRUs show up on LRU Watch on Maintenance PC in Air Mode",
+                "note": "If an LRU shows RED or YELLOW (not present / not nominal) and isn't on the confirmed INOP list, reset it via the HotKeys GUI — see the LRU Reset instructions linked at the bottom of this page."
+              }
+            ],
+            "links": [
+              {
+                "labId": "lab_id_jquhg51",
+                "operatorId": "op_director",
+                "type": "abnormal",
+                "procId": "it-a1",
+                "label": "LRU Reset"
+              }
+            ]
+          },
+          {
+            "id": "id_a3qqxxf",
+            "title": "Control Room - VFT",
+            "steps": [
+              {
+                "id": "id_7hru6fk",
+                "label": "Open VFT GUI on Veristand PC",
+                "note": "Open Edge Browser and two VFT tabs\nLoad custom layouts: Layout > Load Layout > Select layout file `ITL_v2_test.layout` & `ITL_v2_test_EPU.layout`"
+              },
+              {
+                "id": "id_5hjgtzm",
+                "label": "Run VFT Script",
+                "note": "Load `ITL s4tc-1 SN06SN07 Payload.vftscript\nRun each step\n\nNote: Sim needs to be fully loading for script to work"
+              },
+              {
+                "id": "id_6hfcbhk",
+                "label": "Run Stage 3 to initialize parameters for the QIs"
+              },
+              {
+                "id": "id_52vr5j2",
+                "label": "Set up Flight Deck",
+                "note": "On right panel, use FT-1 switch to set RPM setting to 2"
+              },
+              {
+                "id": "id_gq4evia",
+                "label": "Clear abnormal CBITs",
+                "note": "Wait for all the BCDMs to finish bootstrapping\n\nUse `./hot_keys.py` to reset abnormal stations on the Maintenance PC",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "(itl_venv) itl.service@maint-itl1:~/Documents/lab-automation$ ./hot_keys.py"
+                }
+              }
+            ],
+            "links": [
+              {
+                "labId": "lab_id_jquhg51",
+                "operatorId": "op_director",
+                "type": "abnormal",
+                "procId": "it-a1",
+                "label": "LRU Reset"
+              }
+            ]
+          },
+          {
+            "id": "it-n4",
+            "title": "SIM PC Setup",
+            "steps": [
+              {
+                "id": "it-s11",
+                "label": "SIM PC – Switch XPlane View to Third/First-Person",
+                "note": "Click into the MIDDLE SIM TV, then:\nPress Shift + 8 (Third-Person) or Shift + 7 (First-Person)."
+              },
+              {
+                "id": "it-s12",
+                "label": "SIM PC – Start HRRs",
+                "note": "HRR Status Update GUI → press \"Start All\".\nConfirm all HRRs have 1 hr record time left.\n\nHRR Status Readback Terminal → confirm 5× \"priority: normal: success\" messages.\nRight-click turns an HRR OFF; left-click turns it ON.",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "(itl_venv) joby@sim-itl:~/Documents/lab-automation$ ./hrr_status_updater.py"
+                }
+              },
+              {
+                "id": "id_lnqrk4z",
+                "label": "Update configuration",
+                "note": "Run `ams-update`"
+              }
+            ],
+            "links": [
+              {
+                "labId": "lab_id_jquhg51",
+                "operatorId": "op_director",
+                "type": "abnormal",
+                "procId": "it-a1",
+                "label": "LRU Reset"
+              }
+            ]
+          },
+          {
+            "id": "id_55xcr7g",
+            "title": "Test Start",
+            "steps": [
+              {
+                "id": "id_n6fpjt0",
+                "label": "Pre-test briefing",
+                "note": "Brief test plan\nReview lab configuration and changes\nReview open PRs\nReview roles and responsibilities of test participants\nReview DUT restrictions and limitations - VFT, Veristand Monitoring\nReview emergency procedures"
+              },
+              {
+                "id": "id_wptal4g",
+                "label": "Start test case execution",
+                "note": "Check test configuration\nStart HRR data logging\nPerform tet\nStop HRR data logging"
+              }
+            ],
+            "links": [
+              {
+                "labId": "lab_id_jquhg51",
+                "operatorId": "op_director",
+                "type": "abnormal",
+                "procId": "it-a1",
+                "label": "LRU Reset"
+              }
+            ]
+          },
+          {
+            "id": "id_tleb33y",
+            "title": "Lab Power Down",
+            "steps": [
+              {
+                "id": "id_4cea041",
+                "label": "Debrief after test completion",
+                "note": "Review test cases completed\nDocument test squawks\nCreate PR Jira tickets for issues\nConfirm data upload complete using data pipeline\nReturn to baseline configuration if needed\nSend out test summary and squawks"
+              },
+              {
+                "id": "id_d12x7ps",
+                "label": "Run lab shutdown script on Simulation PC (Stage 4)",
+                "note": "Run lab launcher (Stage 4 script)\nWhen prompted, verify that \"always-on\" BCDM circuit is turned OFF on VFT by looking at tuning parameter **Bms2p1HvGpioExpanderTuningDatabase > S2_12VoltEnable **and ensuring that it's **FALSE** ",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "(itl_venv) joby@sim-itl:~/Documents/lab-automation$ llab --stage 4 --mode [mode] -fc inhabited -o"
+                }
+              },
+              {
+                "id": "id_1b0ohb8",
+                "label": "Disable HVDC power supply from Veristand GUI",
+                "note": "Turn OFF the Battery 1 and Battery 3 Veristand GUI enable buttons\nTurn OFF the Battery 2 and Battery 4 Physical battery switches"
+              },
+              {
+                "id": "id_0qpsizd",
+                "label": "Undeploy Veristand GUI",
+                "note": "Press the undeploy button and turn off data logging"
+              },
+              {
+                "id": "id_83oimx6",
+                "label": "Press E-Stop button in the control room"
+              },
+              {
+                "id": "id_tvlwggm",
+                "label": "Power down the 6 Dyno Cabinets",
+                "note": "Turn switch to OFF and press the E-Stop button"
+              },
+              {
+                "id": "id_yq8s3rx",
+                "label": "Power down the 2 Unico Cabinets"
+              },
+              {
+                "id": "id_0vezdv3",
+                "label": "Power down the 24V unit"
+              }
+            ],
+            "links": []
+          }
+        ],
+        "abnormal": [
+          {
+            "id": "it-a2",
+            "title": "Inceptor CBIT Recovery",
+            "when": "When Inceptor CBIT observed unexpectedly before test.",
+            "steps": [
+              {
+                "id": "it-as6",
+                "label": "Reset ADME (VSCE in HotKeys GUI)",
+                "note": "Wait 10s for restart"
+              },
+              {
+                "id": "it-as7",
+                "label": "Reset VSC Ground (VSCGs)",
+                "note": "Confirm VSC Ground all {color:green}green{/color} before proceeding \nIf VSC persistently red or does not reset via HotKeys GUl: revert to resetting ADME"
+              },
+              {
+                "id": "it-as8",
+                "label": "Reset VSC Air (VSCs)"
+              },
+              {
+                "id": "it-as9",
+                "label": "Reset FCCs"
+              },
+              {
+                "id": "it-as10",
+                "label": "Reset Dual + Ethernet Radio Ground (D+E Radios Ground)"
+              },
+              {
+                "id": "it-as11",
+                "label": "Reset ESC Latching CBITS"
+              },
+              {
+                "id": "it-as12",
+                "label": "Verify all LRUs above are green except VSC Air and FCC",
+                "note": "VSC Air showing inceptor & ECC-related CBITs,\nFCC shows Ethernet1Nominal CBIT"
+              },
+              {
+                "id": "it-as13",
+                "label": "If problem persists — reset via poe_control.py",
+                "codeBox": {
+                  "title": "Persistent LRU reset",
+                  "code": "./poe_control.py -b -s LRU_GROUP/NAME"
+                }
+              },
+              {
+                "id": "it-as14",
+                "label": "Rerun ITL_SETUP.vftscript"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-a3",
+            "title": "PoDL Fault Injection",
+            "when": "Inject Fault via PoDL fault (loss of power and data simultaneously)",
+            "steps": [
+              {
+                "id": "it-as15",
+                "label": "Open \"Jewell PoDL Fault Injection.vi\" on VeriStand PC"
+              },
+              {
+                "id": "it-as16",
+                "label": "Confirm Control Select in \"LOCAL\" Mode"
+              },
+              {
+                "id": "it-as17",
+                "label": "Confirm LRU Config (C)",
+                "note": "Extinguished green icon under \"C\" column -- Real LRU in use\nIlluminated green icon under \"C\" column -- Emulated LRU in use"
+              },
+              {
+                "id": "it-as18",
+                "label": "Inject Fault On the Target LRU (O/S)",
+                "note": "Locate the target LRU, click on the green button in the \"O\" or \"S\" column and wait until the button is illuminated\n\nIlluminated green icon under \"O\" column -- Contactor Open\nIlluminated green icon under \"S\" column -- power & data line shorted"
+              },
+              {
+                "id": "it-as19",
+                "label": "Clear Fault On the Target LRU (O/S)",
+                "note": "Locate the target LRU, click on the green button in the \"O\" or \"S\" column and wait until the button is extinguished \n\nExtinguished green icon under \"O\" column -- Contactor Closed\nExtinguished green icon under \"S\" column -- power & data line not shorted"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-a4",
+            "title": "eFuse Fault Injection",
+            "when": "Injet Fault via eFuse contactor relay ",
+            "steps": [
+              {
+                "id": "it-as20",
+                "label": "Open EFuse GUI - 28/60V",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "(itl_venv) itl.service@maint-itl:~/Documents/lab-automation$ ./eFuseGUI_28V.py\n\nOR \n\n(itl_venv) itl.service@maint-itl:~/Documents/lab-automation$ ./eFuseGUI_60V.py"
+                }
+              },
+              {
+                "id": "it-as21",
+                "label": "Verify USID matches current software build USID",
+                "note": "See USID window at the bottom left of the screen\nIF the USID does not match the current software build, close GUI and restart checklist"
+              },
+              {
+                "id": "it-as22",
+                "label": "Arm Target LRU Fault",
+                "note": "Locate the target LRU, click on the {color:green}light green{/color} icon in the “J#/pwr/data” column, the icon should turn to {color:red}red{/color}, indicating that the LRU fault is armed. \n\nMultiple LRU faults arming is permitted \n\nJ# - kill both pwer & data \npwr - kill power only\ndata - kill data only\n"
+              },
+              {
+                "id": "it-as23",
+                "label": "Generate LRU Fault Command \n",
+                "note": "Press \"Generate\" button at the bottom left of the screen"
+              },
+              {
+                "id": "it-as24",
+                "label": "Inject LRU Fault",
+                "note": "Press the \"GO!\" button on the bottom right of the screen"
+              },
+              {
+                "id": "it-as25",
+                "label": "Generate LRU Reverse Fault Command",
+                "note": "Press \"Reverse\" button at the bottom left of the screen\n\nNote the LRU {color:red}red icons{/color} should be the same as when gnerating LRU fault command"
+              },
+              {
+                "id": "it-as26",
+                "label": "Clear LRU Fault",
+                "note": "Press the \"GO!\" button on the bottom right of the screen"
+              },
+              {
+                "id": "it-as27",
+                "label": "Disarm Target LRU Fault",
+                "note": "Locate the target LRU, click on the {color:red}red{/color} icon in the “J#/pwr/data” column, the icon should turn to {color:green}light green{/color}, indicating that the LRU fault is disarmed. "
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-a5",
+            "title": "TP Fault Injection",
+            "when": "Inject Fault via Tuning Parameters (TP)",
+            "steps": [
+              {
+                "id": "it-as28",
+                "label": "Request Values"
+              },
+              {
+                "id": "it-as29",
+                "label": "Load TP"
+              },
+              {
+                "id": "it-as30",
+                "label": "Push Values "
+              },
+              {
+                "id": "it-as31",
+                "label": "Push Enable"
+              },
+              {
+                "id": "it-as32",
+                "label": "Revert TP"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-a6",
+            "title": "PNC Fault Injection",
+            "severity": "CRITICAL",
+            "when": "Inject Fault via Power Network Contactor (PNC) — use with extreme caution.",
+            "steps": [
+              {
+                "id": "it-as34",
+                "label": "Open Contactor on Target ESC",
+                "note": "Navigate to Fault Injection Tab in Veristand\nOpen contactor to target ESCs"
+              },
+              {
+                "id": "it-as35",
+                "label": "**{color:red}Once pressed: Move Mouse Away, DO NOT press again under any circumstances{/color}**"
+              },
+              {
+                "id": "it-as36",
+                "label": "Fully shut down lab after test case is complete",
+                "codeBox": {
+                  "title": "Command",
+                  "code": "llab --stage 4 --mode 4c --preset <CONFIRM_ITL_PRESET> -o --host-sim single --flight-config remote\n\nOR\n\nllab --stage 4 -O --mode 4c -p <CONFIRM_ITL_PRESET> -hs single -fc remote"
+                },
+                "note": "⚠ <CONFIRM_ITL_PRESET> must be replaced with ITL's actual preset name — confirm with lab documentation."
+              },
+              {
+                "id": "it-as37",
+                "label": "Close Contactor",
+                "note": "Navigate to Fault Injection Tab in Veristand\nClose the previously opened contactor"
+              },
+              {
+                "id": "it-as38",
+                "label": "Restart lab",
+                "note": "Run Stage 1",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": ""
+                }
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "id_2te23q5",
+            "title": "DC Link Fault Injection",
+            "severity": "CRITICAL",
+            "when": "Inject Fault via DC Link — use with extreme caution.",
+            "steps": [
+              {
+                "id": "id_i87sto6",
+                "label": "Open DC Link Contactor on Target LRU",
+                "note": "Navigate to Fault Injection Tab in Veristand\nOpen contactor to target LRU"
+              },
+              {
+                "id": "id_xakuhse",
+                "label": "**{color:red}Once pressed: Move Mouse Away, DO NOT press again under any circumstances{/color}**"
+              },
+              {
+                "id": "id_gtrklie",
+                "label": "Fully shut down lab after test case is complete",
+                "codeBox": {
+                  "title": "Command",
+                  "code": "llab --stage 4 --mode 4c --preset <CONFIRM_ITL_PRESET> -o --host-sim single --flight-config remote\n\nOR\n\nllab --stage 4 -O --mode 4c -p <CONFIRM_ITL_PRESET> -hs single -fc remote"
+                },
+                "note": "⚠ <CONFIRM_ITL_PRESET> must be replaced with ITL's actual preset name — confirm with lab documentation."
+              },
+              {
+                "id": "id_zqpnhi2",
+                "label": "Close Contactor",
+                "note": "Navigate to Fault Injection Tab in Veristand\nClose the previously opened contactor"
+              },
+              {
+                "id": "id_vhm5w8g",
+                "label": "Restart lab",
+                "note": "Run Stage 1",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": ""
+                }
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-a7",
+            "title": "Inverter GUI Fault Injection",
+            "when": "Inject Fault via Backdoor Inverter GUI ",
+            "steps": [
+              {
+                "id": "it-as39",
+                "label": "Open Inverter GUI & Enter Target Inverter IP Address",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "(itl_venv) itl.service@maint-itl:~/Joby/InverterGUIs/ControlGUI$ ./TARGET_LRU.sh &"
+                },
+                "note": "TARGET_LRU options:\n`QI: VP, prop, tilt, fanpump `\n`Control surfaces: aileron, ruddervator`\n\nAdding \"&\" after the shell script command allows multiple command runs simultaneously"
+              },
+              {
+                "id": "it-as40",
+                "label": "Connect to LRU",
+                "note": "Enter LRU IP Address on the upper left corner of the GUI, then click “Connect”",
+                "attachments": [
+                  {
+                    "id": "it-att1",
+                    "kind": "link",
+                    "url": "https://docs.az.joby.aero/blue_sky_documentation/develop/head/s4_2p1_documentation_sphinx/general/autogenerated/network_configuration_documentation.html#by-ip-address",
+                    "text": "S4 IP Network Interface Configuration"
+                  }
+                ]
+              },
+              {
+                "id": "it-as41",
+                "label": "Enter Inject Fault Value",
+                "note": "Enter fault value in target window, press Enter, the move mouse away\n\nPopular target values:\n`I-trip hw (A)` for hardware over-current fault\nI-trip sw (A) for software over-current fault\nLower U_dc Max for over-voltage fault\nIncrease U_dc Min for under-voltage fault"
+              },
+              {
+                "id": "it-as42",
+                "label": "Push Fault Value",
+                "note": "After entering the fault value in the target window, press Enter"
+              },
+              {
+                "id": "it-as44",
+                "label": "Reset Target Value to Default",
+                "note": "Enter the default value in the target window, then press Enter\n- Note: Resetting the LRU will also reset the values on backdoor"
+              },
+              {
+                "id": "it-as45",
+                "label": "End Test - Close InverterGUI Window"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-a9",
+            "title": "Battery VeriStand Fault Injection (WIP)",
+            "when": "Inject Fault via VeriStand Fault Injection",
+            "steps": [
+              {
+                "id": "it-as49",
+                "label": "Ensure that setpoint and measured voltages for each battery are the same"
+              },
+              {
+                "id": "id_a9nryec",
+                "label": "Enable Batteries 1, 3, and 4 as independent"
+              },
+              {
+                "id": "id_ci848n2",
+                "label": "Adjust battery voltage as necessary",
+                "note": "ramp voltage"
+              },
+              {
+                "id": "id_90ouote",
+                "label": "Ensure that all setpoints agree with Battery 2"
+              },
+              {
+                "id": "id_8klr7f8",
+                "label": "Uncheck Batteries 1, 3, and 4 as independent"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-a10",
+            "title": "Clearing LRU Assert Log",
+            "when": "When to use this procedure…",
+            "steps": [
+              {
+                "id": "it-as50",
+                "label": "Run `udp_console` on targeted LRU",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "udp_console -n IP_ADDRESS"
+                },
+                "note": "User Datagram Protocol (UDP) ",
+                "attachments": [
+                  {
+                    "id": "it-att2",
+                    "kind": "link",
+                    "url": "https://docs.az.joby.aero/blue_sky_documentation/develop/head/s4_2p1_documentation_sphinx/general/autogenerated/network_configuration_documentation.html#by-ip-address",
+                    "text": "Network Interface Configuration IP Address"
+                  }
+                ]
+              },
+              {
+                "id": "it-as51",
+                "label": "Dump/Clear Assert Log When Prompted",
+                "note": "'E' - Clear assert and startup files [ONLY IF FAILURE IS UNDERSTOOD]\n'F' - Dump assert and startup files"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-a11",
+            "title": "LANScope Data Collection",
+            "when": "When to use this procedure…",
+            "steps": [
+              {
+                "id": "it-as52",
+                "label": "Navigate to LANscope directory",
+                "codeBox": {
+                  "title": "LANScope directory",
+                  "code": "(itl_venv) itl.service@maint-itl:~/Joby/InverterGUIs/LANscope/Compiled"
+                }
+              },
+              {
+                "id": "it-as53",
+                "label": "Input Target LRU IP Address",
+                "note": "on Line 7 of LANscope.ini, enter the Target LRU IP Address",
+                "attachments": [
+                  {
+                    "id": "it-att3",
+                    "kind": "link",
+                    "url": "https://docs.az.joby.aero/blue_sky_documentation/develop/head/s4_2p1_documentation_sphinx/general/autogenerated/network_configuration_documentation.html#by-ip-address",
+                    "text": "S4 IP Network Interface Configuration"
+                  }
+                ]
+              },
+              {
+                "id": "it-as54",
+                "label": "Uncomment Lines in LANscope.ini for required data ",
+                "note": "\n"
+              },
+              {
+                "id": "it-as55",
+                "label": "Save & Close LANscope.ini"
+              },
+              {
+                "id": "it-as56",
+                "label": "Start LANscope Data Collection",
+                "note": "`Run the following command. LANscope.ini` is the default configuration file for LANscope. Replace with other .ini file if needed.\n",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "./lanscope_no_gui LANscope.ini"
+                }
+              },
+              {
+                "id": "it-as57",
+                "label": "Stop LANscope Data Collection",
+                "note": "Press `Ctrl + C`"
+              },
+              {
+                "id": "it-as58",
+                "label": "Locate the LANscope Data in the Same Directory",
+                "codeBox": {
+                  "title": "Lanscope data directory",
+                  "code": "(itl_venv) itl.service@maint-itl:~/Joby/InverterGUIs/LANscope/Compiled$ "
+                },
+                "note": "file format = `YYMMMDD_HHMMSS_logger.bin`"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-a12",
+            "title": "Chirp Via DG / TP",
+            "when": "When to use this procedure…",
+            "steps": [
+              {
+                "id": "it-as59",
+                "label": "Download .yaml files from test case"
+              },
+              {
+                "id": "it-as60",
+                "label": "Open GeminiFlightControlAlgorithm on VFT Tunning Param page",
+                "note": "GeminiFlightControlAlgorithmS4_2p1TuningDatabase"
+              },
+              {
+                "id": "it-as61",
+                "label": "Upload .yalm files & Select \"Only Running/Default Deltas\""
+              },
+              {
+                "id": "it-as62",
+                "label": "Pilot In the Loop –– inject chirp when ready ",
+                "note": "Flight Test Aid -- ENABLE\nSpeed Select –– ENGAGE\n\nwait for DG to finish"
+              },
+              {
+                "id": "it-as63",
+                "label": "Reset Running TP Related to DG"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "id_7a2o2nw",
+            "title": "JAMs",
+            "steps": [
+              {
+                "id": "id_aqcj14u"
+              }
+            ],
+            "links": [],
+            "when": "When to use this procedure…"
+          },
+          {
+            "id": "id_5iubhlm",
+            "title": "MotorKiller",
+            "steps": [
+              {
+                "id": "id_b5qvrvh",
+                "label": "Open MotorKiller",
+                "note": "Navigate to InverterGUIs/MotorKiller"
+              },
+              {
+                "id": "id_eugd55k",
+                "label": "Run Program",
+                "note": "Run ./start.sh"
+              },
+              {
+                "id": "id_1d82hcu",
+                "label": "Adjust targets in top left corner as necessary"
+              },
+              {
+                "id": "id_zfokih4",
+                "label": "Hit the station number you want the kill consecutively and very fast"
+              },
+              {
+                "id": "id_8g9mylw",
+                "label": "To recover, revert to \"READY\" and reset the QI"
+              }
+            ],
+            "links": [],
+            "when": "When to use this procedure…"
+          },
+          {
+            "id": "id_tm5w6r5",
+            "title": "Resolver Faults",
+            "steps": [
+              {
+                "id": "id_5tqqqei",
+                "label": "Open Motor and Resolver Fault Injection GUI"
+              },
+              {
+                "id": "id_6t7h3c7",
+                "label": "Click the station that you want to inject fault"
+              }
+            ],
+            "links": [],
+            "when": "When to use this procedure…"
+          },
+          {
+            "id": "id_kgurvi9",
+            "title": "Three Phase Faults",
+            "steps": [
+              {
+                "id": "id_tnt1q8h",
+                "label": "Open Motor and Resolver Fault Injection GUI"
+              },
+              {
+                "id": "id_wxp8kiz",
+                "label": "For Open Phase Fault, select Passthrough"
+              },
+              {
+                "id": "id_jyurowe",
+                "label": "For Phase Short, select Short W-Y"
+              },
+              {
+                "id": "id_nimsx7y",
+                "label": "**{color:red}NEVER CLICK SHORT TO GROUND{/color}**"
+              },
+              {
+                "id": "id_63tm7on",
+                "label": "Can only recover faults in \"READY\""
+              }
+            ],
+            "links": [],
+            "when": "When to use this procedure…"
+          },
+          {
+            "id": "id_kryehfd",
+            "title": "PoDL Config Change",
+            "steps": [
+              {
+                "id": "id_8qod92w",
+                "label": "Run Stage 4 to clean the sim",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "(itl_venv) joby@sim-itl:~/Documents/lab-automation$ llab --stage 4 --mode [mode] -fc inhabited -o"
+                }
+              },
+              {
+                "id": "id_rnx77xo"
+              }
+            ],
+            "links": [],
+            "when": "When to use this procedure…"
+          }
+        ],
+        "emergency": [
+          {
+            "id": "id_natfh5b",
+            "title": "LAND ASAP",
+            "steps": [
+              {
+                "id": "id_xtnzh0o",
+                "label": "RHI Down until you hit the ground in a controlled manner"
+              }
+            ],
+            "links": [],
+            "when": "When you go OEI unintentionally",
+            "severity": "WARNING"
+          },
+          {
+            "id": "id_iuuqwly",
+            "title": "HIT THE SWITCH ON THE FLIGHT DECK WITH THE RED COVER (DISARM SWITCH)",
+            "steps": [
+              {
+                "id": "id_q0uzobl",
+                "label": "First step"
+              }
+            ],
+            "links": [],
+            "when": "If you are unable to land safely",
+            "severity": "WARNING"
+          },
+          {
+            "id": "id_8ekq687",
+            "title": "FLIP DYNO SWITCHES OFF",
+            "steps": [
+              {
+                "id": "id_of0uolf",
+                "label": "First step"
+              }
+            ],
+            "links": [],
+            "when": "If EPUs go unstable only after landing",
+            "severity": "WARNING"
+          },
+          {
+            "id": "id_eoi28ba",
+            "title": "E-STOP THE LAB",
+            "steps": [
+              {
+                "id": "id_ns2ufqf",
+                "label": "First step"
+              }
+            ],
+            "links": [],
+            "when": "When all else fails, or when sudden failure happens",
+            "severity": "WARNING"
+          }
+        ]
+      }
+    },
+    {
+      "id": "op_pilot",
+      "name": "Test Pilot",
+      "icon": "✈️",
+      "checklists": {
+        "normal": [
+          {
+            "id": "it-p1",
+            "title": "Post Lab Config of the Day ",
+            "steps": [
+              {
+                "id": "it-ps1",
+                "label": "Sim PC - Run ams-update",
+                "note": "Confirm lab fully power up before sending command\nThis will send the latest SW and HW config of the lab in the config channel "
+              },
+              {
+                "id": "it-ps2",
+                "label": "Download Lab Config flies (.pdf & .xlsx) in the config channel ",
+                "note": "find the Configuration Alert bot in #itl_config, download the .csv files"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-p2",
+            "title": "Before Test Case",
+            "steps": [
+              {
+                "id": "it-ps3",
+                "label": "Read and Pre-Fill Test Case ",
+                "note": "Read through the test tase, and pre-fill the expected actions in each step. (e.g. TRC, Wheels Up, 60KIAS, FI, Doublet, Wheels Down, Clear Fault...)"
+              },
+              {
+                "id": "it-ps4",
+                "label": "Open VFT Windows According to Test Case Requirements",
+                "note": "EPU Master Monitor & CAS\nProject Monitor & Associated Windows (e.g. FCC, VNC, VSC, Dual Radio, QI...)"
+              },
+              {
+                "id": "it-ps5",
+                "label": "Check \"Pending Data Review\""
+              },
+              {
+                "id": "it-ps6",
+                "label": "Populate Test Case Info Fields",
+                "note": "Verification Executer - Your Name \nTest Date -  YYYY-MM-DD\nTest Start Time (PT) - YYYY-MM-DD HH:MM:SS \nVerification Environment - ITL\nVerification Environment Config - See Comment\n\nComment - Paste Config Post here "
+              },
+              {
+                "id": "it-ps7",
+                "label": "Attach HW and SW Config Files "
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-p3",
+            "title": "Test Checklist",
+            "steps": [
+              {
+                "id": "it-ps8",
+                "label": "Confirm Sufficient Time Remaining on HRR",
+                "note": "Proceed to Testing after Test Conditions confirms"
+              },
+              {
+                "id": "it-ps9",
+                "label": "RPM Setpoint = 2",
+                "note": "On Flight Test Switch Panel, use RPM switch to set RPM to 2. Verify RPM set point on Synoptics page"
+              },
+              {
+                "id": "it-ps10",
+                "label": "Hack Time and Write Observations ",
+                "note": "Copy & Paste following statements if needed \ne.g. heading & altitude & airspeed & bank angle changes in degrees\nExpected CBIT observed\nExpected CBIT not observed\nAdditional CBIT observed\n"
+              },
+              {
+                "id": "it-ps11",
+                "label": "ScreenShot VFT Windows & Paste into Test Case Steps",
+                "note": "EPU Master Monitor \nProject Monitor & Associated Windows"
+              },
+              {
+                "id": "it-ps12",
+                "label": "Check Step Verdict - Passed / Failed / Blocked"
+              },
+              {
+                "id": "it-ps13",
+                "label": "Enter Test End Time ",
+                "note": "Test End Time (PT) - YYYY-MM-DD HH:MM:SS "
+              },
+              {
+                "id": "it-ps14",
+                "label": "Click \"Save as Paused\""
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-p4",
+            "title": "After Test Checklist",
+            "steps": [
+              {
+                "id": "it-ps15",
+                "label": "Flight Test Aids - Disabled"
+              },
+              {
+                "id": "it-ps16",
+                "label": "Inceptor Back Up - Push UP"
+              },
+              {
+                "id": "it-ps17",
+                "label": "Trim - Push DOWN"
+              }
+            ],
+            "links": []
+          }
+        ],
+        "abnormal": [
+          {
+            "id": "it-pa1",
+            "title": "Disturbance Generator",
+            "when": "When to use this procedure…",
+            "steps": [
+              {
+                "id": "it-pas1",
+                "label": "Flight Test Aids - Enable",
+                "note": "Announce: \"FTA Enabled\""
+              },
+              {
+                "id": "it-pas2",
+                "label": "Speed Select - Up",
+                "note": "Announce: \"Sending DG\""
+              },
+              {
+                "id": "it-pas3",
+                "label": "Flight Test Aids - Disable\n",
+                "note": "Announce: \"Disengaged\""
+              }
+            ],
+            "links": []
+          }
+        ],
+        "emergency": []
+      }
+    },
+    {
+      "id": "op_software",
+      "name": "Lab Softwre Update",
+      "icon": "💾",
+      "checklists": {
+        "normal": [
+          {
+            "id": "it-w1",
+            "title": "Before Loading Any Software",
+            "when": null,
+            "steps": [
+              {
+                "id": "it-ws1",
+                "label": "Locate the software build in `#sw-nightly-builds` or `#sw-releases`",
+                "note": "Verify the build all automated tests passed"
+              },
+              {
+                "id": "it-ws2",
+                "label": "Verify Build Passes All Load and Boot Tests",
+                "note": "\n"
+              },
+              {
+                "id": "it-ws3",
+                "label": "Confirm environment argument from `lab-automation/lab_configs/itl.yaml`",
+                "note": "This is the `-e` / `--env` argument used in all `act load` commands. Do not guess — always read from the YAML.\n\n⚠ Confirm this YAML path exists for ITL — copied from SCITL 2's `scitl2.yaml`."
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-w2",
+            "title": "Turn on Lab ",
+            "steps": [
+              {
+                "id": "it-ws4",
+                "label": "Complete \"Before Startup\" & \"Lab Startup & Setup\" & \"MX PC Setup\" Procedure in the Test Director Checklist"
+              }
+            ],
+            "links": [
+              {
+                "labId": "lab_id_jquhg51",
+                "operatorId": "op_director",
+                "type": "normal",
+                "procId": "it-n1",
+                "label": "Before Startup"
+              },
+              {
+                "labId": "lab_id_jquhg51",
+                "operatorId": "op_director",
+                "type": "normal",
+                "procId": "it-n2",
+                "label": "Lab Startup"
+              },
+              {
+                "labId": "lab_id_jquhg51",
+                "operatorId": "op_director",
+                "type": "normal",
+                "procId": "it-n3",
+                "label": "MX PC Setup"
+              }
+            ]
+          },
+          {
+            "id": "it-w3",
+            "title": "Update Software",
+            "steps": [
+              {
+                "id": "it-ws5",
+                "label": "Run software update script ",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "~/Documents/lab-automation: ./software_update.py -t BUILD-TAG -p remote -v vft-#.#.#\n"
+                }
+              },
+              {
+                "id": "it-ws6",
+                "label": "Enter maintenance mode if prompted",
+                "note": "On LRU Watch window, verify all LRUs are green"
+              },
+              {
+                "id": "it-ws7",
+                "label": "Verify each build name and load environment for each LRU",
+                "note": "ethernet_switch_computer\nalpha10_6_switch_targets_remote_flighttest"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-w4",
+            "title": "Create the Configuration Report",
+            "steps": [
+              {
+                "id": "it-ws8",
+                "label": "Run `./actDiscover.py -e` on maintenance PC"
+              },
+              {
+                "id": "it-ws9",
+                "label": "Run `ams-update` on sim PC:  "
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-w5",
+            "title": "Load Aircraft LRUs",
+            "steps": [
+              {
+                "id": "it-ws10",
+                "label": "Load Aileron, BMS, Ruddervator, VSC, VNC",
+                "codeBox": {
+                  "title": "act load — Aircraft LRUs",
+                  "code": "act load -e hw_2p1 --build-name all_zynq_safe_rtos --build-tag <BUILD_TAG> --tags itl --include Aileron BatterymanagementSystem Ruddervator VehicleSensorComputer VehicleNavigationComputer"
+                }
+              },
+              {
+                "id": "it-ws11",
+                "label": "Load FlightComputer",
+                "codeBox": {
+                  "title": "act load — FlightComputer",
+                  "code": "act load -e hw_2p1_remote --build-name all_zynq_safe_rtos --build-tag <BUILD_TAG> --tags itl --include FlightComputer"
+                }
+              },
+              {
+                "id": "it-ws12",
+                "label": "Load VehicleSensorComputerGround",
+                "codeBox": {
+                  "title": "act load — VSCGround",
+                  "code": "act load -e hw_2p1_test --build-name all_zynq_safe_rtos --build-tag <BUILD_TAG> --tags itl --include VehicleSensorComputerGround"
+                }
+              },
+              {
+                "id": "it-ws13",
+                "label": "Load QuadInverter",
+                "codeBox": {
+                  "title": "act load — QuadInverter",
+                  "code": "act load -e <CONFIRM_ITL_ENV>_inhabited --build-name all_zynq_safe_rtos --build-tag <BUILD_TAG> --include QuadInverter"
+                },
+                "note": "⚠ <CONFIRM_ITL_ENV> copied from SCITL 2's `scitl_2` environment — confirm ITL's actual environment name."
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-w6",
+            "title": "Load ESC",
+            "steps": [
+              {
+                "id": "it-ws14",
+                "label": "Load all ESCs with parallel mode 3",
+                "note": "`--parallel` modes:\n· 1 = one LRU at a time (slow, most fault-tolerant)\n· 2 = one network side at a time\n· 3 = all switches simultaneously (fastest, least fault-tolerant)\n\n⚠ Confirm the `--env` value below is correct for ITL — copied from SCITL 2.",
+                "codeBox": {
+                  "title": "act load — ESC",
+                  "code": "act load --env <CONFIRM_ITL_ESC_ENV> --build-tag <BUILD_TAG> --build-name tttech_hercules_v2_12_6switch --parallel 3 --ignore-scrns"
+                }
+              },
+              {
+                "id": "it-ws15",
+                "label": "Confirm all ESCs loaded successfully — check for no `eArincTransferring` errors"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-w7",
+            "title": "Load Emulators",
+            "steps": [
+              {
+                "id": "it-ws16",
+                "label": "Load Emulator Zynq",
+                "codeBox": {
+                  "title": "act load — Emulator Zynq",
+                  "code": "act load -e <CONFIRM_ITL_ENV>_inhabited --build-name all_zynq_2p1 --build-tag <BUILD_TAG> --include AileronEmulator BatterymanagementSystemEmulator QuadInverterEmulator RuddervatorEmulator VehicleSensorComputerEmulator VehicleNavigationComputerEmulator"
+                },
+                "note": "⚠ <CONFIRM_ITL_ENV> copied from SCITL 2's `scitl_2` environment — confirm ITL's actual environment name."
+              },
+              {
+                "id": "it-ws17",
+                "label": "Load VehicleSensorComputerEmulator (emulation env)",
+                "codeBox": {
+                  "title": "act load — VSCEmulator",
+                  "code": "act load -e hardware_emulation_inhabited --build-name all_zynq_2p1 --build-tag <BUILD_TAG> --include VehicleSensorComputerEmulator"
+                }
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-w8",
+            "title": "Load HRR (FSDR & VFT Bridge)",
+            "steps": [
+              {
+                "id": "it-ws18",
+                "label": "Run hrr-app-update for all HRR units",
+                "note": "When in doubt: `hrr-app-update -h`\n\n⚠ Confirm the ITL HRR IP addresses below — copied from SCITL 2's HRR units.",
+                "codeBox": {
+                  "title": "hrr-app-update",
+                  "code": "HRRPASS=<REDACTED> hrr-app-update -H <CONFIRM_ITL_HRR_IPS> -F <BUILD_TAG>"
+                }
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-w9",
+            "title": "Verify All LRUs & Start Lab",
+            "steps": [
+              {
+                "id": "it-ws19",
+                "label": "Pull USIDs of all LRUs — confirm all share the same USID",
+                "note": "If all LRUs show the same USID, the lab is uniformly loaded with the correct software version.",
+                "codeBox": {
+                  "title": "actDiscover",
+                  "code": "./actDiscover.py -e"
+                }
+              },
+              {
+                "id": "it-ws20",
+                "label": "Power cycle HRR Ground",
+                "note": "Open the low voltage cabinet → long press the HRR Ground power button"
+              },
+              {
+                "id": "it-ws21",
+                "label": "Start lab — Stage 1",
+                "note": "⚠ Confirm the preset/mode/flight-config values below are correct for ITL — copied from SCITL 2.",
+                "codeBox": {
+                  "title": "llab — Stage 1",
+                  "code": "llab --stage 1 -O -p <CONFIRM_ITL_PRESET> --mode 4c -hs single -fc remote"
+                }
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-w10",
+            "title": "Update Maintenance PC Repository",
+            "steps": [
+              {
+                "id": "it-ws22",
+                "label": "Navigate to the Joby repository",
+                "codeBox": {
+                  "title": "cd to repo",
+                  "code": "cd ~/Joby/Joby/"
+                }
+              },
+              {
+                "id": "it-ws23",
+                "label": "Check current status",
+                "codeBox": {
+                  "title": "git status",
+                  "code": "git status"
+                }
+              },
+              {
+                "id": "it-ws24",
+                "label": "Checkout the target build tag",
+                "codeBox": {
+                  "title": "git checkout",
+                  "code": "git checkout <BUILD_TAG>"
+                }
+              },
+              {
+                "id": "it-ws25",
+                "label": "Verify checkout succeeded",
+                "note": "Expected: `HEAD detached at <BUILD_TAG>` and `nothing to commit, working tree clean`",
+                "codeBox": {
+                  "title": "verify",
+                  "code": "git status"
+                }
+              }
+            ],
+            "links": []
+          }
+        ],
+        "abnormal": [
+          {
+            "id": "it-wa1",
+            "title": "Lead Engineering / Team City Build",
+            "when": "Use this checklist when loading software patches within the same built tag",
+            "steps": [
+              {
+                "id": "it-was1",
+                "label": "Verify Load and Boot tests have passed for the target build ID ---- DETAILS NEEDED"
+              },
+              {
+                "id": "it-was2",
+                "label": "Run Stage 1 on ITL, Confirm lab Startup Successful Before Proceeding",
+                "note": "Confirm and run the EXACT command below on the Sim PC.\n\n⚠ <CONFIRM_ITL_PRESET> must be replaced with ITL's actual preset name.\n\nNote: You can usually press the up/down arrow keys to populate it from history.\nNote: Stage 1 power-cycles the lab and Stage 4 turns it off. Stage 1 runs Stage 4 as its first step.\nNote: Lab startup is confirmed when the script is complete.",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "llab --stage 1 -O --mode 4c --preset <CONFIRM_ITL_PRESET> --host-sim single --flight-config remote\n\nOR\n\nllab --stage 1 -O --mode 4c -p <CONFIRM_ITL_PRESET> -hs single -fc remote"
+                }
+              },
+              {
+                "id": "it-was3",
+                "label": "On LRU Watch window, verify all LRUs are green",
+                "note": "To launch LRU Watch:\n\nIn a new terminal, type`zellij`to launch Zellij terminal multiplexer\nin Zellij terminal, enter `lru_watch144` to launch Blue-side LRU watch\nPress `alt + n` to open a split pane in Zellij\non the second zellij terminal, enter `lru_watch145` to launch Green-side LRU watch\n\n⚠ Confirm the ITL-specific INOP LRU list with lab documentation before relying on this."
+              },
+              {
+                "id": "it-was4",
+                "label": "Locate Software Load Argument for Target LRU",
+                "note": "SW load arguments for target LRU can be found in the following directory:\n\nDepending on lab hardware config, locate the top-level dictionary:`hardware_inhabited` / `hardware_remote `in the `.yaml` file.\nThe correct SW load arguments will live under the top-level dictionary.\n\n⚠ Confirm this path exists for ITL — copied from SCITL 2.",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "/home/itl.service/Documents/lab-automation/lab_configs/itl/software_update_config.yaml"
+                }
+              },
+              {
+                "id": "it-was5",
+                "label": "Dry Run Load Command via `act load`",
+                "note": "Complete `act load` command with following arguments\n`--env` LRU_load_environment\n`--build-id` software_build_ID\n`--build_name` LRU_build_name\n`--tags` PDIF_tag\n`--include` LRU_list_name\n--ignore-scrns\n`--dry-run``\n`"
+              },
+              {
+                "id": "it-was6",
+                "label": "If Dry Run Completed Successfully -- Load Engineering Build via `act load`",
+                "note": "Run the same command without `--dry-run`"
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-wa2",
+            "title": "ESC Stuck in eArincTransferring",
+            "when": "ESC load is canceled with: 'Blue/Green# ESC is in eArincTransferring state. Canceling load.'",
+            "steps": [
+              {
+                "id": "it-was7",
+                "label": "Restart the lab"
+              },
+              {
+                "id": "it-was8",
+                "label": "Run `act start`",
+                "codeBox": {
+                  "title": "act start",
+                  "code": "act start"
+                }
+              },
+              {
+                "id": "it-was9",
+                "label": "Re-attempt loading the failed ESC(s)",
+                "note": "⚠ Confirm the `--env` value below is correct for ITL — copied from SCITL 2.",
+                "codeBox": {
+                  "title": "act load — failed ESCs",
+                  "code": "act load -e <CONFIRM_ITL_ESC_ENV> --build-name tttech_hercules_v2_12_6switch --build-tag <BUILD_TAG> --ignore-scrns --include Blue1 Blue3 -p 3"
+                }
+              },
+              {
+                "id": "it-was10",
+                "label": "If ESC B3 fails specifically — retry in a new terminal",
+                "codeBox": {
+                  "title": "act load — ESC B3 retry",
+                  "code": "act load --env <CONFIRM_ITL_ESC_ENV> --build-tag <BUILD_TAG> --build-name tttech_hercules_v2_12_6switch --parallel 3 --ignore-scrns --include Blue3"
+                }
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-wa3",
+            "title": "QuadInverterEmulator 1A Load Failure",
+            "when": "QuadInverterEmulator 1A fails during emulator load",
+            "steps": [
+              {
+                "id": "it-was11",
+                "label": "Open a new terminal under lab-automation"
+              },
+              {
+                "id": "it-was12",
+                "label": "Re-attempt loading QuadInverterEmulator 1A only",
+                "note": "⚠ <CONFIRM_ITL_ENV> copied from SCITL 2's `scitl_2` environment — confirm ITL's actual environment name.",
+                "codeBox": {
+                  "title": "act load — QIE 1A retry",
+                  "code": "act load -e <CONFIRM_ITL_ENV>_inhabited --build-name all_zynq_2p1 --build-tag <BUILD_TAG> --include QuadInverterEmulator:1A"
+                }
+              }
+            ],
+            "links": []
+          },
+          {
+            "id": "it-wa4",
+            "title": "Update Sim & ams-update",
+            "when": "Sim needs to be updated to match the new build tag",
+            "steps": [
+              {
+                "id": "it-was13",
+                "label": "On Sim PC — stop and clean the simulation",
+                "codeBox": {
+                  "title": "stop sim",
+                  "code": "sd launcher start\nsd simulation stop\nsd simulation clean\nsd launcher stop"
+                }
+              },
+              {
+                "id": "it-was14",
+                "label": "Checkout the New Software Build",
+                "codeBox": {
+                  "title": "Arguments",
+                  "code": "sd checkout -t <BUILD_TAG> \nOR \nsd checkout -t tc-buildid-<BUILD_ID>"
+                },
+                "note": "where `<BUILD_TAG>` / `<BUILD_ID>` is the target software's build ID / build tag"
+              },
+              {
+                "id": "it-was15",
+                "label": "Switch to compatible sim-daemon when prompted — press `y` + Enter",
+                "note": "Password: `<REDACTED>`"
+              },
+              {
+                "id": "it-was16",
+                "label": "Restart simulation on all hosts",
+                "codeBox": {
+                  "title": "restart sim",
+                  "code": "sd launcher start"
+                }
+              }
+            ],
+            "links": []
+          }
+        ],
+        "emergency": []
+      }
+    }
+  ]
+}

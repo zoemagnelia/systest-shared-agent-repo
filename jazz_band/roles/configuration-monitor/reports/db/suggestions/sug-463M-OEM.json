@@ -1,0 +1,21 @@
+{
+  "createdAt": "2026-11-02T18:54:55Z",
+  "currentNames": [
+    " PoDL Sea Level Board, Green 3",
+    "PoDL Sea Level Board, Blue 1",
+    "PoDL Sea Level Board, Blue 2",
+    "PoDL Sea Level Board, Blue 3",
+    "PoDL Sea Level Board, Green 1",
+    "PoDL Sea Level Board, Green 2",
+    "PoDL Sea Level Board, Green 3"
+  ],
+  "labs": [
+    "ITL",
+    "SCITL1",
+    "SCITL2"
+  ],
+  "partNumber": "463M-OEM",
+  "rationale": "18 units across ITL, SCITL1, SCITL2; Same part in different locations/variants; normalize base-name formatting only and keep each distinguishing token (1 item(s) need cleanup).",
+  "status": "proposed",
+  "suggestedName": "PoDL Sea Level Board"
+}

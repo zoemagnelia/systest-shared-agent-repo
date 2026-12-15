@@ -1,0 +1,19 @@
+{
+  "createdAt": "2026-11-02T18:54:55Z",
+  "currentNames": [
+    " Battery 1 VeriVolt V-1c",
+    " Battery 3 VeriVolt V-1c",
+    " Battery 4 VeriVolt V-1c",
+    "Battery 1 VeriVolt V-1c",
+    "Battery 2 VeriVolt V-1c",
+    "Battery 4 VeriVolt V-1c"
+  ],
+  "labs": [
+    "SCITL1",
+    "SCITL2"
+  ],
+  "partNumber": "V-1c",
+  "rationale": "8 units across SCITL1, SCITL2; Same part in different locations/variants; normalize base-name formatting only and keep each distinguishing token (4 item(s) need cleanup).",
+  "status": "proposed",
+  "suggestedName": "VeriVolt V-1c"
+}

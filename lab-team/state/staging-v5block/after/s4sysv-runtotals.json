@@ -1,0 +1,30 @@
+{
+ "generated": "2026-10-20T21:57:36",
+ "span_from": "2026-09-19T18:34:00Z",
+ "window_days": 30,
+ "by_lab": [
+  {
+   "lab": "SCITL2",
+   "runs_30d": 628,
+   "runs_all": 659,
+   "nightly_30d": 177,
+   "saas_30d": 451
+  },
+  {
+   "lab": "CRITL",
+   "runs_30d": 1382,
+   "runs_all": 1478,
+   "nightly_30d": 620,
+   "saas_30d": 762
+  },
+  {
+   "lab": "SCITL1",
+   "runs_30d": 393,
+   "runs_all": 393,
+   "nightly_30d": 0,
+   "saas_30d": 393
+  }
+ ],
+ "total_30d": 2403,
+ "total_all": 2530
+}

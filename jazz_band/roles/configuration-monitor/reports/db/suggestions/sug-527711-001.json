@@ -1,0 +1,17 @@
+{
+  "createdAt": "2026-11-02T18:54:55Z",
+  "currentNames": [
+    "Harness, VSC1 Tophat J1.IN In to Switch Panels",
+    "Harness, VSC2 Tophat J1.IN In to Switch Panels",
+    "Harness, VSC3 Tophat J1.IN In to Switch Panels",
+    "VSC P07 Harness"
+  ],
+  "labs": [
+    "SCITL1",
+    "SCITL2"
+  ],
+  "partNumber": "527711-001",
+  "rationale": "4 units across SCITL1, SCITL2; Name differs from the majority for this Part Number; align the odd one(s).",
+  "status": "proposed",
+  "suggestedName": "Harness, VSC1 Tophat J1.IN In to Switch Panels"
+}

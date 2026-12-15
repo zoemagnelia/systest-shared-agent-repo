@@ -1,0 +1,15 @@
+{
+  "createdAt": "2026-11-02T18:54:55Z",
+  "currentNames": [
+    " T1 PHY Card Assembly",
+    "T1 PHY Card Assembly"
+  ],
+  "labs": [
+    "SCITL1",
+    "SCITL2"
+  ],
+  "partNumber": "505164-003",
+  "rationale": "64 units across SCITL1, SCITL2; Name formatting varies (casing/whitespace); standardize the written form.",
+  "status": "proposed",
+  "suggestedName": "T1 PHY Card Assembly"
+}

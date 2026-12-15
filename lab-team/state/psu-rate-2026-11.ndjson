@@ -1,0 +1,6 @@
+{"ts": "2026-11-24T17:19:09-08:00", "lab": "scitl2", "port": "1/8", "event": "rate-degraded", "rx_pps": 10, "peer_median": 20}
+{"ts": "2026-11-24T17:51:50-08:00", "lab": "scitl2", "port": "1/8", "event": "rate-recovered", "rx_pps": 19, "peer_median": 19}
+{"ts": "2026-11-25T17:03:35-08:00", "lab": "scitl1", "port": "1/6", "event": "rate-degraded", "rx_pps": 10, "peer_median": 20}
+{"ts": "2026-11-26T19:03:35-08:00", "lab": "scitl1", "port": "1/5", "event": "rate-degraded", "rx_pps": 9, "peer_median": 19}
+{"ts": "2026-11-26T23:48:35-08:00", "lab": "scitl1", "port": "1/5", "event": "rate-recovered", "rx_pps": 9, "peer_median": 9}
+{"ts": "2026-11-26T23:48:35-08:00", "lab": "scitl1", "port": "1/6", "event": "rate-recovered", "rx_pps": 9, "peer_median": 9}

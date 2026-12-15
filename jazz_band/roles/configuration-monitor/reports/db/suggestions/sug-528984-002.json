@@ -1,0 +1,14 @@
+{
+  "createdAt": "2026-11-02T18:54:55Z",
+  "currentNames": [
+    "PoDL Breaker Box",
+    "PoDL Fault Injection Box"
+  ],
+  "labs": [
+    "ITL"
+  ],
+  "partNumber": "528984-002",
+  "rationale": "6 units across ITL; Name differs from the majority for this Part Number; align the odd one(s).",
+  "status": "proposed",
+  "suggestedName": "PoDL Breaker Box"
+}

@@ -1,0 +1,53 @@
+SCITL2 LRU time-sync — RUN C (LRUs joined to the same revision as the emulators)
+Date: 2026-09-18   (third point in the A/B series for Catherine & Kyle)
+Capture: Digilent Digital Discovery, 100 kHz, 500 pulses (~500 s), Record mode
+Source CSV: ~/timesync/scitl2_timesync_C_postbuild_100kHz.csv (49,951,618 samples)
+Capture start: 2026-09-18 11:18:10
+Reference: VNC1
+Analyzer: timesync_offsets.py --ref VNC1 --channels VNC1,VNC2,VNC3,BCDM1,BCDM2,BCDM3,BCDM4
+  (same 7 channels as A and B, so the headline spread stays comparable)
+
+C load: software_update_buildname_2026-09-18_10-01-30, 10:01:30-10:49:50, success, 0 failures
+  LOADED : emulator_zynq, quad_inverter_lru_zynq, fcc_lru_zynq, aircraft_lru_zynq,
+           vehicle_sensor_lru, vehicle_sensor_emu
+  SKIPPED: ESCs (tttech_hercules_v2_12_6switch), Mission Displays (safe_rtos_e3950),
+           HRRs, Sim  -- "no build id/tag entered", deliberate
+
+LRU           n    mean_us    std_us    min_us    max_us
+VNC1 (ref)  500      0.000     0.000     0.000     0.000
+VNC2        500      6.240     8.116   -10.000    30.000
+BCDM1       500      4.920     5.039   -10.000    10.000
+BCDM2       500      5.080     5.196   -10.000    20.000
+BCDM3       500      6.220     5.506   -10.000    20.000
+BCDM4       500      4.820     5.037   -10.000    10.000
+VNC3        492      2.175     4.365   -10.000    10.000
+
+Per-pulse worst-case spread: mean 10.33 us, min 0.00, max 30.00  (492 pulses)
+LRU-to-LRU mean-offset span: 4.07 us
+
+NEW CHANNEL — CVR3 (tracked separately so it does not perturb the comparable spread):
+CVR3        500      4.800     5.036   -10.000    10.000
+  CVR3 is in family with the BCDMs (+4.8 us vs +4.8..+6.2 us). Adding it does NOT
+  change the worst-case spread (still 10.33/30.00), i.e. it arrived already
+  synchronized rather than as an outlier.
+
+CVR3 edge census, counted directly in all three CSVs:
+  A: 0 rising, 0 falling   (49,989,064 rows) -- SILENT, not merely untracked
+  B: 0 rising, 0 falling   (49,953,700 rows) -- SILENT
+  C: 500 rising, 500 falling, first rise -249.68271 s, last rise +249.31619 s
+  => CVR3 produces a clean 1 PPS across the whole C capture and produced nothing
+     at all in A or B. A and B only tracked 7 channels, so this was verified by
+     counting CVR3 transitions in the raw captures, not inferred from the tables.
+
+MEASUREMENT-FLOOR CAVEAT (important, and new at this magnitude):
+  100 kHz sampling = 10 us per sample. In C, std is ~4-8 us and nearly every
+  min/max is exactly -10/+10/+20 us, i.e. +/- one to two sample bins. The reported
+  10.33 us mean spread is about ONE sample bin. C is therefore at or near the
+  quantization floor of this setup: the true spread is <= ~10 us and cannot be
+  resolved further at 100 kHz. A and B (44.5 us spread) were comfortably above
+  the floor, so their numbers were real; C's are measurement-limited.
+  Resolving C properly needs the higher-rate triggered capture (lab-team#0w8d).
+
+VNC3 note: 493 rising edges vs 500 for every other channel (492 matched to a ref
+  pulse). Present in C; worth checking whether A and B showed the same deficit
+  before treating it as new.

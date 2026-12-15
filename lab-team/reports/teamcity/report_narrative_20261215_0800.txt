@@ -1,0 +1,107 @@
+S4SYSV FEATURE-HEALTH — Nightly Report · window 2026-12-14 08:00 → 2026-12-15 08:00 PT
+(critical-vs-noise lens · read-only · Maldini / teamcity-monitor · written 2026-12-15 08:20 PST)
+
+────────────────────────────────────────────────────────────────────
+DATA-SOURCE NOTE (read first)
+ · s4sysv-rollup.json last_night is STALE again: it still describes the previous window (12-13 → 12-14, CRITL 8 setup-aborts; rollup + tests.json updated 12-14 15:00, newest row 12-14 22:38Z). 10th night the rollup lags the 08:00 close, so rollup newly_clean = [] (feature and raw) is a stale-window empty, not "nothing newly clean". This narrative is rebuilt from read-only TeamCity GETs: 85 builds in nightly-report.json labs[] (fresh, generated 12-15 08:00), each build's env.FLIGHT_SCRIPT_FILE (→ S4SYSV scenario id), testOccurrences status:FAILURE per non-green build, classes from s4sysv-tests.json (critical / review / scaffolding / excluded) and the build-level crit/review/noise counts in nightly-report.json.
+ · Unit = lab × scenario variant, latest conclusive build wins (an earlier red superseded by a later green counts once, as the green). 69 units.
+ · LABELS: critical-tests-clean (critical/review tests ran + passed) · scenario-clean (every test passed) · Ready = critical-tests-clean · Failing = a critical/review fail · Never ran = no usable critical result (setup abort, cut by the 07:30 stop, cancelled).
+ · SCOPE: busy window. SCITL2 ran the full FlightSensors S4SYSV sweep overnight (13 scenarios, 22:00 → 07:08). SCITL1 ran 34 one-scenario SaaS BDD builds (user-queued, adrian.aviles). CRITL ran FSCI + a SaaS batch. Most of it is user/re-added-on-stop triggered, not the scheduled composites (see CI-CONFIG).
+
+════════════════════════════════════════════════════════════════════
+FLEET HEADLINE — LAST NIGHT (12/14 08:00 → 12/15 08:00)
+
+★ 41 of 69 lab-scenarios critical-tests-clean (59.4%) = 41 Ready / 17 Failing / 11 Never ran.
+  Of the 58 units that produced a conclusive result: 41 Ready / 17 Failing (70.7% Ready). The 11 Never-ran are lab/CI state (setup aborts + the 07:30 stop), not feature health.
+  Scenario-clean (every test passed): 37 of 69.
+  Coverage: SCITL1, SCITL2, CRITL ran · ITL1, MCL = DARK (zero builds, no schedule expected this window).
+  vs last window (12-13 report): 12.5% on 16 units — a quiet Sunday night; not comparable. This window is the first with a full SCITL2 S4SYSV sweep in several nights.
+
+PER LAB
+ • SCITL2 — 13 of 14 critical-tests-clean (92.9%) = 13 Ready / 0 Failing / 1 Never ran. Scenario-clean 11 of 14.
+     Ready (all 3 vsc variants unless noted): 2896 static-pressure drift 134/0, 8660 static-pressure freeze 137/0, 2904 AoSS 144/0, 3003 VSC loses ADM 230/0, 8649 AoSS bias 150/0, 8650 AoSS noise 141/0, 8654 AoA freeze 146/0, 8653 AoA noise 138/0, 8657 dyn-pressure stuck-diff 143/0, 8658 static-pressure bias 131/0, 8675 ADM bias 82/0 (60 kt vsc1 only).
+     Ready, PARTIAL: 2901 AoA drift (91 passed, 40 ignored) and 8652 AoA bias (89 passed, 39 ignored) — one of three variants in each died at test_setup (SetTuningParameterException "unable to set [1095039444] tuning parameters" after 30 retries, FM-023, scaffolding); the other two variants ran clean. Not scenario-clean; the lost variant is a coverage hole, not a feature fail.
+     Never ran: FSCI BDD (38503206) — cut by the 07:30 PST cron stop at 07:31 (20 passed before the stop; the "failing test" is the interrupted_by_stop marker).
+ • CRITL — 10 of 21 critical-tests-clean (47.6%) = 10 Ready / 4 Failing / 7 Never ran. Scenario-clean 9 of 21.
+     Ready: FSCI Wingborne 200/0 (clean), S4SYSV-6330 QuadPhy loss 99/0, 1954 / 3047 / 6191 clean, 6173 (vsc2 60 kt 190/0 and vsc3 120 kt 195/0), 2691 (40 kt vp1b and 80 kt vp3a, 75/0 each). FSCI no_reposition Ready-PARTIAL: 81 passed / 18 ignored — a sub-run died at test_setup__scripted_flight_successfully_initialized (CrewAlertStatusUnavailableException, BATT FIRE CAS, FM-145, known).
+     Failing: 4 — see REAL BREAKS (2495 ×2, 13278, one GPS-fault scenario).
+     Never ran: 7 — see NEVER RAN.
+ • SCITL1 — 18 of 34 critical-tests-clean (52.9%) = 18 Ready / 13 Failing / 3 Never ran. Scenario-clean 17 of 34. (All user-queued SaaS one-scenario builds; no scheduled nightly on SCITL1.)
+     Ready includes 6166, 6441, 6451, 6452, 6455, 6990, 8672, 8652, 8653, 3163, 4151, 4153, 4399, 11780, 11809, 12505, 2896 (all 0 fails) and 7267 (49/1 — one scaffolding fail only).
+ • ITL1, MCL — DARK.
+
+★ NEWLY CLEAN (celebrate)
+ · rollup newly_clean.raw / feature = [] (stale window — ignore). From the build history in this window:
+ · SCITL2 2896 (static-pressure drift) 134/0 and 8660 (static-pressure freeze) 137/0 — BOTH now complete on all 3 vsc variants. Last window 8660 had only vsc1 (49/0) and 2896 was cancelled with 0 tests; 12-12 8660 was 93 passed but red on the Upload-Results exit-code (FM-054).
+ · CRITL FSCI Wingborne — 96 passed / 26 failed (24 review, setup-abort-prone lab_configuration HVDC retries) at 12-14 12:05 → 200/0 clean at 01:16. The eFly→eLoad softkey failures that plagued Wingborne on SCITL2/CRITL 12-10→12-13 did NOT recur.
+ · CRITL 6173 — red 188 passed / 1 critical (test_verify_aircraft_on_ground) + 1 review at 16:50 → clean 195/0 at 17:16 and 190/0 at 20:38.
+ · SCITL2 — 11 of 13 S4SYSV scenarios fully scenario-clean (2901/8652 partial). Note 8649 and 8675 are clean on SCITL2 but NOT on SCITL1 — see REAL BREAKS.
+
+════════════════════════════════════════════════════════════════════
+REAL BREAKS — Failing scenarios, critical-first, most-broken first
+(N = critical-class fails; "noise" = scaffolding/excluded fails in the same build, de-emphasized)
+
+ CRITICAL-CLASS (12)
+  1. SCITL1 3012 loss of all inceptor inputs, vsc2 60 kt (38495170) — 102 critical + 15 review fails, 95 passed. Lead: test_verify_injected_fault__vsc_2_reports_false_for_all_applicable_primary_sensors_and_switches; bulk is the ISM-input switch/proportional health-status checks (…check_health_statuses__switches_after_injecting_fault ×24, …after_clearing_the_fault__switches ×24, …proportional_inputs ×12 ×2). Also review: test_land_airplane, test_post_flight_verification_sim_quality, test_transition_to_eload. FM-079.
+  2. SCITL1 8667 erroneous static-pressure drift, GPS failed, vsc2 60 kt (38495188) — 45 critical fails, 60 passed. Lead: test_check_for_fcc_cbits_for_gps ×45 (FCC BIT for GPS never found — NotFoundBIT family). FM-557. No noise.
+  3. SCITL1 3565 loss of remote 3A ISP, 120 kt (38495164) — 12 critical fails, 43 passed (+12 noise). Lead: test_verify_vsc_1_is_reporting_invalid_values_after_injecting_fault, test_check_for_vsc_cbits; noise = test_check_for_fcc_cbits / ism-output / fault_removed ×6 each. FM-079.
+  4. SCITL1 1724 CLAW fly-mode safety interlocks (38495193) — 9 critical fails, 51 passed (+5 scaffolding). Lead: test_verify_aircraft_made_it_into_fly_mode; test_verify_motor_state_after_fault_injection ×8; scaffolding = test_initialize_aircraft_to_load_mode, fail/reset aileron 1+2 and ruddervator 4+5. FM-002.
+  5. SCITL1 8649 AoSS bias, 55 kt vsc2 (38495166) — 6 critical fails, 44 passed. Lead: test_verify_failing_cbits__vnc ×3, __fcc ×3. FM-087. NOTE: the SAME scenario 8649 is Ready (150/0) on SCITL2 → lab/build-specific to SCITL1.
+  6. SCITL1 8213 erroneous altitude drift, vnc3 120 kt (38495200) — 4 critical + 1 review, 34 passed, 55 ignored (+2 noise). Lead: test_verify_injected_erroneous_altitude; test_check_for_cbits ×3; review: test_post_flight_verification_sim_quality. FM-008.
+  7. SCITL1 1817 loss of … 120 kt (38495173) — 4 critical, 75 passed (+33 noise). Lead: test_verify_vsc_1_is_reporting_invalid_signals_after_injecting_faults; RH lateral/longitudinal/directional ISM health ×3 each. FM-079.
+  8. CRITL GPS-valid fault-injection (38487564 → 38487565; FLIGHT_SCRIPT_FILE empty — scenario id not recorded) — 12 fails then 4 critical on re-run, 193 passed. Lead: test_verify_the_gps_valid_fault_injection ×4. FM-079. (Scenario id unknown: ask the dashboard owner to record it for SaaS builds with a blank FLIGHT_SCRIPT_FILE.)
+  9. CRITL 2495 aileron-1 output-resolver oscillation, 60 kt (38483862) — 2 critical + 25 review, 29 passed. Lead: test_verify_the_aileron1_fail_cas_message, test_verify_the_aileron1_csa_remains_inactive_after_fault_removal; review: aileron1 CSA/oscillation/CBIT checks, remaining-actuators-active ×9, control-authority-retained ×9. FM-037.
+ 10. SCITL1 8675 ADM bias, 160 kt (38495180) — 3 critical, 79 passed. Lead: test_check_for_cbits_reported_by_vnc ×3. FM-087. Same scenario is Ready (82/0) on SCITL2 → SCITL1-specific.
+ 11. SCITL1 6172 50 kt vsc1 (38495172) — 2 critical, 76 passed. Lead: test_check_health_statuses__fccs_still_reports_validfailed_for_angle_of_attack; test_verify_faulted_vsc_reports_clear_faults. FM-008.
+ 12. SCITL1 8656 vsc1 35 kt (38495183) — 1 critical, 49 passed. Lead: test_verify_that_fault_got_cleared (FailedAsyncTasks, same shape as 8659/12796). FM-009.
+
+ REVIEW-CLASS ONLY (5)
+ 13. CRITL 13278 ESC/FCC initialization verification (38487354, rerun 38504780 at 06:15) — 36–37 review fails, 271 passed — IDENTICAL on both runs: test_verify_fcc_ism_persistence_counters_are_zero_after_initialization ×21, test_verify_no_fcc_ism_channel_is_latched_failed_after_initialization ×15 (+ test_land_the_airplane ×1 on the first). Deterministic, not flaky. FM-533.
+ 14. CRITL 2495 ruddervator-2 oscillation, 100 kt (38494992) — 26 review, 30 passed. Lead: remaining-actuators-active-before-injection ×9, control-authority-retained ×9, ruddervator2 resolver CBITs nominal ×2 (same family as #9). FM-037.
+ 15. SCITL1 7000 CLAW vertical axis (38495196) — 4 review, 13 passed. Lead: test_height_rate_commands_at_100_knots[...] ×4 — "Average derivative rate of change out of expected bounds" (drift-bounds family). FM-069.
+ 16. SCITL1 11791 (38495202) — 4 review (+1 scaffolding), 19 passed, 55 ignored. Lead: test_transition_aircraft_to_efly_from_eload, test_verify_cmessages_of_efly_from_eload, test_transition_aircraft_to_eload_from_efly. FM-096. eFly↔eLoad transition family.
+ 17. SCITL1 12796 (38495168) — 1 review, 16 passed. test_verify_acceleration_equals_015g_after_dtw_gps_failure. FM-009.
+
+ CROSS-LAB / CROSS-UNIT REPEATS (patterns worth a single look)
+  · SCITL1-only divergence: scenarios 8649 and 8675 are Ready on SCITL2 (150/0, 82/0) but Failing on SCITL1 with cbits failures — and SCITL1 also fails 8667 (fcc_cbits_for_gps), 3565 (fcc/vsc cbits), 8213 (cbits). A "check_for_*cbits / ISM health-status" family across 5+ SCITL1 scenarios that SCITL2 does not show = suspect SCITL1 lab/software-image difference before blaming each feature. One look at SCITL1 vs SCITL2 loaded build / BIT-name mapping, not five tickets.
+  · ISM health-status family: SCITL1 3012, 3565, 6172, 1817, 8675 (the ×24/×12 check_health_statuses…switches/proportional pattern).
+  · CRITL 2495 — same 'remaining actuators active / control-authority retained' ×9/×9 on both the aileron-1 (60 kt) and ruddervator-2 (100 kt) variants → one root cause.
+  · eFly↔eLoad transitions: SCITL1 3012 (transition_to_eload), SCITL1 11791 (×3), CRITL 6173 (transition_to_eload, since cleared on rerun) — known family; Wingborne softkey itself did not recur.
+  · CRITL 13278 — identical 21+15 on two runs 15 h apart: deterministic.
+
+════════════════════════════════════════════════════════════════════
+NEVER RAN (no usable critical result — don't read as clean OR as broken)
+ · CRITL 10584 vp actuator runaway — 3 variants (100 kt vp3 38475580, 120 kt vp3 …581, 120 kt vp6 38476787): test_setup → InterfaceExceptions.SystemAssertedException "Sim components asserted!" (FM-487), 0 passed.
+ · CRITL 2640 tilt — 60 kt (38476788) and 80 kt (38451334): same "Sim components asserted!" test_setup abort (FM-487), 0 passed.
+ · CRITL 2691 100 kt vp3 (38495001) — test_setup AircraftModeFailedToSet (eFly; all 3 stay ePreFly, FM-012), 3 passed / 71 ignored; 2691 120 kt vp6 (38495005) — lab_configuration FailedToSetHVDCVoltageException "Alarm Voltage 24.0-27.0 V after 5 retries, last {1:25.0, 2:25.8, 3:0.0, 4:26.1}" (FM-026) — rail 3 reads 0.0 V.
+ · SCITL1 6168 0 kt erroneous remote 1B RHI (38495201) — test_setup MaintenanceHostApiError 500 "Device 192.168.145.61 is not reachable; refusing to reset a disconnected node" (FM-055). A lab node was unreachable.
+ · SCITL1 41 (38495205) and 8671 (38495206) — cancelled by the 07:28/07:30 PST stop (Canceled / interrupted).
+ · SCITL2 FSCI BDD (38503206) — cut by the 07:30 stop (above).
+ Don't read these as clean.
+
+NOISE / SETUP (de-emphasized — never the headline)
+ · lab_configuration / setup aborts: CRITL "Sim components asserted!" ×5 units (FM-487, 12-14 morning, 0 passed) — this window's dominant CRITL setup family; the HVDC alarm-rail-3 reading 0.0 V on 2691 vp6; SCITL1 6168 node 192.168.145.61 unreachable; SCITL2 SetTuningParameter ×2 variants (FM-023) and CRITL CAS BATT FIRE (FM-145). No PoDL-REMOTE aborts this window (yesterday's 8 are gone; the CRITL lab launches again).
+ · Cancelled by stop: SCITL2 FSCI (interrupted_by_stop), SCITL1 41 + 8671.
+ · SCAFFOLDING noise alongside Ready units: SCITL1 7267 (49/1, test_take_off_and_test_flight_condition AttitudeValueNotReached — FM-425), CRITL 2691 100 kt (above), SCITL2 2901/8652 (above). EXCLUDED/harness: 1 lab_configuration per setup-abort build.
+ · IGNORED (skipped after a setup death): SCITL2 40+39, CRITL FSCI 18, SCITL1 8213 55 / 11791 55 / 6168 90, CRITL 10584 103 — these skipped tests are the cost of the setup deaths above, not feature fails.
+ · FSCI no_reposition: partial (81 passed / 18 ignored; FM-145); not a feature fail.
+
+DATA-QUALITY WATCH (standing 2026-10-20; visibility only, no Kata)
+ · nightly-report.json data_quality.no_verification (generated 12-15 08:00 PST, fresh): 0 of 198 tests have no verification (scripted-flight 0, hardware-emulation 0, unknown 0). total_tests 198 (was 197 on 12-13: +1 test added; no no-verify gap introduced). changes.new = [] · changes.resolved = [] (baseline_established = false). No NEW scripted-flight no-verify to flag to Ronaldinho/Adrian; no scripted-flight test gained a verify this window. Hardware-emulation: none flagged (expected set, mention lightly).
+
+════════════════════════════════════════════════════════════════════
+CI-CONFIG / INFRA (my lane)
+ · Composites still STRANDED (#5r2c, 4th+ night): full_system_ci_bdd_scitl_{1,2}_nightly plus SCITL2Nightly FSCI / FSCI-Wingborne / Grafana-upload chain are queued with "no idle compatible agents" (agents now disconnected — see next). Both SCITL cron schedules are fine (start 22:00 daily / stop 07:30 Mon-Fri, no mismatch). The S4SYSV work that actually ran was user/re-added-on-stop triggered, so the scheduled nightly composites delivered NOTHING this window except the CRITL schedule's 6330 at 13:08 PT. Recommend (Rashad/Supervisor gate): review the composites' agent requirements vs the agents' compatible-parameters.
+ · Agents: itl-sim03 and itl-sim05 disconnected (07:30 cron stop, expected); critl-sim01 connected. Queue 88.
+ · The 07:30 stop cut a running SCITL2 FSCI and two SCITL1 user builds again — stop-cron vs user/queued-run overlap (recommend a drain/grace before the stop, or a skip when builds are mid-flight).
+ · SaaS builds with blank FLIGHT_SCRIPT_FILE (CRITL GPS-valid, 38487564/565) lose their scenario id → can't classify against tests.json (see #8).
+ · s4sysv-rollup.json last_night stale 10 nights running (window mismatch): the dashboard's rollup-driven numbers lag; this narrative is the live read.
+
+════════════════════════════════════════════════════════════════════
+ROUTING
+ · SETUP-ABORT / lab_configuration → Gattuso (via Supervisor gate): CRITL "Sim components asserted!" (10584 ×3, 2640 ×2; FM-487); CRITL 2691 vp6 HVDC alarm rail 3 = 0.0 V; SCITL1 node 192.168.145.61 unreachable (6168); SCITL2 SetTuningParameter variant deaths (FM-023).
+ · REAL TEST FAILURE → Ronaldinho + Buffon: SCITL1 3012 (102 critical, ISM-input checks), 8667 (45, fcc_cbits_for_gps), 3565, 1724, 8649, 8213, 1817, 8675, 6172, 8656; CRITL GPS-valid, 2495 (aileron-1 / ruddervator-2), 13278 (deterministic 21+15); review-only: 7000, 11791, 12796. Start with the SCITL1-vs-SCITL2 cbits divergence.
+ · CI-CONFIG → my lane / Rashad: nightly composites strand (#5r2c); stop-cron mid-build overlap; blank FLIGHT_SCRIPT_FILE on SaaS builds.
+NEED: Ronaldinho + Buffon — SCITL1 cbits / ISM-health failures (3012, 8667, 3565, 1724, 8649, 8675, 8213, 1817) while SCITL2 is Ready on 8649/8675: check SCITL1 loaded software / BIT-name mapping first; plus CRITL 13278 deterministic persistence-counter fails and 2495 actuator-authority checks.
+NEED: Gattuso (via Supervisor) — CRITL "Sim components asserted!" on 10584/2640 (FM-487), HVDC alarm rail 3 reading 0.0 V (2691 vp6), SCITL1 node 192.168.145.61 unreachable (6168).
+NEED: Rashad/Supervisor — approve review of nightly composite agent requirements (full_system_ci_bdd_scitl_{1,2}_nightly strand with idle agents, #5r2c) and a grace before the 07:30 stop so builds are not cut mid-run.

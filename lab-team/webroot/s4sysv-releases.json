@@ -1,0 +1,97 @@
+{
+  "updated": "2026-12-15 08:20",
+  "tags_checked": 21,
+  "tags_resolved": 19,
+  "missing": [
+    "tc-buildid-37292922",
+    "tc-buildid-37414859"
+  ],
+  "by_usid": {
+    "d164fd591f23ce3d": {
+      "released": "2026-09-11",
+      "tag": "s4tc-v3.11-b001",
+      "sha": "2ef973d40ff78dcefab4ba1c80dd3b670cbca619"
+    },
+    "9bfcc81bed027628": {
+      "released": "2026-09-21",
+      "tag": "s4tc-v3-b284",
+      "sha": "73ddc3f406749f390ab87c3abbc32a3dec0ab833"
+    },
+    "b670485ce748fc79": {
+      "released": "2026-09-25",
+      "tag": "s4tc-v3.11-b002",
+      "sha": "2156104350f4beff32288b0cac6f0346befaaeae"
+    },
+    "292f14aaa54e3844": {
+      "released": "2026-09-23",
+      "tag": "s4tc-v4-b169",
+      "sha": "b9b9d45018301cae516ca4f92b3cf32163d19314"
+    },
+    "b3f4db06baeae748": {
+      "released": "2026-10-04",
+      "tag": "s4tc-v4-b177",
+      "sha": "334038e72262bebbfda07bf4bc7cdbe818c6fbd0"
+    },
+    "e0d3a235d17ecbf2": {
+      "released": "2026-10-07",
+      "tag": "s4tc-v3-b289",
+      "sha": "16a46270b2dd0a6b90c64e2a2b7146bb53603ec5"
+    },
+    "126da3ed1b05f598": {
+      "released": "2026-10-23",
+      "tag": "s4tc-v3-b297",
+      "sha": "7b6a84835a14f186d0fb1e5decfe603dba555ac4"
+    },
+    "0f3d7b4eac457746": {
+      "released": "2026-10-23",
+      "tag": "s4tc-v4-b191",
+      "sha": "10251d2011a348a37aac31cd57bc0e0bf391ff2b"
+    },
+    "d1c98f60da006156": {
+      "released": "2026-10-30",
+      "tag": "s4tc-v3-b301",
+      "sha": "40b3bcbeb50951a59812cedf153776de0bb5d608"
+    },
+    "61d1c05a880b3438": {
+      "released": "2026-11-02",
+      "tag": "s4tc-v3-b302",
+      "sha": "703a2311bb4f4370d689e798d461458cb9c8cfb5"
+    },
+    "be44ae6117a4e5a2": {
+      "released": "2026-11-12",
+      "tag": "s4tc-v3.13-b002",
+      "sha": "6f09c4be282589cc6a16bf219f2e4f14f6dfebc8"
+    },
+    "2454cd8b7c5bfe64": {
+      "released": "2026-11-20",
+      "tag": "s4tc-v3.13-b004",
+      "sha": "47755cc4e51556e75b4c260fcd67a50fb550478e"
+    },
+    "ebd59c305fcd542b": {
+      "released": "2026-12-05",
+      "tag": "s4tc-v3.13-b010",
+      "sha": "2f24e754d92cbb7e5954764693b98dd9953c5989"
+    }
+  },
+  "by_tag": {
+    "s4tc-v3.11": "2026-09-11",
+    "s4tc-v3-b284": "2026-09-21",
+    "s4tc-v3.11.01": "2026-09-25",
+    "s4tc-v4-b169": "2026-09-23",
+    "s4tc-v3-b285": "2026-09-28",
+    "s4tc-v3.12": "2026-09-21",
+    "s4tc-v4-b177": "2026-10-04",
+    "s4tc-v3-b289": "2026-10-07",
+    "s4tc-v3-b297": "2026-10-23",
+    "s4tc-v3-b296": "2026-10-23",
+    "s4tc-v4-b191": "2026-10-23",
+    "s4tc-v3-b301": "2026-10-30",
+    "s4tc-v3-b302": "2026-11-02",
+    "s4tc-v3.13": "2026-11-03",
+    "s4tc-v3.13-b002": "2026-11-12",
+    "s4tc-v4-b193": "2026-11-05",
+    "s4tc-v3.13-b004": "2026-11-20",
+    "s4tc-v3.13.02": "2026-12-05",
+    "s4tc-v3.13.01": "2026-11-20"
+  }
+}

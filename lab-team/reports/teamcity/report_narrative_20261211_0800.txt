@@ -1,0 +1,114 @@
+S4SYSV FEATURE-HEALTH — Nightly Report · window 2026-12-10 08:00 → 2026-12-11 08:00 PT
+(critical-vs-noise lens · read-only · Maldini / teamcity-monitor · written 2026-12-11 08:20 PST)
+
+────────────────────────────────────────────────────────────────────
+DATA-SOURCE NOTE (read first)
+ · s4sysv-rollup.json last_night is STILL the window 12-09 08:00 → 12-10 08:00 (rollup updated 12-10 15:00, tests.json 12-10 15:00; 6 of 16 tests critical-tests-clean).
+   nightly-report.json "summary" repeats that same stale line. That is yesterday's report and is NOT re-credited here. As on the last 5 nights, this narrative is
+   rebuilt live: labs[] (generated 08:00 PST) + read-only TeamCity GETs (113 builds, 0 errors): env.FLIGHT_SCRIPT_FILE per build for the scenario variant,
+   testOccurrences status:FAILURE for every non-clean build, classes from s4sysv-tests.json (critical / review / scaffolding / excluded), prior run of each config.
+ · Unit = lab x scenario variant (one flight script at one speed / iteration); the LATEST conclusive build wins; canceled / agent-stopped builds are not conclusive.
+   Failing = a critical- or review-class fail in the latest run (critical-class shown first). Ready = critical/review tests ran + passed.
+   Never ran = no critical test executed (setup death, passed ~0, or "mostly IGNORED": ignored > passed, or stopped mid-run).
+ · LABELS: critical-tests-clean (critical/review tests ran + passed) · scenario-clean (every test passed) · Ready / Failing / Never ran.
+ · SCOPE: 12-10 08:00 → 12-11 08:00 spans a full DAY of user-triggered SaaS BDD runs on SCITL1/CRITL plus the overnight scheduled SCITL2 sweep + CRITL FSCI chain. It is a
+   hand-picked scenario set, NOT comparable with the rollup's per-test figures or with 12-10's 71.2% (that was a smaller, mostly-overnight set).
+
+════════════════════════════════════════════════════════════════════
+FLEET HEADLINE — LAST NIGHT (12/10 08:00 → 12/11 08:00)
+
+★ 47 of 98 lab-scenarios critical-tests-clean (48.0%) = 47 Ready / 44 Failing / 7 Never ran.      (12-10: 71.2% on 52 units — different, smaller set)
+  Scenario-clean (every test passed): 42 of 98 — the other 5 Ready units carry scaffolding / excluded noise only.
+  Of the 44 Failing: 26 have a CRITICAL-class fail, 18 are REVIEW-only. Most of the raw fail count is noise or one-family repeats — see NOISE.
+  Stories, kept apart:
+   1. SCITL2 IS THE CLEAN LAB: scheduled sweep 12 Ready / 0 Failing / 2 Never ran (85.7%) — zero feature breaks. The only reds are setup deaths and the 07:30 stop.
+   2. SCITL1 ran a big user-triggered day (58 units): 25 Ready / 30 Failing / 3 Never ran (43.1%). 19 failing units carry a CRITICAL fail, dominated by TWO families:
+      CAS CrewAlertIds-not-shown (10 units incl. 1 CRITL) and VSC "invalid values after fault injection" TimeoutError (3547 120 kt, 3546, 7267).
+   3. CRITL: 26 units, 10 Ready / 14 Failing / 2 Never ran (38.5%); FSCI-BDD PASS + FSCI Wingborne PASS (nightly chain 2/2 green). The 10584 VP-actuator-runaway sweep is the lead break.
+   4. ITL1 DARK · MCL DARK = zero builds = coverage gap (infra), NOT feature results.
+  ★ Newly clean: 5 real red → Ready flips (see CELEBRATE). Watch: 2691 0 kt + 140 kt (clean last window) are failing again on CRITL.
+
+════════════════════════════════════════════════════════════════════
+PER LAB
+
+CRITL (critl-sim01) — RAN · 38.5% critical-tests-clean (10 of 26) = 10 Ready / 14 Failing / 2 Never ran
+  Nightly chain: FSCI-BDD PASS, FSCI Wingborne PASS (2/2). Ready (10): 10584 hover VP1, 1954 0 kt, 2640 60 kt, 3547 0 kt, 6173 0 kt, 6555, 6999, 8673 VNC1/2/3 (9 scenario-clean + 6173 with 7 excluded).
+  Failing (14): 7 CRITICAL-class (10584 x4, 3048 x2, 8213), 7 REVIEW-only (13278, 3047, 6990, 2691 x2, 10584 hover VP3 / 40 kt VP1).
+  Never ran (2): 12949 (3 passed / 92 IGNORED, scaffolding fail) and 10584 100 kt VP1 (21 passed / 77 IGNORED, scaffolding fail) — setup deaths hidden in a green-looking count.
+
+SCITL1 (itl-sim05) — RAN · 43.1% critical-tests-clean (25 of 58) = 25 Ready / 30 Failing / 3 Never ran
+  Ready (25): 12415, 12419, 12505, 13261, 2896, 2901, 3003, 3032, 3047 VNC3, 3108, 3163, 4151, 6171, 6249, 6299 it_3, 6442, 6443, 6451, 6452, 6453, 6456, 7477, 8655, 8658 (+10670 with one scaffolding fail).
+  Failing (30): 19 CRITICAL-class, 11 REVIEW-only (see REAL BREAKS). Never ran (3): 6168 0 kt and 10584 60 kt (both lab_configuration HVDC abort, passed 0), 8674 60 kt (36 passed / 93 IGNORED, 1 excluded fail).
+
+SCITL2 (itl-sim03) — RAN (scheduled nightly) · 85.7% critical-tests-clean (12 of 14) = 12 Ready / 0 Failing / 2 Never ran
+  Ready (12): 6169 120 kt, 6172 120 kt*, 6299 it_1, 8651*, 8655, 8656, 8659, 8664, 8667, 8668, 8675*, 8677   (* one scaffolding setup fail, 42-78 ignored — treat as provisional).
+  Never ran (2): 2898 (44 passed / 91 IGNORED, MaintenanceHostApiError) and 8660 (killed by the 07:30 stop, "Build agent shutdown").
+  The sweep is 14 builds in; many more stay queued and roll to tonight — a capacity matter (CI-CONFIG), not a failure.
+
+ITL1 — DARK (0 builds).   MCL — DARK (0 builds).   DARK = infra coverage gap, not feature results.
+
+════════════════════════════════════════════════════════════════════
+REAL BREAKS — Failing scenarios, critical-first, most-broken first
+
+ CRITICAL-class (26 units: 19 SCITL1, 7 CRITL)
+ 1. SCITL1 3547 120 kt loss of remote 1B RHI — CRITICAL 29 (+30 excluded fan-out; 103 passed). Lead `test_verify_vsc_2_is_reporting_invalid_values_after_injecting_the_faults` TimeoutError.
+ 2. SCITL1 3546 60 kt loss of remote 1C RHI — CRITICAL 24 (+35 excluded). Lead `test_verify_fault_injection__vsc_3_reports_false_for_rh_lateral_longitudinal_directional_…` TimeoutError.
+ 3. SCITL1 7267 60 kt loss of LHI primary position sensing — CRITICAL 7 (+3 excluded). Lead `test_verify_vscs_are_reporting_invalid_values_after_injecting_fault` TimeoutError.
+    → #1-3 are ONE family: VSC never reports invalid after the RHI/LHI fault is injected (same shape as 7266 / 1954 last window). Highest-value repeat for Ronaldinho+Buffon.
+ 4. CRITL 3048 VNC2 60 kt + VNC3 120 kt loss of GPS/IMU — CRITICAL 4 each (+4 review on VNC2). Lead `test_verify_the_gps_valid_fault_injection` TimeoutError.
+ 5. CRITL 10584 VP actuator runaway — 60 kt VP3 (CRITICAL 1), 120 kt VP6, 60 kt VP6, 120 kt VP3 (CRITICAL 1 + 5 review each). Lead `test_check_airspeed_and_height_after_the_transient`:
+    "Timed out trying to wait for value == 60.0". 4 of 6 variants fail the transient check; hover/40 kt fail only review-class (flight-controller reset to Load mode).
+ 6. SCITL1 CAS-NOT-SHOWN family (10 units incl. CRITL): lead `test_check_for_cas_messages` → `VerifyCmessageException: Failed to verify eMissionDisplayActiveCrewAlertsMessage.CrewAlertIds contains N`
+    (N = 56 on 2893; 59 on 5437; 258 on CRITL 8213). Units: SCITL1 2893 it_1, 2878 it_2, 12988 it_1, 5437 it_3, 6267 it_1, 6279 it_1, 6271 it_1, 9743 it_2, 6329 it_2 (CRITICAL 5), CRITL 8213 VNC2 0 kt (+32 excluded).
+    Cross-lab repeat → this is a CAS/crew-alert product or test-data issue, not a lab.
+ 7. SCITL1 9400 CLAW variable-pitch command response — CRITICAL 2: `test_inverters_torque_command_is_not_zero_after_reset` → eQuadInverterUpdateCommandMessage.DriveMotorTorqueCommandInNewtonMetre != 0.0.
+ 8. SCITL1 6328 it_3 / 6331 it_1 / 6329 it_2 loss of data through QuadPHY — 6328 lead `test_verify_txrx_transients_of_redundant_esc` TimeoutError: False; 6270 it_3 MDC: faulted-network verify False.
+ 9. SCITL1 2904 60 kt VSC1 sideslip drift — CRITICAL 2: `test_check_for_cbits_reported_by_vnc` → CannotVerifyCondition VehicleSensorPressureAltitudeChannel1FaultIsolationNominal not met.
+10. SCITL1 6255 it_3 (QI-3B loss of power+data CAS) and 2639 30 kt tilt-output-resolver freeze (CRITICAL 1 + review + scaffolding; quad-inverter actuator-state 1.3631 vs 1.3345 current).
+
+ REVIEW-only (18 units — lead test shown; none carries a critical-class fail)
+   CRITL: 13278 (38 review: FCC ISM persistence counters not zero after init), 3047 VNC1, 6990, 2691 0 kt + 140 kt (input-resolver feedback does not show injected oscillation), 10584 hover VP3 / 40 kt VP1.
+   SCITL1: 10566 (36 review, propulsion-unit state transitions), 39 (15), 2691 0 kt + 140 kt (15 each; VP control-sensor CBITs not nominal before injection), 10623 (7), 2677 (5), 4176 (5),
+   11768 (4), 2629 (3 + 23 ignored), 12565 (4: VP3 not at feather >70°), 6169 60 kt (test_land_airplane).
+ CROSS-LAB REPEATS: 2691 0/140 kt (CRITL + SCITL1, both review); 10584 (CRITL fail, SCITL1 60 kt setup-abort); 3547 (SCITL1 120 kt FAIL vs CRITL 0 kt Ready — lab/speed divergent); 6169 (SCITL1 60 kt review fail vs SCITL2 120 kt Ready).
+
+════════════════════════════════════════════════════════════════════
+NOISE — kept apart, never the headline
+ · Excluded / harness fan-out: 3547 (+30), 3546 (+35), 8213 (+32), 6173 (7), 7267 (3) — the ISM / health-status / MDC-CBIT harness families; 8674 and 6168 / 10584 SCITL1 "1 excluded" = lab_configuration.
+ · Scaffolding: SCITL2 6172 / 8651 / 8675 / 2898 `test_setup` (WaitForReadyException on antenna-tracker / dual-radio components; MaintenanceHostApiError 500 "Device 192.168.145.62 not reachable"; SetTuningParameterException).
+ · lab_configuration setup aborts: SCITL1 6168 0 kt and 10584 60 kt — FailedToSetHVDCVoltageException, Alarm Voltage 24.0-27.0 V after 5 retries, pack channel 3 at 0.0 V on 6168 (rotating pack — it was a different channel on earlier nights). 
+ · Stopped by the 07:30 cron: SCITL2 8660 (Never ran); other queued builds are re-added for tonight, as expected.
+ · IGNORED: 12949 (92), 10584 100 kt (77), 2898 (91), 8674 (93), 8675 (78), 6172 (78), 8651 (42) — setup death hiding behind "N passed". Read the ignored count, not the pass count.
+ · Known FM-071 "N passed + exit code 1" Upload-Results step on several SCITL2 builds with 0 failing tests — not a feature result.
+
+════════════════════════════════════════════════════════════════════
+CELEBRATE — newly clean this window (red in the prior run → Ready now)
+ ★ SCITL1 4151 CLAW flight-path limit (13 passed, scenario-clean)
+ ★ CRITL 6555 erroneous IMU common-mode GPS-failure bias (182 passed, scenario-clean)
+ ★ CRITL 1954 0 kt loss of remote 2C LHI (93 passed, scenario-clean)
+ ★ CRITL 6173 VSC1 0 kt erroneous inceptor inputs (192 passed; only 7 excluded noise)
+ ★ CRITL 6999 CLAW vertical-axis hold (13 passed, scenario-clean)
+ Held: CRITL 3547 0 kt and 8673 VNC1/2/3 stay Ready. REGRESSION WATCH: 2691 0 kt + 140 kt were newly clean last window and are now failing review on CRITL again.
+ (The rollup's own newly_clean = 2691 / 3547 is the PRIOR window and is not re-credited.)
+
+════════════════════════════════════════════════════════════════════
+DATA-QUALITY WATCH (nightly-report.json data_quality.no_verification, standing since 2026-10-20)
+ · 0 of 196 tests have no verify (readiness denominator 196). SCRIPTED-FLIGHT list: EMPTY. Hardware-emulation: none (expected-only). Unknown: none.
+ · changes.new = [] · changes.resolved = [] — no new scripted-flight no-verify appeared (nothing to flag to Ronaldinho / Adrian); 2639's verify (gained 12-10) still holds. Visibility only, no Kata.
+
+════════════════════════════════════════════════════════════════════
+ROUTING + NEED
+ SETUP-ABORT / lab_configuration → Gattuso
+  · SCITL1 lab_configuration HVDC aborts (6168 0 kt, 10584 60 kt): Alarm Voltage 24-27 V not reached; pack channel 3 at 0.0 V — the dead channel rotates, so check the HVDC pack/PSU side.
+  · SCITL2 setup deaths (2898, 8660 stop, plus scaffolding setup fails on 6172 / 8651 / 8675): maintenance node 192.168.145.62 unreachable (the SCITL1 address, SCITL2's was .144.52 — confirm config),
+    WaitForReady timeout on antenna-tracker / dual-radio components, SetTuningParameterException.
+ REAL TEST FAILURE → Ronaldinho + Buffon
+  · VSC invalid-values-after-fault TimeoutError (3547 120 kt, 3546, 7267) — one root cause across 3 SCITL1 units, plus VNC loses-GPS 3048 on CRITL.
+  · CAS CrewAlertIds not shown (10 units, SCITL1 + CRITL 8213) — the biggest repeat family.
+  · 10584 VP-actuator-runaway transient check (CRITL, 4 of 6 variants) and the 2691 oscillation feedback regression (CRITL + SCITL1).
+ CI-CONFIG (my lane → Rashad / Supervisor)
+  · SCITL2 sweep capacity vs the 22:00→07:30 window (still ~35 min/build; the rest of the queue is stranded and rolls over every night). cron + service re-read via ssh: start `0 22 * * *`, stop `30 7 * * 1-5` (/etc/cron.d)
+    on both SCITL PCs; no mismatch. SCITL2 service shows `failed (Result: signal KILL)` since the 07:31 stop (cosmetic; the 22:00 start works).
+ NEED: Gattuso — SCITL1 HVDC alarm-voltage aborts + SCITL2 maintenance node .145.62 / WaitForReady setup deaths.
+ NEED: Ronaldinho + Buffon — the VSC invalid-values family, CAS CrewAlertIds family, 10584 transient, 2691 regression.
+ NEED: Rashad / Supervisor — decide SCITL2 sweep capacity (split nightly set or extend the window). No action taken; read-only throughout. No Kata (no new distinct failure signature).

@@ -1,0 +1,14 @@
+# Lab configuration monitor — DATA LAYER, session-independent (installed 2026-11-04)
+# Runs monitor.py every 2h; the live dashboard is pushed separately by a Claude session.
+7 */2 * * * /home/zoe.magnelia/jazz_band/roles/configuration-monitor/run_monitor_dataonly.sh
+# Catch-up: cron does not replay ticks missed while the box was off.
+@reboot sleep 90 && /home/zoe.magnelia/jazz_band/roles/configuration-monitor/run_monitor_dataonly.sh
+
+# Dashboard web server (static, session-independent) -> http://10.1.140.234:8234/  (flock-guarded; */5 line auto-restarts it if it dies)
+@reboot sleep 30 && setsid /home/zoe.magnelia/jazz_band/roles/configuration-monitor/serve_dashboard.sh >/dev/null 2>&1 </dev/null &
+*/5 * * * * setsid /home/zoe.magnelia/jazz_band/roles/configuration-monitor/serve_dashboard.sh >/dev/null 2>&1 </dev/null &
+0 */2 * * * /home/zoe.magnelia/jazz_band/tools/miles_sync/sync_miles_sources.sh >> /home/zoe.magnelia/jazz_band/tools/miles_sync/sync.log 2>&1
+
+# Quincy orchestrator tick — autonomous event-driven triage (enabled 2026-12-14 by Zoe)
+# run --live: live Polarion ingest + live SME dispatch + apply owner-approved memory writes.
+*/15 * * * * /home/zoe.magnelia/jazz_band/tools/quincy/quincy_tick.sh

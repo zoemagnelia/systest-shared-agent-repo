@@ -1,0 +1,365 @@
+{
+  "generated": "2026-12-15T09:25:02",
+  "hosts": {
+    "sim-scitl1": {
+      "cron": [
+        {
+          "script": "lab_power_poll.py",
+          "interp": "venv",
+          "syspy_flag": false
+        },
+        {
+          "script": "psu_watchdog.py",
+          "interp": "venv",
+          "syspy_flag": false
+        }
+      ],
+      "systemd": [
+        "sys blk-availability.service",
+        "sys lab-control-watch-sim.service",
+        "sys sim-daemon.service"
+      ],
+      "docker": [
+        "joby-glibc-shim:latest",
+        "artifactory.az.joby.aero/joby-docker-dev-local/vft-bridge-relay:latest",
+        "artifactory.az.joby.aero/joby-docker-dev-local/vft-bridge-relay:<none>",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/bridge:vft-6.0",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/unified:release"
+      ],
+      "glibc_want": "joby-glibc-shim:latest",
+      "venv": "present",
+      "reachable": true,
+      "flags": [],
+      "lab": "scitl1"
+    },
+    "maint-scitl1": {
+      "cron": [
+        {
+          "script": "/usr/bin/flock -n /tmp/flight-config-inh",
+          "interp": "other",
+          "syspy_flag": false
+        }
+      ],
+      "systemd": [
+        "sys blk-availability.service"
+      ],
+      "docker": [
+        "artifactory.az.joby.aero/joby-docker-dev-local/itl-maintenance-host-service:feature_S4TC-96093-esc-load-env.18",
+        "artifactory.az.joby.aero/joby-docker-dev-local/itl-maintenance-host-service:feature_S4TC-96093-esc-load-env.17",
+        "esc-glibc-fix:latest",
+        "joby-glibc-shim:latest",
+        "esc-fan-fix-test:24.04",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/fmt/services/bridge:latest"
+      ],
+      "glibc_want": "joby-glibc-shim:latest",
+      "venv": "absent",
+      "reachable": true,
+      "flags": [],
+      "lab": "scitl1"
+    },
+    "sim-scitl2": {
+      "cron": [
+        {
+          "script": "lab_power_poll.py",
+          "interp": "venv",
+          "syspy_flag": false
+        },
+        {
+          "script": "psu_watchdog.py",
+          "interp": "venv",
+          "syspy_flag": false
+        }
+      ],
+      "systemd": [
+        "sys blk-availability.service",
+        "sys lab-control-watch-sim.service",
+        "sys sim-daemon.service"
+      ],
+      "docker": [
+        "joby-glibc-shim:latest",
+        "artifactory.az.joby.aero/joby-docker-dev-local/vft-bridge-relay:latest",
+        "artifactory.az.joby.aero/joby-docker-dev-local/vft-bridge-relay:<none>",
+        "artifactory.az.joby.aero/joby-docker-dev-local/team-vft/apps/soi/services/sim-control-app:sim-control-stable-1.1",
+        "artifactory.az.joby.aero/joby-docker-dev-local/team-vft/apps/soi/services/sim-admin-app:sim-admin-stable-1.2"
+      ],
+      "glibc_want": "joby-glibc-shim:latest",
+      "venv": "present",
+      "reachable": true,
+      "flags": [],
+      "lab": "scitl2"
+    },
+    "maint-scitl2": {
+      "cron": [],
+      "systemd": [
+        "user flight-config-inhabited.service",
+        "user flight-config-remote.service",
+        "user lab-software-update.service",
+        "sys blk-availability.service"
+      ],
+      "docker": [
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/fmt/fast/services/server:develop-latest",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/fmt/fast/services/backend/test-definition-store:develop-latest",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/fmt/fast/services/backend/test-definition-store:<none>",
+        "joby-glibc-shim:latest",
+        "esc-glibc-fix:latest",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/bridge:vft-6.0.3"
+      ],
+      "glibc_want": "joby-glibc-shim:latest",
+      "venv": "absent",
+      "reachable": true,
+      "flags": [],
+      "lab": "scitl2"
+    },
+    "sim-critl": {
+      "cron": [
+        {
+          "script": "lab_power_poll.py",
+          "interp": "venv",
+          "syspy_flag": false
+        },
+        {
+          "script": "psu_watchdog.py",
+          "interp": "venv",
+          "syspy_flag": false
+        }
+      ],
+      "systemd": [
+        "sys blk-availability.service",
+        "sys sim-daemon.service"
+      ],
+      "docker": [
+        "artifactory.az.joby.aero/joby-docker-dev-local/vft-bridge-relay:latest",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/unified:release",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/bridge:vft-6.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/unified-server:vft-6.1",
+        "artifactory.az.joby.aero/joby-docker-dev-local/vft-bridge-relay:<none>",
+        "artifactory.az.joby.aero/joby-docker-dev-local/vft-bridge-relay:feature_S4TC-93067.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/webclient:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/server:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/bridge:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/webclient:release",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/db-pop:release",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/server:release",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/db:release",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/kafkads2vftserde:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/kafka2foreflight:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/kafka2client:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/cmsgudpconnector:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/server-db:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/webclient:soi-stable-15.2",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/bridge:soi-stable-15.2",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/server:soi-stable-15.2",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/kafka2client:soi-stable-15.2",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/kafkads2vftserde:soi-stable-15.2",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/database:soi-stable-15.2"
+      ],
+      "glibc_want": "joby-glibc-shim:latest",
+      "venv": "present",
+      "reachable": true,
+      "flags": [
+        "image-missing:joby-glibc-shim:latest"
+      ],
+      "lab": "critl"
+    },
+    "maint-critl": {
+      "cron": [],
+      "systemd": [
+        "sys blk-availability.service"
+      ],
+      "docker": [
+        "esc-glibc-fix:latest"
+      ],
+      "glibc_want": "joby-glibc-shim:latest",
+      "venv": "absent",
+      "reachable": true,
+      "flags": [
+        "image-missing:joby-glibc-shim:latest"
+      ],
+      "lab": "critl"
+    },
+    "sim-itl1": {
+      "cron": [
+        {
+          "script": "start_once.py",
+          "interp": "other",
+          "syspy_flag": false
+        },
+        {
+          "script": "lab_power_poll.py",
+          "interp": "venv",
+          "syspy_flag": false
+        }
+      ],
+      "systemd": [
+        "sys blk-availability.service",
+        "sys lab-control-watch-sim.service",
+        "sys sim-daemon.service"
+      ],
+      "docker": [
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/bridge:vft-6.1",
+        "artifactory.az.joby.aero/joby-docker-dev-local/vft-bridge-relay:latest",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/bridge:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/webclient:soi-stable-15.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/bridge:soi-stable-15.1",
+        "docker-pull.az.joby.aero/joby-software/vft-bridge-relay:release-latest",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/server:soi-stable-15.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/kafka2client:soi-stable-15.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/kafkads2vftserde:soi-stable-15.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/database:soi-stable-15.1"
+      ],
+      "glibc_want": "joby-glibc-shim:latest",
+      "venv": "present",
+      "reachable": true,
+      "flags": [
+        "image-missing:joby-glibc-shim:latest"
+      ],
+      "lab": "itl1"
+    },
+    "maint-itl1": {
+      "cron": [],
+      "systemd": [
+        "sys blk-availability.service"
+      ],
+      "docker": [
+        "joby-glibc-shim:latest",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/fmt/fast/services/server:develop-latest",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/fmt/fast/services/backend/test-definition-store:develop-latest",
+        "esc-glibc-fix:latest",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/bridge:vft-6.0.3",
+        "artifactory.az.joby.aero/joby-docker/team-vft/deployment/dotnet/net10/runner:develop-9999",
+        "artifactory.az.joby.aero/joby-docker/team-vft/deployment/dotnet/net10/builder:<none>",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/bridge:s4tc-1.10",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/bridge:s4tc-1.09"
+      ],
+      "glibc_want": "joby-glibc-shim:latest",
+      "venv": "absent",
+      "reachable": true,
+      "flags": [],
+      "lab": "itl1"
+    },
+    "mcl": {
+      "cron": [],
+      "systemd": [
+        "sys blk-availability.service",
+        "sys sim-daemon.service"
+      ],
+      "docker": [
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/unified-server:vft-6.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/bridge:vft-6.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/webclient:release",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/unified:release",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/db-pop:release",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/server:release",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/db:release",
+        "docker-pull.az.joby.aero/joby-simulation/bms_2p1_farasis_rev2:tc-buildid-36824694",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/webclient:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/server:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/bridge:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker-dev-local/team-vft/apps/soi/services/sim-control-app:sim-control-stable-1.2",
+        "docker-pull.az.joby.aero/joby-simulation/bms_2p1_farasis_rev2:s4tc-v3.02",
+        "artifactory.az.joby.aero/joby-docker-dev-local/team-vft/apps/soi/services/sim-admin-app:sim-admin-stable-1.2",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/webclient:<none>",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/db-pop:<none>",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/server:<none>",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/sw-schema/services/db:<none>",
+        "docker-pull.az.joby.aero/joby-simulation/bms_2p1_farasis_rev2:s4tc-v3.01",
+        "docker-pull.az.joby.aero/joby-simulation/bms_2p1_farasis_rev2:s4tc-v3-b186",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/webclient:<none>",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/server:<none>",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/bridge:<none>",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/kafkads2vftserde:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/kafka2foreflight:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/kafka2client:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/cmsgudpconnector:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/vft/services/server-db:vft-5.4",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/webclient:soi-stable-15.2",
+        "docker-pull.az.joby.aero/joby-simulation/bms_2p1_farasis_rev2:s4tc-v2-b609",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/bridge:soi-stable-15.2",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/server:soi-stable-15.2",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/kafka2client:soi-stable-15.2",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/kafkads2vftserde:soi-stable-15.2",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/webclient:soi-stable-10.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/bridge:soi-stable-10.1",
+        "docker-pull.az.joby.aero/joby-simulation/bms_2p1_farasis_rev2:s4tc-2-b420",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/server:soi-stable-10.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/kafka2client:soi-stable-10.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/kafkads2vftserde:soi-stable-10.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/database:soi-stable-10.1",
+        "artifactory.az.joby.aero/joby-docker/team-vft/apps/soi/services/database:soi-stable-15.2"
+      ],
+      "glibc_want": "joby-glibc-shim:latest",
+      "venv": "absent",
+      "reachable": true,
+      "flags": [
+        "image-missing:joby-glibc-shim:latest"
+      ],
+      "lab": "mcl"
+    }
+  },
+  "box": {
+    "conductors": [
+      {
+        "agent": "PDIF skill build",
+        "status": "stopped"
+      },
+      {
+        "agent": "lab-operator",
+        "status": "stopped"
+      },
+      {
+        "agent": "software-developer",
+        "status": "stopped"
+      },
+      {
+        "agent": "tester",
+        "status": "stopped"
+      },
+      {
+        "agent": "pdif-coach",
+        "status": "stopped"
+      },
+      {
+        "agent": "teamcity-monitor",
+        "status": "stopped"
+      },
+      {
+        "agent": "git-branch-manager",
+        "status": "waiting"
+      },
+      {
+        "agent": "lab-project-manager",
+        "status": "waiting"
+      }
+    ],
+    "feeds": [
+      {
+        "feed": "git-fleet.md",
+        "age_h": 25.4,
+        "budget_h": 26
+      },
+      {
+        "feed": "teamcity.md",
+        "age_h": 1.3,
+        "budget_h": 26
+      },
+      {
+        "feed": "lab-activity.md",
+        "age_h": 25.4,
+        "budget_h": 26
+      },
+      {
+        "feed": "vft_sync.md",
+        "age_h": 0.6,
+        "budget_h": 6
+      }
+    ]
+  },
+  "flags": [
+    "maint-critl:image-missing:joby-glibc-shim:latest",
+    "maint-scitl1:new-cron:/usr/bin/flock -n /tmp/flight-config-inh",
+    "maint-scitl2:missing-cron:/bin/bash /home/itl.service/cron_backups",
+    "mcl:image-missing:joby-glibc-shim:latest",
+    "sim-critl:image-missing:joby-glibc-shim:latest",
+    "sim-itl1:image-missing:joby-glibc-shim:latest"
+  ]
+}

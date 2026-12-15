@@ -1,0 +1,21 @@
+# Cory Wong (motor_expert) -- TODO (Zoe queue)
+
+Open items Zoe is tracking for this agent: tasks Zoe has queued for it, and anything that
+needs Zoe's attention (a decision, confirmation, access, input, or approval). Worklog,
+findings and references stay in MEMORY.md -- this file is just the queue Zoe reviews.
+
+Format -- one item per line, newest first:
+- [ ] [awaiting closure] (2026-12-10 by Zoe) Batt-4-out HIGH-TEMP compare: 12-09 16:15-16:47 PT vs passing baseline 08-25 16:34-16:47 PT (ITL) -- EPU currents/torque/speed, dyno, states/faults, HV, thermals; verdict: electrically consistent with baseline; thermally NOT (real-station Epu1/3 Overtemp 16:20, peaks +35-52 C, no derate/trip). See MEMORY ref case.
+- [x] (2026-12-10 closed by Zoe) Follow-up: dyno overpowering EPU / why STA1 alone surged 16:48:31 PT 12-09 (ITL) -- RESOLVED: caused by the STA1 RVIT break (16:48:30.397); its corrupted pitch feedback ran away the STA1 dyno aero-load command. De-linked from the 12-07 BattSim2/TR19 dyno step. See MEMORY STA1 case.
+- [x] (2026-12-10 closed by Zoe) Joint with Dizzy: STA1 string-pot fluctuation 16:48:31-40.5 PT 12-09 (ITL-Marina) -- EQUIPMENT measurement fault: broken STA1 RVIT harness (6_AI2) + STA1-only high-power drive transient (EPU1 e1A ~350 A / 900 Nm vs dyno surge); VP actuator exonerated. See MEMORY final root cause.
+- [ ] (YYYY-MM-DD / by <who>) <the task or the ask> -- <why / context / where detail lives>
+
+When done, check the box [x] and keep the line for history. For a diagnostic finding, also
+add a reference case to MEMORY.md.
+
+## Open
+- [x] (2026-12-08 / by Cory) ~~[blocked] Grafana cookie expired~~ -- SUPERSEDED 2026-12-08 by Zoe: Grafana is not the data path; use Databricks only.
+- [x] (2026-12-08 / by Duke, Zoe-approved) TR19 S4SYSV-4005 Loss of Battery 4 (ITL 12-07 17:26-17:42 PT) -- CLOSED 2026-12-08 by Zoe. pre-verdict findings SENT to Duke 2026-12-08 (re-sent in PT). Tail 17:34:24-17:41:52 PT is NOT in Databricks: main.hrr 155a/156a end at 17:34:24.7 PT, 93a CAS gap 17:34:24-17:45:15 PT, 1125e/f have no rows, no other catalog. Recording stopped (no lab command; coincides with 17:34:22 PT CAS cascade). ANSWERED by Zoe 2026-12-08: Batt 2 faulted unexpectedly at 17:34:18 PT -> operator E-stop -> tail never captured. 5-min cruise criterion was missed because of the E-stop, NOT a Batt-4 response failure. See MEMORY TR19 case.
+- [x] (2026-12-08 / Zoe-approved) TR19 Battery 2 unexpected fault during S4SYSV-4005 (ITL 12-07 PT) -- why did Batt 2 fault ~3.5 min into a Batt-4 test. Motor side DONE: load ~212 kW sustained (~350 A est.) after a fleet-wide 1225 rpm step at 17:32:00 PT; bus stiff then abrupt collapse 17:34:17-18 PT; drives were victims; 17:32:03 spike not seen on Batt-2 bus; not a repeat of 11-25. Leading hypothesis REVISED 2026-12-08 (Grafana bus-drop window collab with Dizzy, 17:34:00.5 PT): 3 identical load-surge transients (17:34:00.73, 15.09, 17.88 PT). Each starts with an e1/e3/e6 shaft slowdown (pack-4 bus falls first), then a single-lane torque surge, then pack-2 sag. The 3rd tripped Batt Sim 2 (fast OC). Trigger needs the equipment side (Batt Sim 4 current, dyno torque). Battery root cause needs a battery SME (pack/BMS logs). PARKED 2026-12-08 by Zoe: deferred pending an ESDS SME; not routing to the test team now. See MEMORY reference case. RE-ROUTED 2026-12-08 by Zoe to Dizzy (lab_equipment_expert): Battery 2 is lab equipment (Batt Sim 2); motor side complete, root cause now Dizzy's.
+- [x] (2026-12-08 / by Duke, Zoe-approved) TR19 S4SYSV-3103 Tilt Jam e3 (ITL 12-07 16:36-16:43 PT) -- CLOSED 2026-12-08 by Zoe. pre-verdict findings SENT to Duke 2026-12-08 (re-sent in PT): consistent with the 11-24 jam ref; MAC not checkable (MotorCondition NULL).
+- [ ] (2026-12-03 / by Zoe) Find a dual-sided DARK QI (Quad Inverter) nominal reference case -- locate case(s) where both sides of the QI were dark/de-energized and behavior was as expected; capture the GOOD signature and add a reference case to MEMORY.md (cite case / recorder / time window).

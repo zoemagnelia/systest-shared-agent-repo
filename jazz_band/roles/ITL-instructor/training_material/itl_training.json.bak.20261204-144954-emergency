@@ -1,0 +1,265 @@
+{
+  "title": "How to Run the ITL: New Test Director Training (DRAFT)",
+  "updatedAt": "2026-12-01T20:10:39Z",
+  "status": "draft",
+  "source": "ITL Operating Handbook JBM08241 Rev A (SharePoint; NOT released in ENOVIA - uncontrolled, reference only); ITL Operator Checklist v1.1 (2026-07-13, ITL-only; contains unconfirmed <CONFIRM_...> SCITL 2 placeholders); Slack #integration-test-lab, #itl_test_data_review, #itl_test-planning (read-only skim, Nov 2026)",
+  "sections": [
+    {
+      "heading": "READ FIRST: Draft status and what is NOT verified",
+      "body": "DRAFT for Zoe's review. Not approved. Do not circulate as final.\n\nSources: ITL Operating Handbook JBM08241 Rev A (SharePoint; revision date \"RD-TBD\"; NOT released in ENOVIA - uncontrolled, reference only), ITL Operator Checklist v1.1 (2026-07-13), and a read-only skim of #integration-test-lab, #itl_test_data_review and #itl_test-planning.\n\n**CONFIRMED ITL VALUES (2026-12-04).** The checklist was duplicated from SCITL 2; these were verified against the ITL lab-automation config (`lab_configs/itl1/software_update_config_inhabited.yaml`, `software_update.py` `get_hrr_hosts(\"itl1\")`) and #itl_config (ITL AIR-6678):\n- Sim preset: `mode4c_A24R1346QI136Real` - the standard INHABITED config (STA 1/3/6 + QI 1/3/6 real, Ailerons 2/4, Ruddervators 1/3/4/6). NOTE: the preset VARIES BY LAB MODE; verify the day's value in #itl_config before relying on it.\n- act load env: `hw_2p1` for the real aircraft LRUs/QI (`hw_2p1_inhabited` for FCC/radio/mission display, `hw_2p1_p56` for BCDM).\n- ESC act load env: `alpha10_6_switch_targets_inhabited_flighttest` (build `tttech_hercules_v2_12_6switch`, pdif tag `itl`).\n- HRR IPs: 192.168.144.160, 192.168.145.160, 192.168.144.162 (.144.x = Blue net, .145.x = Green net).\n- Lab Software Update runs from the ITL Maintenance PC (`Documents/lab-automation`): `./itl_software_update.py -t <build-tag> --manual-podl --skip`; the load set is defined in `lab_configs/itl1/software_update_config_inhabited.yaml`.\n\nThe checklist is **ITL-ONLY**. Its own warning: do NOT use it for SCITL 1, SCITL 2 or any S4 aircraft. Several checklist items are stubs (e.g. \"When to use this procedure...\" text, Battery VeriStand FI marked WIP); this is flagged where it applies.\n\nThis training covers how to RUN the lab. Use the live web Lab Operator Checklist for formal operations (Handbook 5.2.2); this document is for training only."
+    },
+    {
+      "heading": "Lab overview",
+      "body": "The Integration Test Lab (Marina ITL) supports system-level aircraft testing for engineering development and certification, including requirements verification and FMET (Handbook 1, 1.1).\n\nWhat is in the ITL (Handbook 1.4.2):\n- Same flight hardware as SCITL-style labs (Flight Computers, Vehicle Sensor Computers, Ethernet Switch Computers, Mission Display, Flight Deck, High-Resolution Recorders).\n- PLUS 4 real battery management systems (BCDMs), 3 real propulsion systems (stations 1, 3, 6) coupled to dynamometers, and 6 control-surface actuators (ailerons 2 and 4, ruddervators) with load dynos. Other stations are emulated or simulated.\n- Dynos apply propeller, tilt, variable-pitch and aerodynamic loads.\n- The flight simulator (IVS) only sets sensor data and load levels; it is independent of the flight control algorithms.\n\nModes (Handbook 5.1.8.1): `2c` = automated tests (inceptors disabled, emulated VSC); `4c` = manual/piloted (aircraft MDC, Garmin, VSC, inceptors). Mode and sim preset are passed to the lab launcher.\n\nLab configuration varies by day (Slack, Nov 2026: stations swapped between gas spring and hydraulic brake; some stations emulated). Always confirm the lab configuration of the day."
+    },
+    {
+      "heading": "Safety (read before touching anything)",
+      "body": "Source: Handbook Section 2.\n- **High-voltage state:** any DC supply enabled above 60 V DC = high-risk state. The lab regularly runs ~650 V and sometimes >700 V. **TWO PEOPLE must be onsite at all times when HVDC is enabled.** LOTO and HV training are required.\n- Veristand voltage sensors (when deployed) are the source of truth for HV conditions.\n- **Lights:** stack lights on the main rack: green = risk 0, amber = 1, red = 2 or higher. The horn sounds when voltage rises from <19 V to >20 V; automation gives an 8 s audible warning. Dyno stack lights: green = on, not enabled; amber = enabled, may move at any time; red = HV present and flight hardware may move independently of the dynos.\n- **Controlled area:** the main lab is controlled when energized. Untrained visitors only if escorted or permitted; they must not touch equipment or enter the dyno motion envelope. The badge door must be closed and locked while HV sources or dynos are enabled; the control room E-Stop unlocks it.\n- Do not work inside HV cabinets while energized; maintenance requires disconnect OFF plus LOTO.\n- **Grounding:** aircraft chassis and lab/earth ground are bridged by breakers; monitor impedance after config changes and before each test period. Do not assume the ground system makes things safe.\n- **Dyno rules (Handbook 2.2.8):** propulsion dynos must be ON before actuators enter running mode (otherwise ramp to 1,200 RPM). To stop props, toggle Disarm (FT-2) first. Only activate load dynos while actuators are running (or gains = 0). Do not activate loading when an actuator has stopped due to fault injection. **Never crash the simulated airplane:** disarm props, stop actuator loading, then E-Stop BEFORE the crash.\n- **E-Stop:** all dynos free-spin and HV sources disconnect. Restart needs the green \"Safety On\" button on each dyno cabinet and the control room reset. Use it immediately for fire, smoke, abnormal noise, visible deformation or any personnel risk.\n- **Fire:** three CO2 extinguishers in the main lab. No flammables storage in the lab or control room.\n- **VFT EPU Master Monitor colors:** green nominal; cyan advisory; yellow caution (reduce power); red warning (limits exceeded, reduce power and land immediately); purple rate-of-change. Load the audible alert layout \"ITL VFT Alert.layout\"."
+    },
+    {
+      "heading": "Power-on sequence",
+      "body": "Source: Operator Checklist v1.1 (Test Director > normal), cross-checked with Handbook 5.1 / Appendix E. Work the steps in order; tick each as you complete it.",
+      "steps": [
+        {
+          "label": "Daily lab maintenance check",
+          "note": "Fastener torque stripes; fluid leaks; EPU freedom of rotation; connector engagement; wire harness routing and strain relief; lab grounding; flight deck setup; DC rack power supplies ON."
+        },
+        {
+          "label": "Press ON button for chiller"
+        },
+        {
+          "label": "Power on lab air conditioning"
+        },
+        {
+          "label": "If on generator power: lock generator panel with ITL padlock",
+          "note": "Flip circuit breakers for ITL-Side A and ITL-Side B inside the lab."
+        },
+        {
+          "label": "Power on 24V cabinet (E-Stop cabinet MAIN switch)",
+          "note": "Verify safety lights are all GREEN. CAUTION: HIGH VOLTAGE WILL BE PRESENT IN THE LAB."
+        },
+        {
+          "label": "Power on Unico cabinets in sequence",
+          "note": "1st Unico MAIN DISCONNECT ON, then 2nd Unico MAIN DISCONNECT ON."
+        },
+        {
+          "label": "Power on the 6 Combo Dyno cabinets: release E-Stop, Main Switch ON",
+          "note": "EPU Station 1, EPU Station 3, EPU Station 6, Aileron Station 2, Aileron Station 4, Ruddervators."
+        },
+        {
+          "label": "Control room power-up: release E-Stop, press ON/Reset",
+          "note": "If the ON button does not turn green, re-engage and re-release the E-Stop, or re-engage and re-release the E-Stop on all the dyno cabinets."
+        },
+        {
+          "label": "Maintenance PC prep: log in, reset PC time server, start ACT, put PC in Air Mode"
+        },
+        {
+          "label": "Run ITL Launch GUI",
+          "note": "Run \"ITL Launch.exe\"."
+        },
+        {
+          "label": "Run PoDL Fault Injection GUI",
+          "note": "Run \"Jewell PoDL UI.vi\". PoDL must be in LOCAL; Configure > Load Config; also run the Acromag Fault Injection GUI. If PoDL goes all light green after Load Config, quit (File > Quit) and re-open as administrator."
+        },
+        {
+          "label": "Deploy ITL Launch GUI",
+          "note": "Press DEPLOY and wait for the Veristand GUI to deploy."
+        },
+        {
+          "label": "Start data logging in Veristand"
+        },
+        {
+          "label": "HVDC enable: warn everyone first, then verify battery and dyno green status",
+          "note": "Scroll left in Veristand to see status. Warn personnel in the equipment room and control room that high voltage will be enabled (Handbook App. E)."
+        },
+        {
+          "label": "Enable batteries",
+          "note": "Battery 1 and Battery 3: Veristand GUI Enable ON. Battery 2 and Battery 4: physical Enable switches ON."
+        },
+        {
+          "label": "Perform encoder reset",
+          "note": "Press EncoderReset under the ALS group."
+        },
+        {
+          "label": "Run lab launcher Stage 1 on the Simulation PC",
+          "note": "`llab --stage 1 --mode [mode number] -fc inhabited -o` in a new terminal. Stage 1 power-cycles the lab (it runs Stage 4 first). Lab startup is confirmed when the script is complete. Mode/preset must be confirmed for the day's configuration."
+        },
+        {
+          "label": "Issue verbal warning and ring the HV WARN bell"
+        },
+        {
+          "label": "Verify launcher Stage 1 completed"
+        },
+        {
+          "label": "Open LRU Watch and verify expected LRUs are powered on",
+          "note": "`./lru_watch144` = Blue side, `./lru_watch145` = Green side. If an LRU is RED/YELLOW and not on the confirmed INOP list, reset it via the HotKeys GUI."
+        },
+        {
+          "label": "Open VFT GUI; load layouts",
+          "note": "Edge browser, two VFT tabs. Layout > Load Layout: `ITL_v2_test.layout` and `ITL_v2_test_EPU.layout`."
+        },
+        {
+          "label": "Run VFT script",
+          "note": "Load the ITL s4tc-1 payload vftscript and run each step. The sim must be fully loaded for the script to work."
+        },
+        {
+          "label": "Run Stage 3 to initialize parameters for the QIs"
+        },
+        {
+          "label": "Set up Flight Deck",
+          "note": "On the right panel, use the FT-1 switch to set RPM setting to 2."
+        },
+        {
+          "label": "Clear abnormal CBITs",
+          "note": "Wait for all BCDMs to finish bootstrapping. Use `./hot_keys.py` to reset abnormal stations. Do not clear any CBIT you do not understand."
+        },
+        {
+          "label": "Sim PC: set XPlane view; start HRRs",
+          "note": "Click the MIDDLE SIM TV, Shift+8 (third-person) or Shift+7 (first-person). HRR Status Update GUI > Start All; confirm 1 hr record time left and 5 \"success\" messages."
+        },
+        {
+          "label": "Run `ams-update` to post the lab configuration",
+          "note": "Confirm the lab is fully powered up before sending."
+        }
+      ]
+    },
+    {
+      "heading": "Running a test case",
+      "body": "Test Director view only. Source: Checklist (Test Start) and Handbook 5.3.",
+      "steps": [
+        {
+          "label": "Pre-test briefing",
+          "note": "Brief test plan and cases; review lab configuration and changes; review open PRs; review roles and responsibilities of test participants; review DUT restrictions and limitations (VFT, Veristand monitoring); review emergency procedures."
+        },
+        {
+          "label": "Confirm the lab is ready",
+          "note": "All expected LRUs online in LRU Watch; CBITs cleared only as far as understood."
+        },
+        {
+          "label": "Start HRR and Veristand recording."
+        },
+        {
+          "label": "Check test configuration and run the test case",
+          "note": "Follow the Polarion procedure; mark test starts/ends with VFT flight events; monitor Project Monitor and EPU Master Monitor."
+        },
+        {
+          "label": "Stop HRR data logging after the test"
+        },
+        {
+          "label": "Report unexpected failures",
+          "note": "Create Jira tickets and notify owners (Handbook 5.3)."
+        }
+      ]
+    },
+    {
+      "heading": "Power-down",
+      "body": "Source: Checklist (Test Director > Lab Power Down), Handbook Appendix E.",
+      "steps": [
+        {
+          "label": "Debrief after test completion",
+          "note": "Review test cases completed; document test squawks; create PR Jira tickets; confirm data upload complete using the data pipeline; return to baseline configuration if needed; send out test summary and squawks."
+        },
+        {
+          "label": "Run lab shutdown (Stage 4) on the Simulation PC",
+          "note": "`llab --stage 4 --mode [mode] -fc inhabited -o`. When prompted, verify the \"always-on\" BCDM circuit is OFF on VFT: `Bms2p1HvGpioExpanderTuningDatabase > S2_12VoltEnable` must be FALSE."
+        },
+        {
+          "label": "Disable HVDC power supply",
+          "note": "Battery 1 and 3 Veristand GUI enable OFF; Battery 2 and 4 physical switches OFF."
+        },
+        {
+          "label": "Undeploy Veristand GUI and turn off data logging"
+        },
+        {
+          "label": "Press the E-Stop button in the control room"
+        },
+        {
+          "label": "Power down the 6 dyno cabinets",
+          "note": "Turn switch to OFF and press the E-Stop button."
+        },
+        {
+          "label": "Power down the 2 Unico cabinets"
+        },
+        {
+          "label": "Power down the 24V unit",
+          "note": "After the 24V unit: turn OFF the lab air conditioning, then the chiller (reverse of the startup order; Handbook App. E)."
+        }
+      ]
+    },
+    {
+      "heading": "Fault injection methods",
+      "body": "One card per fault type available in the ITL (Operator Checklist v1.1 Test Director > abnormal; Handbook 5.3.1). Expand a card for the procedure and warnings. Cards marked CRITICAL can damage hardware or injure people if misused. Any <CONFIRM_...> value is unverified.",
+      "faults": [
+        {
+          "name": "PoDL Fault Injection",
+          "when": "Inject a fault via PoDL: loss of power AND data simultaneously (open or short). PoDL cannot remove power and data separately (shared pair).",
+          "severity": null,
+          "procedure": "1. Open \"Jewell PoDL Fault Injection.vi\" on the VeriStand PC.\n2. Confirm Control Select is in LOCAL mode.\n3. Confirm LRU config in the **C** column: extinguished = real LRU in use; illuminated = emulated LRU in use.\n4. Inject: click the green button in the **O** or **S** column for the target LRU and wait until it illuminates. O = contactor open; S = power and data line shorted.\n5. Clear: click the same button and wait until it extinguishes (O: contactor closed; S: not shorted).\nSource: Checklist; Handbook 5.3.1.1. (Slack 2026-11-30: a modified PoDL breaker board to allow independent power/data faults is planned; owner/date TBD.)"
+        },
+        {
+          "name": "eFuse Fault Injection (28V / 60V)",
+          "when": "Inject a fault via the ESC eFuse contactor relay: kill power, data, or both (J#) to an LRU.",
+          "severity": null,
+          "procedure": "1. Open the eFuse GUI (28V or 60V).\n2. Verify the USID (bottom left) matches the current software build USID. If not, close the GUI and restart the checklist.\n3. Arm the target LRU: click the light green icon in the J#/pwr/data column; it turns red. J# = kill power and data; pwr = power only; data = data only. Multiple LRUs may be armed.\n4. Press **Generate** (bottom left), then **GO!** (bottom right) to inject.\n5. To clear: press **Reverse** (bottom left; the red icons should match the inject command), then **GO!**.\n6. Disarm the target LRU by clicking the red icon (returns to light green).\nSource: Checklist; Handbook 5.3.1.2. Slack 2026-11-30: eFuse backdoor modes are temporary and may be deprecated in the ESC."
+        },
+        {
+          "name": "TP (Tuning Parameter) Fault Injection",
+          "when": "Inject a fault via tuning parameters.",
+          "severity": null,
+          "procedure": "DETAIL CLEARED 2026-12-04 (Zoe): the drafted TP fault-injection steps were not accurate and have been removed. Accurate TP (Tuning Parameter) fault-injection steps are pending - do not rely on a method here until supplied (see TODO)."
+        },
+        {
+          "name": "PNC (Power Network Contactor) Fault Injection",
+          "when": "Inject a fault by opening a power network contactor on a target ESC. Use with extreme caution.",
+          "severity": "CRITICAL",
+          "procedure": "1. In Veristand, go to the Fault Injection tab and open the contactor to the target ESC(s).\n2. **ONCE PRESSED: MOVE THE MOUSE AWAY. DO NOT PRESS AGAIN UNDER ANY CIRCUMSTANCES.**\n3. Fully shut down the lab after the test case is complete via Stage 4 on the Sim PC: `llab --stage 4 --mode 4c -fc inhabited -O`. ITL is `-fc inhabited`, NOT the SCITL-2 `-fc remote`. If a preset is supplied use `mode4c_A24R1346QI136Real` (varies by lab mode). Stage 4 = shutdown only; Stage 1 = Stage 4 shutdown then bring-up.\n4. Close the previously opened contactor (Fault Injection tab). Handbook 5.3.1.5: only close after the BCDM PNC branch is de-energized - closing while energized can arc and damage the contactor, BCDM and ESC.\n5. Restart the lab (Stage 1).\nSource: Checklist; Handbook 5.3.1.5."
+        },
+        {
+          "name": "DC Link Fault Injection",
+          "when": "Inject a fault by opening the DC-link contactor to a target LRU. Use with extreme caution.",
+          "severity": "CRITICAL",
+          "procedure": "1. In Veristand, go to the Fault Injection tab and open the contactor to the target LRU.\n2. **ONCE PRESSED: MOVE THE MOUSE AWAY. DO NOT PRESS AGAIN UNDER ANY CIRCUMSTANCES.**\n3. Fully shut down the lab after the test case is complete via Stage 4 on the Sim PC: `llab --stage 4 --mode 4c -fc inhabited -O`. ITL is `-fc inhabited`, NOT the SCITL-2 `-fc remote`. If a preset is supplied use `mode4c_A24R1346QI136Real` (varies by lab mode). Stage 4 = shutdown only; Stage 1 = Stage 4 shutdown then bring-up.\n4. Close the previously opened contactor (Fault Injection tab).\n5. Restart the lab (Stage 1).\nSource: Checklist. Never work inside the contactor cabinets while energized (exposed 700 V DC, Handbook 2.1.5.2)."
+        },
+        {
+          "name": "Inverter GUI (backdoor) Fault Injection",
+          "when": "Inject a fault through the backdoor Inverter GUI on the Maintenance PC (quad inverters and control-surface inverters).",
+          "severity": null,
+          "procedure": "1. Launch the GUI for the target LRU with `./TARGET_LRU.sh &` from the InverterGUIs/ControlGUI directory. TARGET_LRU options: QI (VP, prop, tilt, fanpump) or control surfaces (aileron, ruddervator). Adding \"&\" lets multiple commands run at once.\n2. Enter the LRU IP address (upper left) and click Connect.\n3. Enter the fault value in the target field and press Enter, then move the mouse away. Popular values: `I-trip hw (A)` = hardware over-current; `I-trip sw (A)` = software over-current; lower `U_dc Max` = over-voltage; raise `U_dc Min` = under-voltage.\n4. **There is no confirmation: Enter executes the change immediately.**\n5. Reset the target value to its default (enter default, press Enter). Resetting the LRU also resets backdoor values.\n6. End the test: close the Inverter GUI window.\nSource: Checklist; Handbook 5.3.1.3.\n\nSafety (SME-reviewed 2026-12-04):\n- Record the DEFAULT value before changing it (Enter is immediate; there is no confirmation).\n- Move a threshold only TOWARD tripping (lower I-trip, lower U_dc Max, raise U_dc Min); the other way removes protection.\n- Confirm the IP and target LRU before pressing Enter.\n- On ITL only inverters 1/3/6 are real; 2/4/5 are emulated.\n- Turn OFF ALS loading ONLY when a control-surface actuator has an Inverter-GUI fault, or when the tilt is faulted on BOTH A and B sides."
+        },
+        {
+          "name": "Battery VeriStand Fault Injection (WIP)",
+          "when": "Inject a battery fault by commanding battery voltage in VeriStand (e.g. ramping one or more packs independently). Still WORK IN PROGRESS in the checklist - confirm before use. For BMS parameter-level faults today, the TP (Tuning Parameter) method is the working path (see the BMS 12V-enable example there).",
+          "severity": null,
+          "procedure": "WORK IN PROGRESS in the checklist - confirm before use.\n1. Ensure setpoint and measured voltages for each battery are the same.\n2. Enable Batteries 1, 3 and 4 as independent.\n3. Adjust battery voltage as necessary (ramp the voltage).\n4. Ensure all setpoints agree with Battery 2.\n5. Uncheck Batteries 1, 3 and 4 as independent.\nSource: Checklist."
+        },
+        {
+          "name": "MotorKiller",
+          "when": "Test the system's response to a sudden, abrupt loss of a propulsion motor/station (propulsion-loss / motor-off accommodation). MotorKiller is a backdoor Inverter-GUI tool (Backdoor GUI Launcher -> Tools -> 'Motor Killer', entry point `InverterGUIs/MotorKiller/MotorKiller.py`; the 2.1A/2.1B hardware variant is passed through). Do NOT run it with the load dynos engaged on that station.",
+          "severity": null,
+          "procedure": "1. Open MotorKiller: navigate to `InverterGUIs/MotorKiller`.\n2. Run `./start.sh`.\n3. Adjust targets in the top left corner as necessary.\n4. Hit the station number you want to kill, consecutively and very fast.\n5. To recover: revert to \"READY\" and reset the QI.\nSource: Checklist.\n\nSafety / recovery (SME-reviewed 2026-12-04):\n- The propulsion dyno must be ON before the EPU enters run (else the EPU ramps to its 1200 rpm max); set loading before arming, never switch it mid-run.\n- Only stations 1/3/6 are real; 2/4/5 are emulated.\n- Recovery: disarm propulsion first, confirm the rotor and dyno have spun down, then go to READY and reset the QI.\n- (open) Define what counts as a successful kill and how to confirm it."
+        },
+        {
+          "name": "Resolver Faults",
+          "when": "Verify resolver (position-sensor) fault ACCOMMODATION: confirm the CSI/FCS detects and accommodates an input- or output-resolver fault (excitation monitor, integrity monitor, input-signal clipping) - e.g. Polarion S427-25918..25923 / S427-25894. Nominal: the control and monitor resolvers agree within 1 deg with no fault/shutdown; the FI board drives the resolver wiring out of spec to trigger and verify the accommodation action.",
+          "severity": null,
+          "procedure": "1. Open the Motor and Resolver Fault Injection GUI.\n2. Click the station (target actuator) to inject the fault. A secondary GUI opens to select the exact fault type and location (Handbook 5.3.1.4).\n3. The fault is staged in the right column; **Send Faults** injects it and **Clear Faults** removes it (Handbook 5.3.1.4).\nSource: Checklist (steps 1-2; 'when to use' is a stub); Handbook 5.3.1.4 (staging and send/clear).\n\nExpected results / recovery (SME-reviewed 2026-12-04):\n- Input-resolver fault: the faulted lane drops to 101 (Idle) with a CAS alert; the healthy lane keeps control. Output-resolver fault: the QI stays in 200.\n- State 227 happens ONLY on the TILT, and only when BOTH the A- and B-side INPUT resolvers are faulted out.\n- Recovery: Clear Faults does NOT un-latch the lane - go to READY and reset the LRU.\n- Before Send, check the station, lane (A/B), and input-vs-output selection.\n- Turn OFF ALS loading if the fault stops a control-surface actuator, or faults the tilt on both A and B sides."
+        },
+        {
+          "name": "Three Phase Faults",
+          "when": "Verify motor/inverter protection and FCC/CSI accommodation of a motor WINDING fault - an open phase (Passthrough) or a shorted phase (Short W-Y) - and the resulting phase-current behavior. (Current-output / transport-delay behavior is checked separately, e.g. Polarion S427-23765.)",
+          "severity": null,
+          "procedure": "1. Open the Motor and Resolver Fault Injection GUI.\n2. (NEEDS GUI CONFIRMATION) The checklist lists **Passthrough** as the open-phase selection, but SME review indicates Passthrough may mean NO fault (signals unchanged) - confirm against the GUI before use.\n3. Phase short: select **Short W-Y** (verify against the GUI's phase labels; phases are normally U/V/W).\n4. **NEVER CLICK \"SHORT TO GROUND\".**\n5. Faults can only be recovered in \"READY\".\nSource: Checklist.\n\nSafety / recovery (SME-reviewed 2026-12-04):\n- Shorting phases on a spinning PM motor is high-energy (braking torque, large sustained currents): confirm the allowed state/speed and turn OFF ALS loading first.\n- 'Short to Ground' is forbidden because it is an HV short to chassis - hardware damage and a personnel hazard.\n- Recovery: clear the fault and return the selection to nominal, then go to READY and reset the LRU."
+        }
+      ]
+    }
+  ],
+  "todos": [
+    "Rewrite the Abnormal & Emergency procedures section -- Zoe to do.",
+    "Remove credentials (passwords) from the source documents: they appear in the checklist code boxes and in the Handbook; none were copied into this training.",
+    "[DONE 2026-12-04] ITL values confirmed for all placeholders: preset mode4c_A24R1346QI136Real (varies by lab mode); act env hw_2p1; ESC env alpha10_6_switch_targets_inhabited_flighttest; HRR IPs 192.168.144.160 / 192.168.145.160 / 192.168.144.162; config lab_configs/itl1/software_update_config_inhabited.yaml. Source: ITL lab-automation + #itl_config.",
+    "[DONE 2026-12-04] FI detail filled from Polarion test definitions + lab-automation: MotorKiller = sudden propulsion-loss accommodation (backdoor Inverter GUI); Resolver Faults = resolver fault-accommodation (S427-25918..25923); Three Phase Faults = open/shorted motor-winding accommodation. TP FI = override an LRU tuning param via push_tuning_param.py (or the VFT panel), revert with --revert-default. Battery VeriStand FI is still WIP - use the TP/BMS-param method meanwhile.",
+    "[DONE 2026-12-04] Power-down order: Stage 4 shutdown script -> 6 Dyno Cabinets -> 2 Unico Cabinets -> 24V unit -> lab air conditioning OFF -> chiller OFF (Handbook App. E). Stages: only 1 & 4 exist (Stage 1 = Stage 4 shutdown + bring-up; Stage 4 = shutdown only; -ss/--skip-shutdown skips the leading shutdown). ITL mode = 4c (piloted: real VSCs + ADM emulators; 2e = automation/full VSC emulation), flight config = inhabited (NOT remote); preset mode4c_A24R1346QI136Real (varies by mode).",
+    "[RESOLVED 2026-12-04] Handbook JBM08241 Rev A is NOT released in ENOVIA (uncontrolled) - treat it as reference only; use the live web Lab Operator Checklist for formal operations.",
+    "Slack was skimmed (recent history only); tell me if you want other discussions folded in. No SME (motor_expert) was consulted for the motor/inverter fault cards."
+  ]
+}

@@ -1,0 +1,5 @@
+### WEBSERVICE
+{"Deployed":"true","Voltage1":"8.400","Voltage2":"7.000","Voltage3":"5.100","Voltage4":"0.000","batterySwitch_state":"true","Errors":"  0","Time Stamp":"2026-11-24T17:54:00.426Z"}
+### REACH
+bash: line 24: unexpected EOF while looking for matching `"'
+bash: line 25: syntax error: unexpected end of file

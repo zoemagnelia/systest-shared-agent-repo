@@ -1,0 +1,15 @@
+{
+  "createdAt": "2026-11-02T18:54:55Z",
+  "currentNames": [
+    " Serial Comm Data Repeater",
+    "Serial Comm Data Repeater"
+  ],
+  "labs": [
+    "SCITL1",
+    "SCITL2"
+  ],
+  "partNumber": "RS-485/422-9E",
+  "rationale": "2 units across SCITL1, SCITL2; Name formatting varies (casing/whitespace); standardize the written form.",
+  "status": "proposed",
+  "suggestedName": "Serial Comm Data Repeater"
+}

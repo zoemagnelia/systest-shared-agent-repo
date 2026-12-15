@@ -1,0 +1,32 @@
+{
+  "title": "S4SYSV Test Explorer",
+  "description": "Interactive query surface over the S4SYSV occurrence store (nightly + SaaS). Facet v_results by usid / build_tag / subsystem / facet / speed / source / lab / status, or write SQL. Read-only test data.",
+  "databases": {
+    "s4sysv-store": {
+      "tables": {
+        "v_results": {
+          "facets": ["subsystem", "facet", "source", "lab", "status", "build_tag", "usid", "speed"],
+          "sort_desc": "build_ts"
+        }
+      },
+      "queries": {
+        "by_usid_subsystem_facet": {
+          "title": "Pass-rate by USID x subsystem x facet",
+          "sql": "SELECT usid, build_tag, subsystem, facet, COUNT(DISTINCT scenario_id || '|' || test_name) AS tests, COUNT(*) AS attempts, ROUND(100.0 * SUM(status = 'SUCCESS') / COUNT(*), 1) AS pass_rate_pct, ROUND(100.0 * COUNT(DISTINCT CASE WHEN status = 'SUCCESS' THEN scenario_id || '|' || test_name END) / COUNT(DISTINCT scenario_id || '|' || test_name), 1) AS ever_passed_pct FROM v_results WHERE status IN ('SUCCESS', 'FAILURE') GROUP BY usid, subsystem, facet ORDER BY usid, subsystem, facet"
+        },
+        "by_usid_subsystem_lab": {
+          "title": "Pass-rate by USID x subsystem x facet x LAB",
+          "sql": "SELECT usid, build_tag, subsystem, facet, lab, COUNT(DISTINCT scenario_id || '|' || test_name) AS tests, ROUND(100.0 * SUM(status = 'SUCCESS') / COUNT(*), 1) AS pass_rate_pct, ROUND(100.0 * COUNT(DISTINCT CASE WHEN status = 'SUCCESS' THEN scenario_id || '|' || test_name END) / COUNT(DISTINCT scenario_id || '|' || test_name), 1) AS ever_passed_pct FROM v_results WHERE status IN ('SUCCESS', 'FAILURE') GROUP BY usid, subsystem, facet, lab ORDER BY usid, subsystem, facet, lab"
+        },
+        "one_usid_breakdown": {
+          "title": "Subsystem x facet breakdown for one USID (edit :usid)",
+          "sql": "SELECT subsystem, facet, COUNT(DISTINCT scenario_id || '|' || test_name) AS tests, COUNT(*) AS attempts, ROUND(100.0 * SUM(status = 'SUCCESS') / COUNT(*), 1) AS pass_rate_pct, ROUND(100.0 * COUNT(DISTINCT CASE WHEN status = 'SUCCESS' THEN scenario_id || '|' || test_name END) / COUNT(DISTINCT scenario_id || '|' || test_name), 1) AS ever_passed_pct FROM v_results WHERE usid = :usid AND status IN ('SUCCESS', 'FAILURE') GROUP BY subsystem, facet ORDER BY subsystem, facet"
+        },
+        "never_passed_tests": {
+          "title": "Never-passed tests (optionally filter :usid)",
+          "sql": "SELECT scenario_id, test_name, subsystem, facet, COUNT(*) AS attempts FROM v_results WHERE (:usid = '' OR usid = :usid) AND status IN ('SUCCESS', 'FAILURE') GROUP BY scenario_id, test_name HAVING SUM(status = 'SUCCESS') = 0 ORDER BY attempts DESC"
+        }
+      }
+    }
+  }
+}

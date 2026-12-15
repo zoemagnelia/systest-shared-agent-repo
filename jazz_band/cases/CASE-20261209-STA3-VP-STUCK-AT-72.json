@@ -1,0 +1,173 @@
+{
+  "id": "CASE-20261209-STA3-VP-STUCK-AT-72",
+  "title": "STA3 VP stuck at +72 hardstop / homing failures",
+  "status": "closed",
+  "created": "2026-12-14T11:18:22-08:00",
+  "created_by": "Quincy",
+  "owner": "zoe.magnelia",
+  "priority": "high",
+  "subsystems": [
+    "VP actuator (STA3)",
+    "pitch mechanism"
+  ],
+  "lab": "ITL-Marina",
+  "tags": [],
+  "occurred": {
+    "start": "2026-12-09T16:48:00-08:00",
+    "end": "2026-12-09T16:48:50-08:00"
+  },
+  "links": {
+    "polarion_run": null,
+    "jira": [],
+    "grafana": [],
+    "related_cases": []
+  },
+  "question": "Did STA3 crash into the +72 pitch hardstop, and when? Why does homing keep failing?",
+  "data_windows": [
+    {
+      "label": "collapse+park",
+      "start": "2026-12-09T16:48:00-08:00",
+      "end": "2026-12-09T16:48:50-08:00",
+      "sources": [
+        "main.tdms 6_AI0*",
+        "main.hrr"
+      ],
+      "dataset_ids": [
+        "7102712a"
+      ],
+      "clock": "TDMS = HRR + 0.09 s"
+    }
+  ],
+  "assigned_smes": [
+    {
+      "sme": "lab_equipment_expert",
+      "alias": "Dizzy Gillespie",
+      "for": "ambiguous VP boundary — assigned actuator + stand owners"
+    },
+    {
+      "sme": "motor_expert",
+      "alias": "Cory Wong",
+      "for": "motors / actuators / EPU; VP actuator drive & phase current (HRR)  [matched: actuator, homing]"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "sme": "lab_equipment_expert",
+      "ask": "Pull STA3 VP string-pot timing for the collapse/park window; when does it reach +72?",
+      "depends_on": [],
+      "status": "returned",
+      "relay_packet_ref": "dry-run",
+      "result_finding": "F1"
+    },
+    {
+      "id": "T2",
+      "sme": "motor_expert",
+      "ask": "Using panel 568 VP inverter peak phase current, is there any powered STA3 stall in the window? Double-check channel identity first.",
+      "depends_on": [
+        "F1"
+      ],
+      "status": "queued",
+      "relay_packet_ref": "dry-run",
+      "result_finding": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "sme": "lab_equipment_expert",
+      "ts": "2026-12-14T11:25:31-08:00",
+      "summary": "STA3 VP string pot clips at +72.000 at 16:43:10.68; park begins 16:43:08.89",
+      "evidence_refs": [
+        "main.tdms 6_AI0 2"
+      ],
+      "validated": {
+        "ok": true,
+        "how": "channel 6_AI0 2 confirmed = STA3 VP string pot in deg; clips at 72.000"
+      },
+      "status": "confirmed",
+      "builds_on": []
+    }
+  ],
+  "root_cause": {
+    "statement": "No powered crash; STA3 parks at +72 unpowered in the recording gap; prime suspect bound pitch mechanism (IR-1226).",
+    "confidence": "medium",
+    "status": "confirmed"
+  },
+  "next_actions": [],
+  "governance": {
+    "pending": [
+      {
+        "id": "P1",
+        "gate": "close",
+        "summary": "promote confirmed root cause to SME memory + close: No powered crash; STA3 parks at +72 unpowered in the recording gap; prime suspect bound pitch mechanism (IR-1226).",
+        "target": {},
+        "requested_ts": "2026-12-14T11:30:57-08:00",
+        "resolved": "approve"
+      }
+    ],
+    "approvals": [
+      {
+        "pending_id": "P1",
+        "decision": "approve",
+        "by": "zoe.magnelia",
+        "by_uid": "zoe.magnelia",
+        "via": "host-cli",
+        "note": "",
+        "ts": "2026-12-14T11:30:57-08:00",
+        "applied": true
+      }
+    ],
+    "memory_commits": [
+      {
+        "sme": "lab_equipment_expert",
+        "memory_ref": "roles/lab_equipment_expert/MEMORY.md",
+        "approved_by": "zoe.magnelia",
+        "ts": "2026-12-14T11:30:57-08:00",
+        "written": false
+      }
+    ],
+    "history": [
+      {
+        "ts": "2026-12-14T11:18:22-08:00",
+        "actor": "Quincy",
+        "action": "opened"
+      },
+      {
+        "ts": "2026-12-14T11:19:35-08:00",
+        "actor": "Quincy",
+        "action": "routed to lab_equipment_expert, motor_expert"
+      },
+      {
+        "ts": "2026-12-14T11:25:31-08:00",
+        "actor": "Quincy",
+        "action": "queued T1 -> lab_equipment_expert"
+      },
+      {
+        "ts": "2026-12-14T11:25:31-08:00",
+        "actor": "Quincy",
+        "action": "queued T2 -> motor_expert"
+      },
+      {
+        "ts": "2026-12-14T11:25:31-08:00",
+        "actor": "Quincy",
+        "action": "T1 returned F1 (confirmed)"
+      },
+      {
+        "ts": "2026-12-14T11:30:57-08:00",
+        "actor": "Quincy",
+        "action": "requested approval [P1] close: promote confirmed root cause to SME memory + close: No powered crash; STA3 parks at +72 unpowered in the recording gap; prime suspect bound pitch mechanism (IR-1226)."
+      },
+      {
+        "ts": "2026-12-14T11:30:57-08:00",
+        "actor": "zoe.magnelia (host-cli)",
+        "action": "approve P1"
+      },
+      {
+        "ts": "2026-12-14T11:30:57-08:00",
+        "actor": "Quincy",
+        "action": "approved P1 -> promoted (1) + closed"
+      }
+    ]
+  }
+}

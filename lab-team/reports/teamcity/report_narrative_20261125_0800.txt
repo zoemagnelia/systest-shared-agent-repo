@@ -1,0 +1,175 @@
+S4SYSV FEATURE-HEALTH — Nightly Report · window 2026-11-24 08:00 → 2026-11-25 08:00 PT
+(critical-vs-noise lens · read-only · Maldini / teamcity-monitor · written 2026-11-25 08:20 PST)
+
+────────────────────────────────────────────────────────────────────
+DATA-SOURCE NOTE (read first)
+ · nightly-report.json labs[] is FRESH (generated 08:00 PST, window 11/24→11/25).
+ · s4sysv-rollup.json / s4sysv-tests.json are still ONE WINDOW BEHIND (built
+   11-24 15:00; last_night = 11/23→11/24: 41 tests, 28 critical-tests-clean = 68%).
+   Their by_lab / by_subsystem / newly_clean describe the PRIOR window and are not
+   used for this headline (prior-window newly_clean: 7266, 7271, 13817 — see end).
+   The dashboard's structured "Fleet last night" summary line is that PRIOR window;
+   THIS narrative supersedes it. Same ordering bug as every night (report fires
+   08:05, rollup refresh runs after it — CI-CONFIG).
+ · Method (live, read-only GETs): each failing build's testOccurrences
+   (status:FAILURE) split by class against tests.json; scenario id from
+   env.FLIGHT_SCRIPT_FILE (SaaS builds) or the build name; tests missing from
+   tests.json default to review class. Per scenario the LATEST conclusive result
+   decides Ready; Failing = a critical/review test failed and no clean rerun;
+   Never ran = only setup-aborts (no test executed).
+ · LABELS: critical-tests-clean (critical/review tests ran + passed) ·
+   scenario-clean (every test passed) · Ready / Failing / Never ran.
+
+════════════════════════════════════════════════════════════════════
+FLEET HEADLINE — LAST NIGHT (11/24 08:00 → 11/25 08:00)
+
+★ 4 of 30 scenarios critical-tests-clean (13%) = 4 Ready / 7 Failing / 19 Never ran.
+  Of the 11 that actually reached a verdict: 4 clean = 36%.
+  The 4 Ready are also scenario-clean (every test passed in the clean run).
+
+  THIS IS A COVERAGE COLLAPSE, NOT A FEATURE COLLAPSE:
+   · 19 of 30 are Never ran — all SCITL2 (HVDC supply read 0 V on all four packs
+     from ~22:19 PST; every build after that died at lab_configuration with passed 0).
+   · SCITL1 ran nothing (agent itl-sim05 unregistered, day 2); ITL1 / MCL dark.
+   · Only CRITL produced real signal: 10 scenarios, 4 Ready / 6 Failing.
+
+  Through the lens: of the 7 Failing, just 2 carry a CRITICAL-class break (3012,
+  10670 — both CRITL, both long-standing). The other 5 are review-only.
+
+════════════════════════════════════════════════════════════════════
+PER LAB
+
+CRITL (critl-sim01) — RAN · 40% critical-tests-clean (4 of 10) = 4 Ready / 6 Failing / 0 Never ran
+  22 continuous SaaS builds + nightly 12573 + FSCI-BDD. FSCI-BDD (00:00 PST) PASSED 100/100
+  — lab and nightly smoke are healthy. 0 setup-aborts. Every Failing scenario got a verdict.
+
+SCITL2 (itl-sim03) — RAN (but setup-aborted) · 5% (1 verdict) = 0 Ready / 1 Failing / 19 Never ran
+  Only the 22:00 build (8677) launched: 21 passed, 2 failed, 73 ignored. All 20 builds
+  after it (19 S4SYSV + FSCI-BDD, 22:19→02:18 PST) = passed 0 at lab_configuration
+  (SETUP-ABORT). Zero feature signal from those 19.
+
+SCITL1 (itl-sim05) — DARK coverage gap (infra): 0 builds. Agent unregistered since
+  11-24 08:30 PST; the 22:00 PST chain (38137654–61) sits queued, compat=0.
+ITL1 — DARK (0 builds).   MCL — DARK (0 builds).   Not feature results.
+
+════════════════════════════════════════════════════════════════════
+REAL BREAKS — Failing scenarios, critical-first, most-broken first
+
+  1. s4sysv_3012  Loss of all inceptor inputs to a VSC (Pilot Inceptors) — CRITL
+     CRITICAL BREAK · 4 builds, all red · never critical-clean (0 of 13 historic builds)
+     Lead critical test: test_check_health_status(es)_after_clearing_the_fault
+     [proportional inputs / switches] → VehicleMonitorException "AngularVelocityBody{X,Y}
+     value out of range" (60kt vsc2 08:25, 120kt vsc3-class, 0kt vsc1, 60kt vsc2 15:35).
+     + review: test_post_flight_verification_sim_quality (sim-quality trip, "and 33 more
+     violations"), test_decrease_speed_and_transition_to_eload → AircraftModeFailedToSet (eLoad).
+     NOISE alongside (de-emphasized): ~8 excluded fcs_button_continued_functionality
+     CannotVerifyCondition rows per build — harness family, ignore.
+
+  2. s4sysv_10670  MAC protection at/below MAC steps (Claw) — CRITL
+     CRITICAL BREAK · 4 builds, 3 red-critical · never critical-clean (0 of 3)
+     Steps 9-12: test_verify_aileron_3_and_ruddervator_1_position_after_runaway_is_reset
+     [eAileron / eRuddervator] → VerifyMultipleCmessageException — REPEATS: 09:15 PST
+     11/24 and again 07:43 PST 11/25 (same 2 tests, same signature, 22h apart = deterministic).
+     Steps 6-8: test_verify_mac_state_when_qi_1a_and_2b_fail[15-104] + qi_3a_fails[15-2],[16-2]
+     → VerifyMultipleCmessageException (14:19, FM-037 shape). 09:31 steps 6-8 run:
+     scaffolding only (test_setup__fail_qi_1a_and_2b SetTuningParameterException) — not critical.
+
+  3. s4sysv_12573  CLAW pitch rate and acceleration limiting (Claw) — CRITL nightly
+     REVIEW-ONLY · 1 failed / 56 passed (FM-466) · first signal on record (0 of 1 clean)
+     test_descent_at_10_degrees_flight_path_angle → VerifyCmessageException
+     "Failed to verify eFlightTestFlightInfo". Lab fine; single-test software/test issue.
+
+  4. s4sysv_9758  Pitch transition blend characteristics (Claw) — CRITL
+     REVIEW-ONLY · 1 of 5 historic builds clean · test_accelerate_to_80_knots →
+     VehicleMonitorException "Pitch value 0.846…" out of range. Alongside: scaffolding
+     take-off timeout (TakeOffException — sim-flight noise).
+
+  5. s4sysv_12744  Dual/triple inverter board failure (Powered Network) — CRITL
+     REVIEW-ONLY · 100kt station-5 variant failed (3 review tests: tilt-control-path hold
+     state [5A],[5B] bare AssertionError; tilt_fail/vp_fail warnings → VerifyCmessage
+     eMissionDisplayActive). The 120kt station-4 variant PASSED clean (89 tests) — 5 of 7
+     historic builds clean, so this is the variant to look at, not the scenario.
+
+  6. s4sysv_6250  Loss of power and data to an HRR, iteration 1 (FM-037 family) — CRITL
+     REVIEW-ONLY (not in tests.json yet → default review) · 3 fails: hrr_1_loses_power_only_
+     on_the_faulted_esc_port[2-0] VerifyMultipleCmessageException; link_status_following_
+     total_loss VerifyCmessage eEscLruPortNetworkPhy; + SCAFFOLDING test_setup__getting_
+     aircraft_to_a_stable_state SetTuningParameterException (30 retries). Same
+     power-status-per-network family as 6249/6279/6258/12988/2893 — check together.
+
+  7. s4sysv_8677  Erroneous ADM input — Freeze (Flight Sensors) — SCITL2
+     REVIEW-ONLY · the ONE SCITL2 scenario that ran (22:00 PST, before HVDC went 0 V) ·
+     21 passed / 2 failed / 73 ignored (FM-467) · 14 of 28 historic builds clean.
+     test_altitude_and_speed_maneuvers_to_verify_frozen_channel_behavior →
+     VehicleMonitorException "LinearAccelerationBodyY …" + post_flight sim_quality trip.
+
+  CROSS-LAB REPEATS: none this window (SCITL2 only produced one verdict).
+  Recurring within CRITL: 10670 steps 9-12 twice (deterministic), 3012 four times.
+  FM-037 power-status verify family now in 10670 + 6250 (6 scenarios in the family total).
+
+  READY (4): 2758 powered-network nominal operation (first conclusive run on record),
+  6278 iteration-1 loss of data to a VNC, 2878 iteration-2 dark VNC (loss of redundant
+  PoDL power+data), 11809 realistic/unrealistic erroneous ADM input noise (all variants
+  clean; one 120kt-unrealistic build failed critical at 13:34 —
+  faulted_vsc_reports_injected_faults FailedAsyncTasks — and PASSED on rerun at 15:59,
+  so counted Ready, flagged as a flake).
+
+════════════════════════════════════════════════════════════════════
+NOISE (kept separate — do not let it dominate)
+ · SETUP-ABORT, lab_configuration passed 0: 20 SCITL2 builds (19 S4SYSV + FSCI-BDD) with
+   FailedToSetHVDCVoltageException "Alarm Voltage 24.0-27.0V after 5 retries. Last voltages
+   {1:0.0,2:0.0,3:0.0,4:0.0}" — ALL FOUR packs 0 V (changed from earlier pack-4-only).
+   Each is a 12-min wasted abort; ≈38 since 22:32 PST. Zero feature information.
+ · Excluded/harness: 3012 fcs_button CannotVerifyCondition (~8 per build).
+ · Scaffolding: take-off timeout 9758, tuning-param 30-retry (10670 steps 6-8, 6250).
+ · Sim-quality post-flight trips (review-class, sim-side): 3012, 8677.
+ · Raw TeamCity "failed" counts (5/9/10 per build) are mostly the families above.
+
+════════════════════════════════════════════════════════════════════
+DATA-QUALITY WATCH (standing 2026-10-20; visibility only, NO Kata)
+ · Tests with NO verification step: 5 of 179 (readiness denominator 174).
+ · SCRIPTED-FLIGHT (the concern): 1 — s4sysv_41 claw_from_fly_mode_safety_interlocks
+   (7 builds). Unchanged.
+ · Hardware-emulation (EXPECTED, mention lightly): 4389, 4570, 4763, 6952.
+ · changes.new = none · changes.resolved = none. No NEW scripted-flight no-verify;
+   nothing newly gaining a verify. No flag to Ronaldinho/Adrian this window.
+
+════════════════════════════════════════════════════════════════════
+CELEBRATE — newly clean
+ · This window (live): s4sysv_2758 powered-network nominal operation is clean on its first
+   conclusive run on record; 11809 all 6 variants clean (flake recovered); 12744 station-4
+   variant clean.
+ · Rollup newly_clean (prior window 11/23→11/24, still worth a cheer — raw=feature):
+   7266 (0/60/120kt loss of remote 1A/1B RHI), 7271 (0/60/120kt loss of remote 1B+1C RHI),
+   13817 decelerate disengagement logic; variants: 39 claw inceptor backup control,
+   6249 / 6279 loss of power (+data) to a VNC.
+
+════════════════════════════════════════════════════════════════════
+ROUTING + NEED
+
+SETUP-ABORT / lab_configuration → Gattuso
+ NEED: Gattuso — SCITL2 HVDC supply reads 0 V on all four packs (lab-team#pt2m); no
+   batch can produce signal until it is cleared. 19 scenarios (8675/8671/8670/8669/8668/
+   8667, 6456/6455/6454/6453/6452/6451/6443, 12988/12990, 9744/9743, 6331/6330) + FSCI
+   are Never ran. Recommend holding the SCITL2 queue until the supply is confirmed.
+ NEED: Gattuso — SCITL1 agent itl-sim05 unregistered (connected=false since 11-24
+   08:30 PST, ~day 2): a ~24h "agent has unregistered" flap; SCITL1 ran 0 builds.
+   Needs the teamcity-agent on the sim PC checked.
+
+REAL TEST FAILURE → Ronaldinho + Buffon
+ · CRITICAL: 3012 (AngularVelocityBody out-of-range after fault clear) and 10670 (aileron3/
+   ruddervator1 position after runaway reset; qi_1a/2b/3a mac state). 10670 steps 9-12
+   reproduces identically 22h apart — best bug-triage candidate.
+ · REVIEW: 12573 (eFlightTestFlightInfo), 9758, 12744 station-5 variant, 6250, 8677.
+
+CI-CONFIG → Maldini's lane / Rashad
+ · The `full_system_ci_bdd_scitl_{1,2}_nightly` composites (38138890/891, queued 02:00 PST)
+   again sit with "no idle compatible agents" while itl-sim03 is connected+idle — SCITL2
+   nightly is a genuine 0-compatible mismatch (SCITL1's is real: its agent is down).
+ · The report fires at 08:05 but the rollup refreshes 15:00 → the dashboard summary is one
+   window behind. Recommend moving the rollup refresh before the 08:05 dispatch (or have
+   the report wait for it). Supervisor gates.
+ · DARK coverage: SCITL1, ITL1, MCL (infra), not feature results.
+
+Kata/playbook: no new distinct failure signature and no new CI-CONFIG bug this window
+(HVDC all-0V and the 0-compatible nightlies are already tracked). No Kata filed.
