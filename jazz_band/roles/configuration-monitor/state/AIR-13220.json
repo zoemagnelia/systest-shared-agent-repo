@@ -16625,102 +16625,6 @@
     "label": "APC Uninterruptible Power Supply (SMT1500C;0S2633L18459;)",
     "type": "Generic Infrastructure"
   },
-  "LRU-13443": {
-    "attrs": {
-      "Article Identity": [
-        "203383-011;JBY10000003;"
-      ],
-      "Created": [
-        "23/Oct/25 10:04:37"
-      ],
-      "Description": [
-        "ESC Blue 2, 2.1B"
-      ],
-      "Display Name": [
-        "Ethernet Switch Computer Assembly (203383-011;JBY10000003;)"
-      ],
-      "FIN": [
-        "ESB02"
-      ],
-      "ION Link": [
-        "https://app.firstresonance.io/beta/runs/125380"
-      ],
-      "Initial Installation Date": [
-        "09/Oct/25 0:00:00"
-      ],
-      "Installed On": [
-        "SCITL2"
-      ],
-      "Key": [
-        "LRU-13443"
-      ],
-      "Name": [
-        "Ethernet Switch Computer Assembly"
-      ],
-      "Part Number": [
-        "203383-011"
-      ],
-      "Serial Number": [
-        "JBY10000003"
-      ],
-      "Status": [
-        "Not For Flight"
-      ],
-      "Updated": [
-        "12/Oct/26 14:45:11"
-      ]
-    },
-    "label": "Ethernet Switch Computer Assembly (203383-011;JBY10000003;)",
-    "type": "Part"
-  },
-  "LRU-13444": {
-    "attrs": {
-      "Article Identity": [
-        "203383-011;JBY10000007;"
-      ],
-      "Created": [
-        "23/Oct/25 10:05:51"
-      ],
-      "Description": [
-        "Blue 3, 2.1B"
-      ],
-      "Display Name": [
-        "Ethernet Switch Computer Assembly (203383-011;JBY10000007;)"
-      ],
-      "FIN": [
-        "ESB03"
-      ],
-      "ION Link": [
-        "https://app.firstresonance.io/beta/runs/126675/steps/1892632?right_rail=fields"
-      ],
-      "Initial Installation Date": [
-        "09/Oct/25 0:00:00"
-      ],
-      "Installed On": [
-        "SCITL2"
-      ],
-      "Key": [
-        "LRU-13444"
-      ],
-      "Name": [
-        "Ethernet Switch Computer Assembly"
-      ],
-      "Part Number": [
-        "203383-011"
-      ],
-      "Serial Number": [
-        "JBY10000007"
-      ],
-      "Status": [
-        "Not For Flight"
-      ],
-      "Updated": [
-        "12/Oct/26 14:46:03"
-      ]
-    },
-    "label": "Ethernet Switch Computer Assembly (203383-011;JBY10000007;)",
-    "type": "Part"
-  },
   "LRU-13445": {
     "attrs": {
       "Article Identity": [
@@ -16767,48 +16671,6 @@
       ]
     },
     "label": "Flight Control Computer (201559-007;JBY10000011;)",
-    "type": "Part"
-  },
-  "LRU-13717": {
-    "attrs": {
-      "Article Identity": [
-        "203383-011;JBY10000020;"
-      ],
-      "Created": [
-        "06/Nov/25 13:49:51"
-      ],
-      "Display Name": [
-        "Ethernet Switch Computer Assembly (203383-011;JBY10000020;)"
-      ],
-      "FIN": [
-        "ESB01"
-      ],
-      "Initial Installation Date": [
-        "06/Nov/25 0:00:00"
-      ],
-      "Installed On": [
-        "SCITL2"
-      ],
-      "Key": [
-        "LRU-13717"
-      ],
-      "Name": [
-        "Ethernet Switch Computer Assembly"
-      ],
-      "Part Number": [
-        "203383-011"
-      ],
-      "Serial Number": [
-        "JBY10000020"
-      ],
-      "Status": [
-        "Not For Flight"
-      ],
-      "Updated": [
-        "12/Oct/26 14:46:18"
-      ]
-    },
-    "label": "Ethernet Switch Computer Assembly (203383-011;JBY10000020;)",
     "type": "Part"
   },
   "LRU-13860": {
@@ -17123,51 +16985,6 @@
     "label": "Flight Control Computer (201559-007;JBY10000013;)",
     "type": "Part"
   },
-  "LRU-13869": {
-    "attrs": {
-      "Article Identity": [
-        "203383-011;JBY10000004;"
-      ],
-      "Created": [
-        "10/Nov/25 12:10:12"
-      ],
-      "Description": [
-        "Ethernet Switch Computer Green 2"
-      ],
-      "Display Name": [
-        "Ethernet Switch Computer Assembly (203383-011;JBY10000004;)"
-      ],
-      "FIN": [
-        "ESG02"
-      ],
-      "Initial Installation Date": [
-        "09/Oct/25 0:00:00"
-      ],
-      "Installed On": [
-        "SCITL2"
-      ],
-      "Key": [
-        "LRU-13869"
-      ],
-      "Name": [
-        "Ethernet Switch Computer Assembly"
-      ],
-      "Part Number": [
-        "203383-011"
-      ],
-      "Serial Number": [
-        "JBY10000004"
-      ],
-      "Status": [
-        "Not For Flight"
-      ],
-      "Updated": [
-        "12/Oct/26 14:45:31"
-      ]
-    },
-    "label": "Ethernet Switch Computer Assembly (203383-011;JBY10000004;)",
-    "type": "Part"
-  },
   "LRU-13870": {
     "attrs": {
       "Article Identity": [
@@ -17211,96 +17028,6 @@
       ]
     },
     "label": "Flight Control Computer (201559-007;JBY10000012;)",
-    "type": "Part"
-  },
-  "LRU-13871": {
-    "attrs": {
-      "Article Identity": [
-        "203383-011;JBY10000006;"
-      ],
-      "Created": [
-        "10/Nov/25 12:10:12"
-      ],
-      "Description": [
-        "Ethernet Switch Computer Green 1"
-      ],
-      "Display Name": [
-        "Ethernet Switch Computer Assembly (203383-011;JBY10000006;)"
-      ],
-      "FIN": [
-        "ESG01"
-      ],
-      "Initial Installation Date": [
-        "09/Oct/25 0:00:00"
-      ],
-      "Installed On": [
-        "SCITL2"
-      ],
-      "Key": [
-        "LRU-13871"
-      ],
-      "Name": [
-        "Ethernet Switch Computer Assembly"
-      ],
-      "Part Number": [
-        "203383-011"
-      ],
-      "Serial Number": [
-        "JBY10000006"
-      ],
-      "Status": [
-        "Not For Flight"
-      ],
-      "Updated": [
-        "12/Oct/26 14:45:48"
-      ]
-    },
-    "label": "Ethernet Switch Computer Assembly (203383-011;JBY10000006;)",
-    "type": "Part"
-  },
-  "LRU-13872": {
-    "attrs": {
-      "Article Identity": [
-        "203383-011;JBY10000002;"
-      ],
-      "Created": [
-        "10/Nov/25 12:10:12"
-      ],
-      "Description": [
-        "Ethernet Switch Computer Green 3"
-      ],
-      "Display Name": [
-        "Ethernet Switch Computer Assembly (203383-011;JBY10000002;)"
-      ],
-      "FIN": [
-        "ESG03"
-      ],
-      "Initial Installation Date": [
-        "09/Oct/25 0:00:00"
-      ],
-      "Installed On": [
-        "SCITL2"
-      ],
-      "Key": [
-        "LRU-13872"
-      ],
-      "Name": [
-        "Ethernet Switch Computer Assembly"
-      ],
-      "Part Number": [
-        "203383-011"
-      ],
-      "Serial Number": [
-        "JBY10000002"
-      ],
-      "Status": [
-        "Not For Flight"
-      ],
-      "Updated": [
-        "12/Oct/26 14:44:55"
-      ]
-    },
-    "label": "Ethernet Switch Computer Assembly (203383-011;JBY10000002;)",
     "type": "Part"
   },
   "LRU-13873": {
@@ -20895,6 +20622,201 @@
       ]
     },
     "label": "Ethernet Switch Computer Assembly (203383-013;JBY00035533;)",
+    "type": "Part"
+  },
+  "LRU-96275": {
+    "attrs": {
+      "Article Identity": [
+        "203383-013;JBY00035666;"
+      ],
+      "Created": [
+        "09/Dec/26 10:13:41"
+      ],
+      "Description": [
+        "SCITL2 - Blue2"
+      ],
+      "Display Name": [
+        "Ethernet Switch Computer Assembly (203383-013;JBY00035666;)"
+      ],
+      "Installed On": [
+        "SCITL2"
+      ],
+      "Key": [
+        "LRU-96275"
+      ],
+      "Name": [
+        "Ethernet Switch Computer Assembly"
+      ],
+      "Part Number": [
+        "203383-013"
+      ],
+      "Serial Number": [
+        "JBY00035666"
+      ],
+      "Status": [
+        "Not For Flight"
+      ],
+      "Updated": [
+        "15/Dec/26 10:44:10"
+      ]
+    },
+    "label": "Ethernet Switch Computer Assembly (203383-013;JBY00035666;)",
+    "type": "Part"
+  },
+  "LRU-96277": {
+    "attrs": {
+      "Article Identity": [
+        "203383-013;JBY00036638;"
+      ],
+      "Created": [
+        "09/Dec/26 10:15:50"
+      ],
+      "Description": [
+        "SCITL2 - Green2"
+      ],
+      "Display Name": [
+        "Ethernet Switch Computer Assembly (203383-013;JBY00036638;)"
+      ],
+      "Installed On": [
+        "SCITL2"
+      ],
+      "Key": [
+        "LRU-96277"
+      ],
+      "Name": [
+        " Ethernet Switch Computer Assembly"
+      ],
+      "Part Number": [
+        "203383-013"
+      ],
+      "Serial Number": [
+        "JBY00036638"
+      ],
+      "Status": [
+        "Not For Flight"
+      ],
+      "Updated": [
+        "15/Dec/26 11:46:17"
+      ]
+    },
+    "label": "Ethernet Switch Computer Assembly (203383-013;JBY00036638;)",
+    "type": "Part"
+  },
+  "LRU-96279": {
+    "attrs": {
+      "Article Identity": [
+        "203383-013;JBY00036639;"
+      ],
+      "Created": [
+        "09/Dec/26 10:24:33"
+      ],
+      "Description": [
+        "SCITL2 - Blue3"
+      ],
+      "Display Name": [
+        "Ethernet Switch Computer Assembly (203383-013;JBY00036639;)"
+      ],
+      "Installed On": [
+        "SCITL2"
+      ],
+      "Key": [
+        "LRU-96279"
+      ],
+      "Name": [
+        "Ethernet Switch Computer Assembly"
+      ],
+      "Part Number": [
+        "203383-013"
+      ],
+      "Serial Number": [
+        "JBY00036639"
+      ],
+      "Status": [
+        "Not For Flight"
+      ],
+      "Updated": [
+        "15/Dec/26 14:03:25"
+      ]
+    },
+    "label": "Ethernet Switch Computer Assembly (203383-013;JBY00036639;)",
+    "type": "Part"
+  },
+  "LRU-96281": {
+    "attrs": {
+      "Article Identity": [
+        "203383-013;JBY00035534;"
+      ],
+      "Created": [
+        "09/Dec/26 10:26:36"
+      ],
+      "Description": [
+        "SCITL2 - Green1"
+      ],
+      "Display Name": [
+        "Ethernet Switch Computer Assembly (203383-013;JBY00035534;)"
+      ],
+      "Installed On": [
+        "SCITL2"
+      ],
+      "Key": [
+        "LRU-96281"
+      ],
+      "Name": [
+        "Ethernet Switch Computer Assembly"
+      ],
+      "Part Number": [
+        "203383-013"
+      ],
+      "Serial Number": [
+        "JBY00035534"
+      ],
+      "Status": [
+        "Not For Flight"
+      ],
+      "Updated": [
+        "15/Dec/26 10:13:49"
+      ]
+    },
+    "label": "Ethernet Switch Computer Assembly (203383-013;JBY00035534;)",
+    "type": "Part"
+  },
+  "LRU-96283": {
+    "attrs": {
+      "Article Identity": [
+        "203383-013;JBY00036647;"
+      ],
+      "Created": [
+        "09/Dec/26 10:28:26"
+      ],
+      "Description": [
+        "SCITL2 - Green3"
+      ],
+      "Display Name": [
+        "Ethernet Switch Computer Assembly (203383-013;JBY00036647;)"
+      ],
+      "Installed On": [
+        "SCITL2"
+      ],
+      "Key": [
+        "LRU-96283"
+      ],
+      "Name": [
+        "Ethernet Switch Computer Assembly"
+      ],
+      "Part Number": [
+        "203383-013"
+      ],
+      "Serial Number": [
+        "JBY00036647"
+      ],
+      "Status": [
+        "Not For Flight"
+      ],
+      "Updated": [
+        "15/Dec/26 14:17:55"
+      ]
+    },
+    "label": "Ethernet Switch Computer Assembly (203383-013;JBY00036647;)",
     "type": "Part"
   }
 }

@@ -1,10 +1,10 @@
 {
   "assetId": "AIR-13220",
   "assetUrl": "https://jira.na.joby.aero/secure/insight/assets/AIR-13220?v=0",
-  "changesSinceLast": 1,
-  "itemCount": 423,
+  "changesSinceLast": 0,
+  "itemCount": 422,
   "key": "SCITL2",
-  "lastCheckedAt": "2026-12-15T18:07:02Z",
+  "lastCheckedAt": "2026-12-17T02:07:02Z",
   "name": "SCITL2",
-  "status": "changes"
+  "status": "ok"
 }

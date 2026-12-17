@@ -1,5 +1,0 @@
-#ITL-concierge Memory
-
-(The concierge is a thin read-only Q&A layer; it generally does not accumulate its own memory. Its
-knowledge comes from ./sources/. Record here only durable notes about how to answer common questions,
-if useful -- never secrets.)

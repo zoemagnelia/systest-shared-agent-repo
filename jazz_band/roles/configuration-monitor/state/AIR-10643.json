@@ -14039,6 +14039,90 @@
     "label": "Mission Display Computer (202661-005;JBY10000021;)",
     "type": "Part"
   },
+  "LRU-13871": {
+    "attrs": {
+      "Article Identity": [
+        "203383-011;JBY10000006;"
+      ],
+      "Created": [
+        "10/Nov/25 12:10:12"
+      ],
+      "Description": [
+        "SCITL1 - Green 1"
+      ],
+      "Display Name": [
+        "Ethernet Switch Computer Assembly (203383-011;JBY10000006;)"
+      ],
+      "Initial Installation Date": [
+        "09/Oct/25 0:00:00"
+      ],
+      "Installed On": [
+        "SCITL1"
+      ],
+      "Key": [
+        "LRU-13871"
+      ],
+      "Name": [
+        "Ethernet Switch Computer Assembly"
+      ],
+      "Part Number": [
+        "203383-011"
+      ],
+      "Serial Number": [
+        "JBY10000006"
+      ],
+      "Status": [
+        "Not For Flight"
+      ],
+      "Updated": [
+        "15/Dec/26 17:24:47"
+      ]
+    },
+    "label": "Ethernet Switch Computer Assembly (203383-011;JBY10000006;)",
+    "type": "Part"
+  },
+  "LRU-13872": {
+    "attrs": {
+      "Article Identity": [
+        "203383-011;JBY10000002;"
+      ],
+      "Created": [
+        "10/Nov/25 12:10:12"
+      ],
+      "Description": [
+        "SCITL1 - Green 3"
+      ],
+      "Display Name": [
+        "Ethernet Switch Computer Assembly (203383-011;JBY10000002;)"
+      ],
+      "Initial Installation Date": [
+        "09/Oct/25 0:00:00"
+      ],
+      "Installed On": [
+        "SCITL1"
+      ],
+      "Key": [
+        "LRU-13872"
+      ],
+      "Name": [
+        "Ethernet Switch Computer Assembly"
+      ],
+      "Part Number": [
+        "203383-011"
+      ],
+      "Serial Number": [
+        "JBY10000002"
+      ],
+      "Status": [
+        "Not For Flight"
+      ],
+      "Updated": [
+        "15/Dec/26 17:25:45"
+      ]
+    },
+    "label": "Ethernet Switch Computer Assembly (203383-011;JBY10000002;)",
+    "type": "Part"
+  },
   "LRU-20663": {
     "attrs": {
       "Article Identity": [
@@ -15631,108 +15715,6 @@
     },
     "label": "Hardware Emulator Assembly, T1 Ethernet (514899-002;SUPAA-17776;)",
     "type": "HE LRU"
-  },
-  "LRU-53350": {
-    "attrs": {
-      "Article Identity": [
-        "203383-011;AAAAC-02592;JL0006039-I2"
-      ],
-      "Created": [
-        "19/May/26 20:11:58"
-      ],
-      "Description": [
-        "ESCG3"
-      ],
-      "Display Name": [
-        "Ethernet Switch Computer Assembly (203383-011;AAAAC-02592;JL0006039-I2)"
-      ],
-      "Flight Cycles": [
-        "40"
-      ],
-      "Flight Hours": [
-        "2.3"
-      ],
-      "Installed On": [
-        "SCITL1"
-      ],
-      "Key": [
-        "LRU-53350"
-      ],
-      "Last Metrics Event": [
-        "AIR-10456 Metrics 2026-09-16 06:31:06"
-      ],
-      "Lot Number": [
-        "JL0006039-I2"
-      ],
-      "Name": [
-        "Ethernet Switch Computer Assembly"
-      ],
-      "Part Number": [
-        "203383-011"
-      ],
-      "Serial Number": [
-        "AAAAC-02592"
-      ],
-      "Status": [
-        "Not For Flight"
-      ],
-      "Updated": [
-        "12/Oct/26 14:42:48"
-      ]
-    },
-    "label": "Ethernet Switch Computer Assembly (203383-011;AAAAC-02592;JL0006039-I2)",
-    "type": "Part"
-  },
-  "LRU-53351": {
-    "attrs": {
-      "Article Identity": [
-        "203383-011;JBY10000034;JL0003212-I1"
-      ],
-      "Created": [
-        "19/May/26 20:11:58"
-      ],
-      "Description": [
-        "ESCG1"
-      ],
-      "Display Name": [
-        "Ethernet Switch Computer Assembly (203383-011;JBY10000034;JL0003212-I1)"
-      ],
-      "Flight Cycles": [
-        "40"
-      ],
-      "Flight Hours": [
-        "2.3"
-      ],
-      "Installed On": [
-        "SCITL1"
-      ],
-      "Key": [
-        "LRU-53351"
-      ],
-      "Last Metrics Event": [
-        "AIR-10456 Metrics 2026-09-16 06:31:06"
-      ],
-      "Lot Number": [
-        "JL0003212-I1"
-      ],
-      "Name": [
-        "Ethernet Switch Computer Assembly"
-      ],
-      "Part Number": [
-        "203383-011"
-      ],
-      "Serial Number": [
-        "JBY10000034"
-      ],
-      "Status": [
-        "Not For Flight"
-      ],
-      "Updated": [
-        "12/Oct/26 14:44:33"
-      ]
-    },
-    "label": "Ethernet Switch Computer Assembly (203383-011;JBY10000034;JL0003212-I1)",
-    "type": "Part"
   },
   "LRU-53353": {
     "attrs": {

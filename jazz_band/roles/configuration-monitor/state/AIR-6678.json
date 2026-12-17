@@ -17463,6 +17463,141 @@
     "label": "PoDL Fault Injection Relay Board (Solid State) (557235-001;TEH-11363-03;)",
     "type": "Generic Infrastructure"
   },
+  "INFRA-96536": {
+    "attrs": {
+      "Article Identity": [
+        "555816-001;CST-31457-01;"
+      ],
+      "Building": [
+        "Marina 524"
+      ],
+      "Business Unit": [
+        "Joby Aviation Inc"
+      ],
+      "Created": [
+        "15/Dec/26 15:01:20"
+      ],
+      "Description": [
+        "IDP RESISTOR ARRAY (G2 - IDP2P3"
+      ],
+      "Display Name": [
+        "IDP RESISTOR ARRAY (555816-001;CST-31457-01;)"
+      ],
+      "FIN": [
+        "IDP02"
+      ],
+      "Infrastructure Type": [
+        "Generic"
+      ],
+      "Initial Installation Date": [
+        "10/Dec/26 15:00:45"
+      ],
+      "Installed By": [
+        "AJ Warwick (aj.warwick)"
+      ],
+      "Installed On": [
+        "ITL"
+      ],
+      "Key": [
+        "INFRA-96536"
+      ],
+      "Manufacturer": [
+        "Joby"
+      ],
+      "Model": [
+        "555816-001"
+      ],
+      "Name": [
+        "IDP RESISTOR ARRAY"
+      ],
+      "Serial Number": [
+        "CST-31457-01"
+      ],
+      "Site": [
+        "Marina Campus"
+      ],
+      "Status": [
+        "In Service"
+      ],
+      "Updated": [
+        "15/Dec/26 15:01:21"
+      ],
+      "db:FIN": [
+        "IDP02"
+      ],
+      "db:Status": [
+        "In Service"
+      ]
+    },
+    "label": "IDP RESISTOR ARRAY (555816-001;CST-31457-01;)",
+    "type": "Generic Infrastructure"
+  },
+  "INFRA-96538": {
+    "attrs": {
+      "Article Identity": [
+        "555816-001;CST-31457-02;"
+      ],
+      "Building": [
+        "Marina 524"
+      ],
+      "Business Unit": [
+        "Joby Aviation Inc"
+      ],
+      "Created": [
+        "15/Dec/26 15:03:08"
+      ],
+      "Description": [
+        "IDP RESISTOR ARRAY (G3 - IDP3P3)"
+      ],
+      "Display Name": [
+        "IDP RESISTOR ARRAY (555816-001;CST-31457-02;)"
+      ],
+      "FIN": [
+        "IDP03"
+      ],
+      "Infrastructure Type": [
+        "Generic"
+      ],
+      "Initial Installation Date": [
+        "10/Dec/26 15:02:49"
+      ],
+      "Installed By": [
+        "AJ Warwick (aj.warwick)"
+      ],
+      "Installed On": [
+        "ITL"
+      ],
+      "Key": [
+        "INFRA-96538"
+      ],
+      "Model": [
+        "555816-001"
+      ],
+      "Name": [
+        "IDP RESISTOR ARRAY"
+      ],
+      "Serial Number": [
+        "CST-31457-02"
+      ],
+      "Site": [
+        "Marina Campus"
+      ],
+      "Status": [
+        "In Service"
+      ],
+      "Updated": [
+        "15/Dec/26 15:03:09"
+      ],
+      "db:FIN": [
+        "IDP03"
+      ],
+      "db:Status": [
+        "In Service"
+      ]
+    },
+    "label": "IDP RESISTOR ARRAY (555816-001;CST-31457-02;)",
+    "type": "Generic Infrastructure"
+  },
   "LRU-10744": {
     "attrs": {
       "Article Identity": [

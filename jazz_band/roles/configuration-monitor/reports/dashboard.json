@@ -1,16 +1,5 @@
 {
-  "changes": [
-    {
-      "detectedAt": "2026-12-15T18:07:02Z",
-      "field": "(installed)",
-      "id": "chg-20261215T180702Z-001",
-      "item": "Ethernet Switch Computer Assembly (203383-013;JBY00035533;)",
-      "lab": "SCITL2",
-      "newValue": "Ethernet Switch Computer Assembly (203383-013;JBY00035533;)",
-      "oldValue": null,
-      "partNumber": null
-    }
-  ],
+  "changes": [],
   "labs": [
     {
       "assetId": "AIR-6678",
@@ -29,21 +18,21 @@
           "s4tc-v3.13.02"
         ]
       },
-      "itemCount": 415,
+      "itemCount": 417,
       "key": "ITL",
-      "lastCheckedAt": "2026-12-15T18:07:02Z",
+      "lastCheckedAt": "2026-12-17T02:07:02Z",
       "name": "ITL",
       "status": "ok"
     },
     {
       "assetId": "AIR-13220",
       "assetUrl": "https://jira.na.joby.aero/secure/insight/assets/AIR-13220?v=0",
-      "changesSinceLast": 1,
-      "itemCount": 423,
+      "changesSinceLast": 0,
+      "itemCount": 422,
       "key": "SCITL2",
-      "lastCheckedAt": "2026-12-15T18:07:02Z",
+      "lastCheckedAt": "2026-12-17T02:07:02Z",
       "name": "SCITL2",
-      "status": "changes"
+      "status": "ok"
     },
     {
       "assetId": "AIR-10643",
@@ -51,7 +40,7 @@
       "changesSinceLast": 0,
       "itemCount": 355,
       "key": "SCITL1",
-      "lastCheckedAt": "2026-12-15T18:07:02Z",
+      "lastCheckedAt": "2026-12-17T02:07:02Z",
       "name": "SCITL1",
       "status": "ok"
     }
@@ -60,9 +49,9 @@
     "agentState": "idle",
     "host": "systest-dev01",
     "labsMonitored": 3,
-    "lastRunAt": "2026-12-15T18:07:02Z",
-    "nextRunAt": "2026-12-15T20:07:02Z",
-    "updatedAt": "2026-12-15T18:07:02Z"
+    "lastRunAt": "2026-12-17T02:07:02Z",
+    "nextRunAt": "2026-12-17T04:07:02Z",
+    "updatedAt": "2026-12-17T02:07:02Z"
   },
   "suggestions": [
     {
