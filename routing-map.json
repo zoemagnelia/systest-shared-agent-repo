@@ -65,6 +65,43 @@
         {"subsystem": ["ifpcs","slr"], "suggestedOwner": "IFPCS / SLR SME (none mapped); Cory partial for effector data"},
         {"subsystem": ["inceptor","pilot inceptor"], "suggestedOwner": "Pilot Inceptors SME (none mapped)"}
       ]
+    },
+    "lab-team": {
+      "owner": "rashad-joby",
+      "status": "authoritative",
+      "bundle_root": "lab-team/roles",
+      "agents": {
+        "pdif-coach": {
+          "alias": "Pep",
+          "bundle": "lab-team/roles/pdif-coach",
+          "for": "PDIF reconciliation - live per-LRU calibration vs design PDIF; memberVar ownership and drift",
+          "keywords": ["pdif", "calibration", "membervar", "pdif drift", "design pdif", "act central", "reconcile calibration", "lru calibration"]
+        },
+        "lab-operator": {
+          "alias": "Gattuso",
+          "bundle": "lab-team/roles/lab-operator",
+          "for": "hands-on read-only lab/switch/hardware forensics - Aruba switch, sim/maint PCs, recorder/HRR datapath, PoDL, network forensics",
+          "keywords": ["aruba", "switch forensics", "sim pc", "maint pc", "network forensics", "mac-table", "span port", "recorder datapath", "hrr", "podl", "lab investigation", "packet capture"]
+        },
+        "teamcity-monitor": {
+          "alias": "Maldini",
+          "bundle": "lab-team/roles/teamcity-monitor",
+          "for": "TeamCity automation run-health and failure triage (setup-abort vs real-fail vs CI-config); schedule/agent reconciliation",
+          "keywords": ["teamcity", "automation run", "ci-config", "build failure", "setup abort", "nightly build", "run health", "failure triage"]
+        },
+        "developer": {
+          "alias": "Ronaldinho",
+          "bundle": "lab-team/roles/developer",
+          "for": "lab-automation codebase fixes - scripts and container/docker builds for the test tooling",
+          "keywords": ["lab-automation", "automation script", "docker build", "container build", "tooling fix"]
+        },
+        "tester": {
+          "alias": "Buffon",
+          "bundle": "lab-team/roles/tester",
+          "for": "validating lab-automation fixes; coordinating real-lab test windows",
+          "keywords": ["fix validation", "repro", "lab test window", "test coordination"]
+        }
+      }
     }
   }
 }

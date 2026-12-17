@@ -15,6 +15,14 @@
       "bundle_root": "jazz_band/roles",
       "last_conformance_pass": "2026-12-16",
       "signing_key": null
+    },
+    "lab-team": {
+      "owner": "rashad-joby",
+      "kit_version": "1.0.0",
+      "status": "in_good_standing",
+      "bundle_root": "lab-team/roles",
+      "last_conformance_pass": "2026-12-17",
+      "signing_key": null
     }
   }
 }
