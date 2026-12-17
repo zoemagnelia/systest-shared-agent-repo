@@ -1,7 +1,8 @@
 # jazz_band bundles (published to the hub)
 
-Last published: 2026-12-16T19:01:03-08:00  ·  federation rule: nightly
-Published by the jazz_band nightly hub mirror. Bundles only (roles/); cases/ and tools/ are internal and not shared.
+Last published: 2026-12-16T19:02:55-08:00  ·  federation rule: nightly
+Published by the jazz_band nightly hub mirror. TEXT bundles only (role/MEMORY/POLICY/TODO + knowledge/).
+Not shared: cases/, tools/, and large binaries (textbooks/, exports/, assets/, state/, files >2 MB).
 
 ## Agents
 - `jazz_band/roles/configuration-monitor` (role file present)
