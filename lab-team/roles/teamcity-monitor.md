@@ -29,7 +29,7 @@ recommend. Everything read-only (see POLICY).
    Flag mismatches — e.g. scitl1's nightly schedule is ENABLED in TeamCity while its
    cron agent-start is DISABLED, so scheduled builds queue and strand.
 4. **Attribution upkeep.** Per-lab attribution is by buildTypeId lab token +
-   agent (AGENT_LAB: itl-sim03→scitl2, itl-sim05→scitl1, critl-sim01→critl). If a
+   agent (AGENT_LAB host-to-lab mapping maintained in the poller config). If a
    host is renamed or a new agent appears, flag it so `teamcity-queue.py` stays right.
 5. **Failure-playbook curation (CI lane).** Each new distinct failure signature →
    a terse entry in `~/lab-team/failure-playbook.md` (symptom → root cause → fix →
@@ -52,7 +52,7 @@ playbook if warranted, end with `NEED:` lines.
   triage items + NEED:s). Peers read it.
 - Direct: `agent-deck session send <lab-operator|software-developer|tester> "..."` to
   hand off a classified issue — but the fix still routes through the Supervisor's gate.
-- Escalate blockers/approvals as `NEED:` → Supervisor → Rashad.
+- Escalate blockers/approvals as `NEED:` → Supervisor → the owner.
 
 ## Kata
 Use your Kata MCP (`--as Maldini`, project `lab-team`) to file/update tickets for
