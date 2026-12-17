@@ -1,0 +1,70 @@
+{
+  "schema": "correspondent-routing-map/v1",
+  "updated": "2026-12-16",
+  "matching": "case-insensitive substring of an agent's keywords over the question/topic; a query may match several agents, and all matches are consulted",
+  "note": "Phase 1 routing map for the Correspondent. Each team owns and writes ONLY its own section (one-writer-per-path). jazz_band is authoritative (seeded from Quincy tools/quincy/routing.py). Other teams (e.g. lab-team) add their own section through the onboarding process.",
+  "teams": {
+    "jazz_band": {
+      "owner": "zoe.magnelia",
+      "status": "authoritative",
+      "bundle_root": "jazz_band/roles",
+      "agents": {
+        "motor_expert": {
+          "alias": "Cory Wong",
+          "bundle": "jazz_band/roles/motor_expert",
+          "for": "motors / actuators / EPU; VP actuator drive & phase current (HRR)",
+          "keywords": ["motor","actuator","epu","torque","homing","rvit","iq","peak phase","phase current","inverter current","drive current","esc","gdu","gsb","propulsion"]
+        },
+        "lab_equipment_expert": {
+          "alias": "Dizzy Gillespie",
+          "bundle": "jazz_band/roles/lab_equipment_expert",
+          "for": "lab rig / DAQ / TDMS; VP string pot & ALS load (stand)",
+          "keywords": ["string pot","tdms","daq","veristand","dyno","cabinet","cooling","lab power","emulator","als","load","stand","bench","fixture"]
+        },
+        "power_network_expert": {
+          "alias": "Herbie Hancock",
+          "bundle": "jazz_band/roles/power_network_expert",
+          "for": "powered data network; HV bus / QI current context",
+          "keywords": ["power network","powered data network","hv","high voltage","high-voltage","bus","qi","efuse","e-fuse","distribution","battery bus"]
+        },
+        "configuration-monitor": {
+          "alias": "Stan Getz",
+          "bundle": "jazz_band/roles/configuration-monitor",
+          "for": "configuration monitoring",
+          "keywords": ["config","configuration","preset","sim preset","setting"]
+        },
+        "polarion_expert": {
+          "alias": "Duke Ellington",
+          "bundle": "jazz_band/roles/polarion_expert",
+          "for": "Polarion test-run routing / dispatch",
+          "keywords": ["polarion","test run","test case","test execution","run dispatch","test plan"]
+        },
+        "ITL-instructor": {
+          "alias": "Charlie Parker",
+          "bundle": "jazz_band/roles/ITL-instructor",
+          "for": "training people to run the Integrated Test Lab (ITL)",
+          "keywords": ["itl training","how to run","run the itl","itl procedure","instructor","walkthrough"]
+        },
+        "ITL-concierge": {
+          "alias": "Miles Davis",
+          "bundle": "jazz_band/roles/ITL-concierge",
+          "for": "read-only general ITL Q&A (webapp 'Ask ITL')",
+          "keywords": ["itl","integrated test lab","ask itl","itl question"]
+        }
+      },
+      "ambiguous": {
+        "vp | variable pitch": ["motor_expert","lab_equipment_expert"]
+      },
+      "excluded": {
+        "orchestrator": "Quincy - the router itself, not a queryable SME"
+      },
+      "coverage_gaps": [
+        {"subsystem": ["esds","battery"], "suggestedOwner": "ESDS / battery SME (none mapped)"},
+        {"subsystem": ["flight sensor","sensors"], "suggestedOwner": "Flight Sensors SME (none mapped)"},
+        {"subsystem": ["claw"], "suggestedOwner": "CLAW SME (none mapped)"},
+        {"subsystem": ["ifpcs","slr"], "suggestedOwner": "IFPCS / SLR SME (none mapped); Cory partial for effector data"},
+        {"subsystem": ["inceptor","pilot inceptor"], "suggestedOwner": "Pilot Inceptors SME (none mapped)"}
+      ]
+    }
+  }
+}
