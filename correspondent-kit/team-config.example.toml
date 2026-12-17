@@ -1,0 +1,25 @@
+# Correspondent Kit — per-team config (copy to ~/.config/correspondent/team.toml and edit).
+# One kit, many teams: only this file differs per install. $CORRESPONDENT_CONFIG overrides the path.
+
+[team]
+# The team that RUNS this install (appears as the requester in the audit log, and as the owner
+# label on Understudy deck sessions). Use your own fleet's name.
+name = "jazz_band"
+# The shared hub repository every team publishes to and reads from.
+hub_url = "https://github.com/zoemagnelia/shared-agent-repo.git"
+
+[understudy]
+# Model/effort for the ephemeral Understudy (read+reason over a bundle; Sonnet is plenty).
+model = "claude-sonnet-5-5"
+effort = "medium"
+# agent-deck auto-stop safety net (teardown still wipes regardless).
+idle_timeout = "3h"
+# Skip bundle files bigger than this when staging (binaries bloat; memory .md is fine).
+max_file_bytes = 2000000
+# Default per-ask wait, seconds.
+timeout = 300
+
+[sanitizer]
+# Optional out-of-repo file of extra literal regexes (e.g. known passphrases), one per line.
+# Never hardcode secret values in source. Missing file = token-shaped scrubbing only.
+extra_patterns_file = "~/.config/correspondent/scrub.txt"
