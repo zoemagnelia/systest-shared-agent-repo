@@ -1,5 +1,0 @@
-{
-  "ts": "2026-11-10 07:00:04",
-  "status": "success",
-  "detail": "=== ITL 0V auto-deploy pull @ 2026-11-10 07:00:04 ===\ntrigger: powered=False max_v=3.7 state=off deployed=True\n--- ITL-SIM (joby@10.21.132.64) ---\nRESULT=OK before=36486ed after=38dbc1c\n--- ITL-MAINT (itl.service@10.21.132.202) ---\nRESULT=OK before=36486ed after=38dbc1c\n"
-}

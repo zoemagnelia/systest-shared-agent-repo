@@ -1,5 +1,0 @@
-=== ITL ESC-gate capture @ 2026-11-20 12:30:03 ===
-trigger: powered=False max_v=0.3 state=off deployed=True
-CAP=OK newest=itl_launch_2026-11-20_12-25-39.log mtime=2026-11-20 12:29
------ GATE2-ESC block + import traceback -----
------ end -----
