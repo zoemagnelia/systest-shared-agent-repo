@@ -1,19 +1,21 @@
 {
   "schema": "correspondent-registry/v1",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "note": "Federation registry for the Correspondent Kit. One entry per team in good standing. An Understudy / Correspondent refuses to load a bundle from a team that is absent, not in good standing, or on an unsupported kit version. A team is ADDED here only by a conformance-passing, maintainer-approved join PR (admission IS conformance). Each team writes only its own entry (one-writer-per-path); the 'kit' block is maintainer-owned.",
   "kit": {
-    "current_version": "1.0.0",
+    "current_version": "1.1.0",
     "min_supported": "1.0.0"
   },
-  "maintainers": ["zoe.magnelia"],
+  "maintainers": [
+    "zoe.magnelia"
+  ],
   "teams": {
     "jazz_band": {
       "owner": "zoe.magnelia",
-      "kit_version": "1.0.0",
+      "kit_version": "1.1.0",
       "status": "in_good_standing",
       "bundle_root": "jazz_band/roles",
-      "last_conformance_pass": "2026-12-16",
+      "last_conformance_pass": "2026-12-17",
       "signing_key": null
     },
     "lab-team": {

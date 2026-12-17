@@ -8,6 +8,14 @@ name = "jazz_band"
 # The shared hub repository every team publishes to and reads from.
 hub_url = "https://github.com/zoemagnelia/shared-agent-repo.git"
 
+[correspondent]
+# The standing Correspondent agent stood up by launch_correspondent.sh.
+# Model for the standing session (it routes + reasons; Opus recommended).
+model = "opus"
+# Where its role folder is materialized/looked for. Default: <kit>/../correspondent-role.
+# Point this at an existing role folder (e.g. roles/correspondent) to reuse your own persona.
+# role_dir = "~/your_fleet/roles/correspondent"
+
 [understudy]
 # Model/effort for the ephemeral Understudy (read+reason over a bundle; Sonnet is plenty).
 model = "claude-sonnet-5-5"

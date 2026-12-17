@@ -15,6 +15,8 @@ Current version: see [`VERSION`](./VERSION). Rules & conformance criteria: [`RUL
 | `sanitizer.py` | The one outbound scrubber (token-shaped secrets; extra patterns from an out-of-repo file). |
 | `kitconfig.py` | Per-team config loader (the only thing that differs per install). |
 | `conformance.py` | The conformance suite — run at onboarding and in hub CI. |
+| `launch_correspondent.sh` | One-command stand-up of the standing Correspondent agent-deck session (onboarding Step 9): materializes a role folder from `role-template/` using your `team.toml`, pre-trusts it, launches it. Idempotent. |
+| `role-template/` | Team-agnostic role folder (CLAUDE.md, correspondent.md, POLICY.md, ROUTING-NOTES.md seed, MEMORY.md, TODO.md) filled in by the launcher with `{{TEAM}}`/`{{TOOLKIT_DIR}}`/`{{ROLE_DIR}}`. |
 | `RULES.md` | The canonical rules (the spec) + conformance criteria. |
 | `team-config.example.toml` | Copy to `~/.config/correspondent/team.toml` and edit. |
 | `VERSION` | Kit version (semver). |
@@ -24,16 +26,21 @@ Current version: see [`VERSION`](./VERSION). Rules & conformance criteria: [`RUL
    source commit recorded). Do not edit the kit files; customize only your config.
 2. **Configure:** `cp team-config.example.toml ~/.config/correspondent/team.toml` and set your
    `[team] name` and `hub_url`. (Optional: `~/.config/correspondent/scrub.txt` for extra scrub
-   patterns.)
+   patterns; `[correspondent] model`/`role_dir` to override the launcher's defaults.)
 3. **Publish your bundles** to the hub nightly (your fleet's folder, `roles/` + `cases/`,
    secret-scrubbed) — see the reference mirror `nightly_hub_mirror.sh`. Federation rule: push nightly.
 4. **Verify:** `python3 conformance.py` → must print `ALL CHECKS PASSED` on a supported version.
    Deep check at onboarding: `python3 conformance.py --live <team> <agent> <bundle>`.
-5. **Run it** as a standing agent (recommended): one agent-deck session per fleet that wraps
-   `correspondent.py` (see jazz_band's `roles/correspondent/`), so people just talk to it.
+5. **Stand up the Correspondent:** `./launch_correspondent.sh` — one standing agent-deck session
+   per fleet that wraps `correspondent.py`, so people just talk to it. The launcher reads your
+   `team.toml`, materializes a role folder from `role-template/` (skipping any file you've already
+   edited), pre-accepts the folder-trust dialog, and launches the session. It is **idempotent**:
+   if a `correspondent` session already exists it reuses it and launches nothing. `--dry-run`
+   shows what it would do without touching agent-deck.
 
 ## Use
 ```bash
+./launch_correspondent.sh [--dry-run]                      # stand up / reuse the standing agent
 correspondent.py route "<question>" [--to-team T]          # where it would route (free)
 correspondent.py ask   "<question>" [--to-team T] [--agent A] --session S
 correspondent.py end-session --session S
