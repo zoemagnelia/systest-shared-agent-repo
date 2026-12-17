@@ -1,0 +1,37 @@
+name: correspondent-conformance
+
+# The federation join gate (design sketch S12/S14-6).
+# A team joins by opening a PR that adds its folder + routing-map section +
+# registry entry. This workflow must pass before the PR can merge:
+#   1. the kit code still conforms (read-only, ephemeral, scrubbed, supported)
+#   2. the hub state is consistent (registry + routing-map agree, bundles exist)
+# No pass -> no merge -> not in the routing map -> nobody can route to the team.
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"   # tomllib (kitconfig) needs 3.11+
+
+      - name: Kit conformance (code is safe)
+        working-directory: correspondent-kit
+        run: python conformance.py
+
+      - name: Hub validation (registry + routing-map consistent)
+        run: python correspondent-kit/hub_validate.py

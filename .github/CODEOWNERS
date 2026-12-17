@@ -1,0 +1,23 @@
+# CODEOWNERS — Correspondent federation hub
+#
+# Takes effect once branch protection on `main` enables
+# "Require review from Code Owners". Until then it documents intent.
+#
+# Two rules (design sketch S12/S13):
+#   - Maintainers own the shared machinery (the kit, the registry, the
+#     global routing map, CI, and this file). Nobody changes the federation's
+#     trust model without a maintainer review.
+#   - Each team owns ONLY its own folder (one-writer-per-path). A team can
+#     refresh its own bundles without a maintainer, but cannot touch another
+#     team's data or the shared machinery.
+
+# --- shared machinery: maintainers only ---
+/correspondent-kit/      @zoemagnelia
+/registry.json           @zoemagnelia
+/routing-map.json        @zoemagnelia
+/.github/                @zoemagnelia
+/.github/CODEOWNERS      @zoemagnelia
+
+# --- per-team folders: each team owns its own ---
+/jazz_band/              @zoemagnelia
+# /lab-team/             @<rashad-github-handle>   # uncomment at lab-team onboarding
