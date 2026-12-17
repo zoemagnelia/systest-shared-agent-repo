@@ -1,8 +1,9 @@
 # jazz_band bundles (published to the hub)
 
-Last published: 2026-12-16T19:02:55-08:00  ·  federation rule: nightly
-Published by the jazz_band nightly hub mirror. TEXT bundles only (role/MEMORY/POLICY/TODO + knowledge/).
-Not shared: cases/, tools/, and large binaries (textbooks/, exports/, assets/, state/, files >2 MB).
+Last published: 2026-12-16T19:06:51-08:00  ·  federation rule: nightly
+Published by the jazz_band nightly hub mirror: TEXT bundles (role/MEMORY/POLICY/TODO + knowledge/)
+plus cases/ (investigation records + lessons learned, shared across teams).
+Not shared: tools/ (internal plumbing) and large binaries (textbooks/, exports/, assets/, state/, files >2 MB).
 
 ## Agents
 - `jazz_band/roles/configuration-monitor` (role file present)
@@ -14,3 +15,6 @@ Not shared: cases/, tools/, and large binaries (textbooks/, exports/, assets/, s
 - `jazz_band/roles/orchestrator` (role file present)
 - `jazz_band/roles/polarion_expert` (role file present)
 - `jazz_band/roles/power_network_expert` (role file present)
+
+## Cases
+2 case record(s) in `jazz_band/cases/`.
