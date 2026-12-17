@@ -4,12 +4,12 @@
   "changesSinceLast": 0,
   "config": {
     "db:Lab_Software": [
+      "Jewel PoDL III 02.00.04",
       "ITL Launch Web Server 1.0.0.16",
+      "Veristand ITL 00.00.10",
       "ITL Motor and Resolver FI 00.02.03",
       "ITL Launch.exe 01.02.09",
-      "Aruba Firmware KB.16.11.0027",
-      "Jewel PoDL III 02.00.04",
-      "Veristand ITL 00.00.10"
+      "Aruba Firmware KB.16.11.0027"
     ],
     "db:Software_Version": [
       "s4tc-v3.13.02"
@@ -17,7 +17,7 @@
   },
   "itemCount": 417,
   "key": "ITL",
-  "lastCheckedAt": "2026-12-17T02:07:02Z",
+  "lastCheckedAt": "2026-12-17T10:07:01Z",
   "name": "ITL",
   "status": "ok"
 }
