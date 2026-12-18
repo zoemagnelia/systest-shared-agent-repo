@@ -6,7 +6,7 @@
 # label on Understudy deck sessions). Use your own fleet's name.
 name = "jazz_band"
 # The shared hub repository every team publishes to and reads from.
-hub_url = "https://github.com/zoemagnelia/sys-test-shared-agent-repo.git"
+hub_url = "https://github.com/zoemagnelia/systest-shared-agent-repo.git"
 
 [correspondent]
 # The standing Correspondent agent stood up by launch_correspondent.sh.

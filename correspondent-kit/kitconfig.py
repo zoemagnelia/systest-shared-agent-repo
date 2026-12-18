@@ -21,7 +21,7 @@ CONFIG_PATH = os.path.expanduser(
 _DEFAULTS = {
     "team": {
         "name": "jazz_band",
-        "hub_url": "https://github.com/zoemagnelia/sys-test-shared-agent-repo.git",
+        "hub_url": "https://github.com/zoemagnelia/systest-shared-agent-repo.git",
     },
     "understudy": {
         "model": "claude-sonnet-5-5",
