@@ -123,3 +123,13 @@ ALWAYS do all six:
 6. SIGNAL IDENTITY: confirm the exact measurement/field/tag/column is the signal asked about; a
    dashboard panel plots one specific signal -- verify which before calling it right or wrong
    (e.g. a self-reported BIT/CBIT result is NOT the same as the raw hardware register).
+
+
+## PDIF snapshots — act-central (Zoe, 2026-12-18)
+- ESC **PDIF** (port/device provisioning) snapshots live in act-central (sandbox):
+  `https://act-central.sandbox.vft-eks.az.joby.aero/snapshots?page=0&pageSize=25&tag=<LAB>`
+  - SCITL2 -> `tag=SCITL2` (UPPERCASE); SCITL1 -> `tag=scitl1` (LOWERCASE). The tag case DIFFERS per lab — use exactly these.
+- Auth: Joby Microsoft SSO (OAuth, interactive). A headless `claude -p`/PAT does NOT work (SPA + SSO redirect to login.microsoftonline.com); open in a signed-in browser, like the human-facing Databricks lab-config app.
+- Use: compare PDIF port mappings (e.g. `GetPortMappedConfigurationPosition` for ports such as J5-2 / J7-1) between ESCs in one lab and between labs. Directly relevant to ESC DataComm cBIT (reason 14 `PortNotInUseButHasTraffic`) — see [[power-network-expert]] and kata ticket systest-collab#6b4s.
+- CAVEAT (verified 2026-12-18): the snapshot captures PDIF for **Zynq targets only**. ESC PoDL switches (`category=PodlSwitch`, `targetType=Esc`) show `pdifQueryStatus=Skipped(NotZynq)` with an EMPTY `pdif` array — so the ESC switch/port map (e.g. J5-2/J7-1 in-use mapping, `GetPortMappedConfigurationPosition`) is NOT in act-central snapshots. For an ESC port-map comparison use the switch-target source (`alpha10_6_switch_targets_*`) or the HRR MAC-status table (`eesclruportnetworkmacstatusmessage`), not these snapshots.
+- API (for structured pulls): base `https://act-central-api.sandbox.vft-eks.az.joby.aero`; Bearer token from the SSO-authenticated browser session (sessionStorage `auth_access_token`). `GET /snapshots?tag=<LAB>&page=&pageSize=` lists; `GET /snapshots/{id}` returns `snapshotData.devices[]`, each with `pdif[]` (pdifTypeName, memberVars, trace.fileName), `releaseIds`, `category`, `position`. Build/releaseIds comparison here confirmed SCITL1=s4tc-v5-b091 vs SCITL2=s4tc-v3.13.02 (different builds).

@@ -339,10 +339,10 @@
   <!-- Agent Network (static overview) -->
   <section id="view-agents" class="view">
     <div class="masthead">
-      <div class="title"><h1>Agent Network</h1><div class="sub">Eight read-only &ldquo;jazz_band&rdquo; agents on <span class="mono">systest-dev01</span>. Zoe directs them through Claude, which relays each request via <span class="mono">agent-deck</span>. Quincy Jones orchestrates investigations; four agents feed this hub with data and one answers questions.</div></div>
+      <div class="title"><h1>Agent Network</h1><div class="sub">Nine read-only &ldquo;jazz_band&rdquo; agents on <span class="mono">systest-dev01</span>. Zoe directs them through Claude, which relays each request via <span class="mono">agent-deck</span>. Quincy Jones orchestrates investigations; SME agents feed this hub with data, Miles answers questions, and Dave Brubeck consults other teams.</div></div>
     </div>
     <div class="grid">
-      <div class="tile"><div class="label">Agents</div><div class="num">8</div><div class="foot">jazz_band roster</div></div>
+      <div class="tile"><div class="label">Agents</div><div class="num">9</div><div class="foot">jazz_band roster</div></div>
       <div class="tile"><div class="label">Labs covered</div><div class="num">3</div><div class="foot">ITL &middot; SCITL1 &middot; SCITL2</div></div>
       <div class="tile"><div class="label">SME experts</div><div class="num">3</div><div class="foot">motors &middot; powered network &middot; lab equipment</div></div>
       <div class="tile"><div class="label">Guardrail</div><div class="num">RO</div><div class="foot">read-only policy</div></div>
@@ -381,6 +381,11 @@
               <div class="an-node"><div class="an-alias">Miles Davis</div><div class="an-role">ITL-concierge &middot; read-only</div></div>
               <div class="an-note">reads training + every agent&rsquo;s notes</div>
             </div>
+            <div class="an-lane">
+              <div class="an-lane-h">Cross-team consult</div>
+              <div class="an-node"><div class="an-alias">Dave Brubeck</div><div class="an-role">correspondent &middot; Opus</div></div>
+              <div class="an-note">consults other teams&rsquo; agents (read-only) via the hub</div>
+            </div>
           </div>
           <div class="an-arrow"></div>
           <div class="an-hub">
@@ -397,7 +402,7 @@
       </div>
     </div>
 
-    <div class="panel"><h2>The agents <span class="count">&middot; 8</span></h2>
+    <div class="panel"><h2>The agents <span class="count">&middot; 9</span></h2>
       <div class="an-cards">
         <div class="an-card">
           <div class="an-card-top"><span class="an-name">Quincy Jones</span><span class="an-agent">orchestrator</span><span class="an-chip">Opus</span></div>
@@ -459,9 +464,17 @@
           <div class="an-card-top"><span class="an-name">Miles Davis</span><span class="an-agent">ITL-concierge</span><span class="an-chip">Read-only</span></div>
           <ul>
             <li>Powers the password-gated &ldquo;Ask ITL&rdquo; chat, answering only from approved training and the agents&rsquo; notes.</li>
-            <li>Strictly read-only &mdash; it can&rsquo;t take actions or command other agents; only MEMORY notes are exposed to it.</li>
+            <li>Strictly read-only &mdash; it can&rsquo;t take actions or command other agents; only MEMORY notes are exposed to it. Runs as a 3-instance pool (ITL-concierge &times;3) to handle concurrent chats.</li>
           </ul>
           <div class="an-conn"><b>Reads:</b> training + SME MEMORY notes &middot; <b>Feeds:</b> Ask ITL tab</div>
+        </div>
+        <div class="an-card">
+          <div class="an-card-top"><span class="an-name">Dave Brubeck</span><span class="an-agent">correspondent</span><span class="an-chip">Opus</span></div>
+          <ul>
+            <li>jazz_band&rsquo;s standing cross-team door &mdash; consults another team&rsquo;s agents read-only over the shared hub, via an ephemeral &ldquo;understudy&rdquo; that reads their published notes and is torn down afterward.</li>
+            <li>Never writes across the boundary and never commits another team&rsquo;s answers to memory; learns which foreign agent suits which question.</li>
+          </ul>
+          <div class="an-conn"><b>Consults:</b> other teams&rsquo; agents (read-only) &middot; <b>Backed by:</b> the Correspondent Kit</div>
         </div>
       </div>
     </div>

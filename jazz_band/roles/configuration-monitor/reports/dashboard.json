@@ -7,12 +7,12 @@
       "changesSinceLast": 0,
       "config": {
         "db:Lab_Software": [
-          "Jewel PoDL III 02.00.04",
           "ITL Launch Web Server 1.0.0.16",
-          "Veristand ITL 00.00.10",
           "ITL Motor and Resolver FI 00.02.03",
           "ITL Launch.exe 01.02.09",
-          "Aruba Firmware KB.16.11.0027"
+          "Aruba Firmware KB.16.11.0027",
+          "Jewel PoDL III 02.00.04",
+          "Veristand ITL 00.00.10"
         ],
         "db:Software_Version": [
           "s4tc-v3.13.02"
@@ -20,7 +20,7 @@
       },
       "itemCount": 417,
       "key": "ITL",
-      "lastCheckedAt": "2026-12-17T10:07:01Z",
+      "lastCheckedAt": "2026-12-18T10:07:02Z",
       "name": "ITL",
       "status": "ok"
     },
@@ -30,7 +30,7 @@
       "changesSinceLast": 0,
       "itemCount": 422,
       "key": "SCITL2",
-      "lastCheckedAt": "2026-12-17T10:07:01Z",
+      "lastCheckedAt": "2026-12-18T10:07:02Z",
       "name": "SCITL2",
       "status": "ok"
     },
@@ -40,7 +40,7 @@
       "changesSinceLast": 0,
       "itemCount": 355,
       "key": "SCITL1",
-      "lastCheckedAt": "2026-12-17T10:07:01Z",
+      "lastCheckedAt": "2026-12-18T10:07:02Z",
       "name": "SCITL1",
       "status": "ok"
     }
@@ -49,9 +49,9 @@
     "agentState": "idle",
     "host": "systest-dev01",
     "labsMonitored": 3,
-    "lastRunAt": "2026-12-17T10:07:01Z",
-    "nextRunAt": "2026-12-17T12:07:01Z",
-    "updatedAt": "2026-12-17T10:07:01Z"
+    "lastRunAt": "2026-12-18T10:07:02Z",
+    "nextRunAt": "2026-12-18T12:07:02Z",
+    "updatedAt": "2026-12-18T10:07:02Z"
   },
   "suggestions": [
     {
